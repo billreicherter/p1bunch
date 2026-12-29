@@ -57,6 +57,28 @@ nav.main a[aria-current="page"]{background:var(--yellow); border-color:var(--yel
 .tool-btn.sound{background:var(--purple); box-shadow:0 4px 0 var(--purple-dark);}
 .tool-btn.sound:active{box-shadow:0 1px 0 var(--purple-dark);}
 .tool-btn.sound.off{background:#98A2B8; box-shadow:0 4px 0 #6B7690;}
+.grownups-door{
+  display:inline-flex; align-items:center; min-height:48px; padding:10px 16px;
+  border-radius:999px; background:#fff; border:2px solid #D8E2F0; color:var(--ink-soft);
+  font-weight:700; font-size:.98rem; text-decoration:none; white-space:nowrap;
+}
+.grownups-door:hover{border-color:var(--yellow); color:var(--ink);}
+
+/* ---------- kid picture nav (same bar, same place, every kid page) ---------- */
+.kidnav{
+  max-width:1080px; margin:10px auto 0; padding:0 12px;
+  display:flex; gap:8px;
+}
+.kidnav a{
+  flex:1 1 0; min-height:76px; padding:8px 4px;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px;
+  background:#fff; border:3px solid var(--sky); border-radius:20px;
+  color:var(--ink); text-decoration:none; font-weight:800; font-size:1.1rem; line-height:1.1;
+  box-shadow:0 4px 0 rgba(34,48,74,.12);
+}
+.kidnav a .kid-ic{font-size:2rem; line-height:1;}
+.kidnav a:active{transform:translateY(3px); box-shadow:0 1px 0 rgba(34,48,74,.12);}
+.kidnav a[aria-current="page"]{background:var(--yellow); border-color:var(--yellow-dark);}
 
 /* ---------- hero ---------- */
 .hero{
@@ -465,11 +487,15 @@ footer.site img{width:110px; margin:0 auto 6px;}
 @media (max-width:640px){
   .brand .brand-name{font-size:1.15rem;}
   nav.main a{padding:8px 10px; font-size:.92rem;}
+  .kidnav{gap:6px; margin-top:8px; padding:0 8px;}
+  .kidnav a{min-height:66px; font-size:.98rem; border-radius:16px;}
+  .kidnav a .kid-ic{font-size:1.65rem;}
+  .grownups-door{min-height:44px; padding:8px 12px; font-size:.9rem;}
   .hero .promise-logo{margin-top:-30px;}
   .memory-grid{gap:7px;}
 }
 @media print{
-  header.site, footer.site, #backpack-btn, #backpack-panel, #toast, .no-print{display:none !important;}
+  header.site, footer.site, #backpack-btn, #backpack-panel, #toast, .no-print, .kidnav{display:none !important;}
   body{background:#fff;}
   .wrap{padding:0;}
 }
