@@ -227,6 +227,39 @@
     return out;
   }
 
+  /* ---------- kid-safe word filter (Bill, Dec 29: "Curse words are
+     stopped immediately so only clean words are used") ----------
+     Every typed custom word (Build-a-Sign + the Wrap It! sign maker)
+     is checked the moment it is entered. A blocked word never becomes
+     a sign and never enters the assembly — the player just gets a
+     friendly "not a P1 Bunch word" message. The check normalizes
+     leetspeak (5H1T), repeated letters (fuuuck) and squashed spacing
+     (f u c k) before matching. Strong words match as substrings;
+     short risky words match whole-word only, so clean words like
+     CLASS, PASS, PEACOCK and DICKENS always pass. */
+  var BAD_SUBSTR = ["FUCK", "SHIT", "BITCH", "WHORE", "SLUT", "NIGGER", "NIGGA", "FAGGOT", "PORN", "PENIS", "VAGINA", "ASSHOLE", "BASTARD", "FUCKER", "BULLSHIT", "DAMNIT", "RETARD", "MASTURBATE", "ERECTION", "BLOWJOB", "HANDJOB", "DILDO", "STRIPPER", "PROSTITUTE"];
+  var BAD_WHOLE = ["ASS", "SEX", "TIT", "TITS", "CUM", "DICK", "COCK", "PUSSY", "BOOBS", "WANK", "CRAP", "DAMN", "HELL", "SEXY", "PORNO", "NIGG", "FAG", "TITTY", "BOOB", "CUNT"];
+  function normalizeWord(w) {
+    var s = String(w || "").toUpperCase()
+      .replace(/0/g, "O").replace(/1/g, "I").replace(/3/g, "E")
+      .replace(/4/g, "A").replace(/5/g, "S").replace(/7/g, "T")
+      .replace(/@/g, "A").replace(/\$/g, "S").replace(/!/g, "I")
+      .replace(/[^A-Z]/g, "");
+    return s.replace(/([A-Z])\1+/g, "$1");
+  }
+  function isCleanWord(w) {
+    var n = normalizeWord(w);
+    if (!n) return true;
+    for (var i = 0; i < BAD_SUBSTR.length; i++) {
+      if (n.indexOf(normalizeWord(BAD_SUBSTR[i])) >= 0) return false;
+    }
+    for (var j = 0; j < BAD_WHOLE.length; j++) {
+      if (n === normalizeWord(BAD_WHOLE[j])) return false;
+    }
+    return true;
+  }
+  var NOT_A_P1_WORD = "Oops! That's not a P1 Bunch word. Try another one!";
+
   /* ================= SIGN FONTS =================
      Five kid-named letter styles. Robust CSS stacks only — no font
      downloads. The chosen stack applies to the sign letters, the
@@ -583,6 +616,7 @@
       return out;
     }
     function buildAssembly() {
+      ensureContrast(); /* backstop: letters can never hide */
       stage = "assemble"; selectedPiece = null;
       letters = asmWord().split("");
       built = letters.map(function () { return false; });
@@ -657,7 +691,8 @@
       var tray = $("asm-tray");
       tray.innerHTML = "";
       var f = signFont(state.font);
-      shuffle(pool.filter(function (p) { return !p.used; })).forEach(function (p) {
+      var unused = pool.filter(function (p) { return !p.used; });
+      shuffle(unused).forEach(function (p) {
         var b = document.createElement("button");
         b.type = "button"; b.className = "piece";
         b.style.background = state.signColor;
@@ -668,6 +703,21 @@
         b.addEventListener("click", function () { tapPiece(b); });
         tray.appendChild(b);
       });
+      /* Self-check: the tray must never come up empty while pieces
+         remain — if anything above went sideways, rebuild it once. */
+      if (tray.children.length === 0 && unused.length > 0) {
+        unused.forEach(function (p) {
+          var b = document.createElement("button");
+          b.type = "button"; b.className = "piece";
+          b.style.background = state.signColor;
+          b.setAttribute("data-q", p.q);
+          b.setAttribute("aria-label", "Letter piece");
+          b.innerHTML = '<span class="glyph pq' + p.q + '" style="font-family:' + f.stack + ";font-weight:" + f.weight + ";color:" + state.letterColor + '">' + p.ch + "</span>";
+          b._piece = p;
+          b.addEventListener("click", function () { tapPiece(b); });
+          tray.appendChild(b);
+        });
+      }
     }
     function tapPiece(b) {
       if (stage !== "assemble" || b._piece.used) return;
@@ -825,11 +875,18 @@
     function scoreOrder() {
       if (state.mode !== "order" || !order) return null;
       var wordOk = asmWord() === order.word;
-      var colorOk = state.signColor === order.color;
+      var colorOk = !order.color || state.signColor === order.color;
       var iconOk = !order.icon || state.icons.indexOf(order.icon) >= 0;
       var fontOk = !order.font || state.font === order.font;
       var borderOk = !order.border || state.border === order.border;
-      if (wordOk && colorOk && iconOk && fontOk && borderOk) return 3;
+      /* Featured (Sign Bank) orders may also ask for a letter color,
+         a shape, a background or a finish — checked only when the
+         card asks for them; generated orders never set these. */
+      var letterOk = !order.letterColor || state.letterColor === order.letterColor;
+      var shapeOk = !order.shape || state.shape === order.shape;
+      var patternOk = !order.pattern || state.pattern === order.pattern;
+      var finishOk = !order.finish || state.finish === order.finish;
+      if (wordOk && colorOk && iconOk && fontOk && borderOk && letterOk && shapeOk && patternOk && finishOk) return 3;
       return wordOk ? 2 : 1;
     }
     function placeSign() {
@@ -895,31 +952,15 @@
     });
 
     /* ---------- levels & modes ---------- */
-    function renderLevelWords() {
-      var box = $("level-words"); if (!box) return;
-      box.innerHTML = "";
-      var lab = document.createElement("p");
-      lab.className = "word-group-label";
-      lab.textContent = "⭐ Level " + state.level + " words — tap one to build it:";
-      box.appendChild(lab);
-      var row = document.createElement("div");
-      row.className = "btn-row word-row";
-      shuffle(wordsForLevel(state.level).slice()).slice(0, 14).forEach(function (w) {
-        var b = document.createElement("button");
-        b.type = "button"; b.className = "chip"; b.textContent = w;
-        b.setAttribute("data-lword", w);
-        b.addEventListener("click", function () { pickWord(w); if (S) S.ding(); });
-        row.appendChild(b);
-      });
-      box.appendChild(row);
-      markWordChips();
-    }
+    /* (Dec 29, Bill: the quick-pick row + library were two pickers
+       saying the same thing — "Don't understand this one. It should
+       be combined." Step 7 is now ONE picker: the full library plus
+       the type-your-own box. renderLevelWords is gone with the row.) */
     function setLevel(l) {
       state.level = l;
       document.querySelectorAll("[data-level]").forEach(function (x) {
         x.classList.toggle("sel", +x.getAttribute("data-level") === l);
       });
-      renderLevelWords();
       if (state.mode === "order") newOrder();
       if (state.mode === "mystery") newMystery();
       buildAssembly();
@@ -937,7 +978,37 @@
       buildAssembly();
       render();
     }
+    /* ---------- Sign Bank Batch 1 — featured orders ----------
+       Real roadside classics converted to kid builds (Sign Bank,
+       Dec 29). Liza's card text is EXACTLY the bank's. Featured
+       orders alternate with generated ones at their level, so they
+       surface in regular play. Scoring checks only what the card
+       actually asks for AND the game can build: B1-4's bird icon is
+       a bank proposal (interim fallback balloon), so its icon is
+       flavor, not a scored requirement; B1-5's vertical-stack
+       layout is likewise a proposal and is not scored. */
+    var FEATURED_ORDERS = [
+      { level: 2, word: "SHOES", letterColor: "#FFC531", icon: "star", shape: "house",
+        text: "☎️ Order from Liza: A shoe shop called! They want the word SHOES in sunny-yellow letters, a STAR picture — and my favorite part — the whole sign shaped like a little HOUSE!" },
+      { level: 3, word: "MOTEL", font: "fancy", pattern: "night", finish: "neon",
+        text: "☎️ Order from Liza: A motel on the old highway wants MOTEL in fancy swirly letters, glowing against the night sky — with a little bird flying over the top!" },
+      { level: 3, word: "THEATER", font: "tall", border: "bulbs",
+        text: "☎️ Order from Liza: The theater wants THEATER stacked tall — one letter under the next — with twinkly bulbs all the way around, like the old movie palaces!" },
+      { level: 2, word: "TACOS", font: "blocky", icon: "sun",
+        text: "☎️ Order from Liza: A taco shop wants TACOS in big blocky letters and a smiley sunshine — their board makes everybody grin, every single day!" }
+    ];
+    var featCount = {};
     function newOrder() {
+      var fl = FEATURED_ORDERS.filter(function (f) { return f.level === state.level; });
+      var n = featCount[state.level] || 0;
+      featCount[state.level] = n + 1;
+      if (fl.length && n % 2 === 0) {
+        var f = fl[Math.floor(n / 2) % fl.length];
+        order = { word: f.word, color: null, colorName: null, icon: f.icon || null, font: f.font || null, border: f.border || null,
+          letterColor: f.letterColor || null, shape: f.shape || null, pattern: f.pattern || null, finish: f.finish || null, featured: true };
+        $("order-text").textContent = f.text;
+        return;
+      }
       var band = wordsForLevel(state.level);
       var col = pickOf(SIGN_COLORS);
       order = { word: pickOf(band), color: col.hex, colorName: col.name, icon: null, font: null, border: null };
@@ -972,7 +1043,12 @@
       ["TRAIN", "🚂"], ["PLANE", "✈️"], ["BOATS", "⛵"], ["BUS", "🚌"], ["SUN", "☀️"],
       ["MOON", "🌙"], ["STAR", "⭐"], ["HEART", "💗"], ["GARDEN", "🌻"], ["TREE", "🌳"],
       ["HOUSE", "🏠"], ["CASTLE", "🏰"], ["CIRCUS", "🎪"], ["BEACH", "🏖️"], ["SNOWMAN", "⛄"],
-      ["VOLCANO", "🌋"], ["RAINBOW", "🌈"], ["MUSIC", "🎵"], ["ART", "🎨"], ["MAGIC", "🪄"]
+      ["VOLCANO", "🌋"], ["RAINBOW", "🌈"], ["MUSIC", "🎵"], ["ART", "🎨"], ["MAGIC", "🪄"],
+      /* Sign Bank Batch 1 (Dec 29) — roadside classics as sentence clues */
+      ["WELCOME", "💎✨ I am shaped like a shiny jewel, and I say HELLO to a whole city of lights!"],
+      ["DREAM", "🎬⭐ My letters stand on a hill and spell a word full of dreams and movie stars!"],
+      ["WASH", "🐘🫧 I am a pink elephant who helps wash cars — and I never forget a bubble!"],
+      ["MOTORS", "🛣️🚗 I am a shield on America's most famous road-trip road!"]
     ];
     function newMystery() {
       var band = wordsForLevel(state.level);
@@ -981,15 +1057,18 @@
       var c = pickOf(options);
       mystery = { word: c[0], clue: c[1], revealed: false };
       state.word = c[0];
-      $("mystery-clue").textContent = c[1];
+      var clueEl = $("mystery-clue");
+      clueEl.textContent = c[1];
+      /* Sentence clues (Sign Bank) get reading-size type, not the
+         giant emoji size. */
+      clueEl.classList.toggle("long", c[1].length > 4);
     }
-    /* The chosen word must LOOK chosen: highlight its chip in both
-       pickers (quick row + library), the same .sel every other picker
-       on the page uses. Called after any re-render of the quick row. */
+    /* The chosen word must LOOK chosen: highlight its chip in the
+       one combined picker, the same .sel every other picker on the
+       page uses. */
     function markWordChips() {
-      document.querySelectorAll("#level-words [data-lword], #word-picker [data-word]").forEach(function (b) {
-        var w = b.getAttribute("data-lword") || b.getAttribute("data-word");
-        b.classList.toggle("sel", w === state.word);
+      document.querySelectorAll("#word-picker [data-word]").forEach(function (b) {
+        b.classList.toggle("sel", b.getAttribute("data-word") === state.word);
       });
     }
     function pickWord(w) {
@@ -999,14 +1078,16 @@
       render(); buildAssembly();
       /* A tap must DO something the player can see from step 7: the
          chip lights up, a toast names the word, and the page glides
-         down to the letter assembly it just built. (Dec 29 bug: the
-         tap rebuilt the off-screen assembly with zero on-screen
-         feedback, so the game looked dead — Bill hit it on his phone.) */
+         down to the letter assembly it just built — the frame AND
+         the pieces tray under it, so the pieces are on screen, not
+         a scroll-hunt away. (Dec 29 bugs: the tap rebuilt the
+         off-screen assembly with zero on-screen feedback, so the
+         game looked dead; then the tray sat below the fold.) */
       markWordChips();
       if (FX) FX.toast("🧩 Building " + w + "! Piece the letters together!");
-      var board = $("asm-board");
-      if (board && board.scrollIntoView) {
-        setTimeout(function () { board.scrollIntoView({ behavior: "smooth", block: "center" }); }, 80);
+      var frame = $("piece-frame");
+      if (frame && frame.scrollIntoView) {
+        setTimeout(function () { frame.scrollIntoView({ behavior: "smooth", block: "center" }); }, 80);
       }
     }
 
@@ -1021,12 +1102,37 @@
         });
       });
     }
+    /* ---------- contrast guard (Dec 29 pieces bug) ----------
+       Bill's phone test: sign color AND letter color both ended up
+       midnight, so the guide letter and every letter piece painted
+       midnight-on-midnight — present, tappable, and INVISIBLE. The
+       game looked like it had no pieces at all. Rule from now on:
+       letters may never match the sign they sit on (and midnight
+       letters may never sit on the night-sky background). If a pick
+       would hide the letters, the letters switch to a color that
+       shows, the swatch row re-syncs, and the player is told why. */
+    function lettersHidden() {
+      if (state.letterColor === state.signColor) return true;
+      if (state.pattern === "night" && state.letterColor === "#22304A") return true;
+      return false;
+    }
+    function ensureContrast() {
+      if (!lettersHidden()) return false;
+      state.letterColor = state.signColor === "#FFFFFF" ? "#22304A" : "#FFFFFF";
+      document.querySelectorAll("[data-letter-color]").forEach(function (x) {
+        x.classList.toggle("sel", x.getAttribute("data-letter-color") === state.letterColor);
+      });
+      return true;
+    }
+    function announceContrast() {
+      $("asm-status").textContent = "👀 Sneaky colors! Letters the same color as the sign disappear — we switched your letter color so you can see them!";
+    }
     bindChips("data-shape", function (v) { state.shape = v; render(); buildAssembly(); });
-    bindChips("data-sign-color", function (v) { state.signColor = v; render(); buildAssembly(); });
-    bindChips("data-letter-color", function (v) { state.letterColor = v; render(); buildAssembly(); });
+    bindChips("data-sign-color", function (v) { state.signColor = v; var fixed = ensureContrast(); render(); buildAssembly(); if (fixed) announceContrast(); });
+    bindChips("data-letter-color", function (v) { state.letterColor = v; var fixed = ensureContrast(); render(); buildAssembly(); if (fixed) announceContrast(); });
     bindChips("data-font", function (v) { state.font = v; render(); buildAssembly(); });
     bindChips("data-border", function (v) { state.border = v; render(); buildAssembly(); });
-    bindChips("data-pattern", function (v) { state.pattern = v; render(); buildAssembly(); });
+    bindChips("data-pattern", function (v) { state.pattern = v; var fixed = ensureContrast(); render(); buildAssembly(); if (fixed) announceContrast(); });
     bindChips("data-finish", function (v) { state.finish = v; render(); buildAssembly(); });
     bindChips("data-mount", function (v) {
       state.mount = v;
@@ -1041,14 +1147,34 @@
     document.querySelectorAll("[data-mode]").forEach(function (b) {
       b.addEventListener("click", function () { setMode(b.getAttribute("data-mode")); if (S) S.ding(); });
     });
+    /* Custom words pass the kid-safe filter on EVERY keystroke: the
+       moment the typed word is a curse word it is stopped — cleared
+       from the box, never applied to the sign, never assembled —
+       and the sign goes back to the word from before typing. */
+    var wordBeforeTyping = state.word;
+    $("word-input").addEventListener("focus", function () { wordBeforeTyping = state.word; });
     $("word-input").addEventListener("input", function (e) {
-      state.word = e.target.value.toUpperCase().replace(/[^A-Z]/g, "").slice(0, 10) || "OPEN";
+      /* Check the RAW text first — leetspeak hides in the digits and
+         symbols, so the filter must see them before they are
+         stripped away. */
+      var raw = e.target.value.toUpperCase().slice(0, 12);
+      var typed = raw.replace(/[^A-Z]/g, "").slice(0, 10);
+      if (!isCleanWord(raw)) {
+        e.target.value = "";
+        state.word = wordBeforeTyping;
+        if (state.mode === "mystery") setMode("free");
+        render(); buildAssembly(); markWordChips();
+        $("asm-status").textContent = "🚫 " + NOT_A_P1_WORD;
+        if (FX) FX.toast("🚫 " + NOT_A_P1_WORD);
+        if (S) S.tryAgain();
+        return;
+      }
+      state.word = typed || "OPEN";
       if (state.mode === "mystery") setMode("free");
       render(); buildAssembly();
       markWordChips();
     });
     renderProg();
-    renderLevelWords();
     render();
     buildAssembly();
   })();
@@ -1234,8 +1360,21 @@
         $("wrap-status").textContent = "Your word is " + state.word + "! Use it on the Word Sign sticker — or print your own sign below!";
       });
     });
+    /* Same kid-safe filter as Build-a-Sign: a curse word is stopped
+       the moment it is typed — cleared, never applied, never printed. */
+    var wrapWordBeforeTyping = state.word;
+    $("wrap-word-input").addEventListener("focus", function () { wrapWordBeforeTyping = state.word; });
     $("wrap-word-input").addEventListener("input", function (e) {
-      state.word = e.target.value.toUpperCase().replace(/[<>&"]/g, "").slice(0, 8) || "OPEN";
+      var raw = e.target.value.toUpperCase().slice(0, 10);
+      var typed = raw.replace(/[<>&"]/g, "").slice(0, 8);
+      if (!isCleanWord(raw)) {
+        e.target.value = "";
+        state.word = wrapWordBeforeTyping;
+        $("wrap-status").textContent = "🚫 " + NOT_A_P1_WORD;
+        if (S) S.tryAgain();
+        return;
+      }
+      state.word = typed || "OPEN";
     });
     /* ---------- sign maker ---------- */
     function makerCfg() {
@@ -1556,10 +1695,14 @@
     var NS = "http://www.w3.org/2000/svg";
     var SPOT_POS = { above: 140, roof: 92, mid: 192, low: 234 };
     var STORES = [
-      { name: "BAKERY", label: "bakery", icon: "🧁", wall: "#FFE3C2", roof: "#E8853D", color: "#FF8A3D", spots: [
-        { k: "above", stars: 3, line: "Perfect spot — everybody can see it!" },
-        { k: "roof", stars: 2, line: "Good spot! Nice and high." },
-        { k: "low", stars: 1, line: "It works! But the truck might block it — want to try a higher spot?" } ] },
+      /* Sign Bank Batch 1 (Dec 29) — B1-1 "The Giant Donut": the
+         bakery's job is the rooftop donut sign, with the bank's
+         exact Liza call-in and Rocco spot lines. */
+      { name: "DONUTS", label: "bakery", icon: "🧁", wall: "#FFE3C2", roof: "#E8853D", color: "#F06595", letter: "#FFFFFF", badge: "🧁",
+        call: "Ring-ring! Next job: the bakery wants a sign NOBODY can miss — a giant donut, right on the roof!", spots: [
+        { k: "roof", stars: 3, line: "Way up high! Drivers can spot that donut from down the street!" },
+        { k: "above", stars: 2, line: "Good spot! It looks extra tasty right over the door." },
+        { k: "low", stars: 1, line: "Hmm — down low, the donut hides behind the parked cars. Want to try higher?" } ] },
       { name: "PIZZA", label: "pizza shop", icon: "🍕", wall: "#FFD9D9", roof: "#C92A2A", color: "#E63329", spots: [
         { k: "roof", stars: 3, line: "Perfect spot — hungry drivers spot it from down the street!" },
         { k: "above", stars: 2, line: "Good spot! Right over the door." },
@@ -1572,10 +1715,14 @@
         { k: "mid", stars: 3, line: "Perfect spot — right where everyone walks by!" },
         { k: "above", stars: 2, line: "Good spot! Over the door works great." },
         { k: "roof", stars: 1, line: "It works! But it's SO high, people below might miss it — want to try lower?" } ] },
-      { name: "ICE CREAM", label: "ice cream shop", icon: "🍦", wall: "#FFD9E8", roof: "#D6336C", color: "#F06595", spots: [
-        { k: "roof", stars: 3, line: "Perfect spot — the whole street can see it!" },
-        { k: "low", stars: 2, line: "Good spot! Right at treat height." },
-        { k: "mid", stars: 1, line: "It works! But the awning shadow covers it — want to try the roof?" } ] },
+      /* Sign Bank Batch 1 (Dec 29) — B1-2 "The Big Arrow": the ice
+         cream shop's job is the big arrow sign, with the bank's
+         exact Liza call-in and Rocco spot lines. */
+      { name: "ICECREAM", label: "ice cream shop", icon: "🍦", wall: "#FFD9E8", roof: "#D6336C", color: "#E63329", letter: "#FFF3D6", badge: "☀️",
+        call: "Ring-ring! Next job: the ice cream shop needs a sign that points everybody straight to the door!", spots: [
+        { k: "roof", stars: 3, line: "Up on the pole, every car on the street can see it!" },
+        { k: "above", stars: 2, line: "Good spot! The arrow shows everybody where to walk in." },
+        { k: "low", stars: 1, line: "Down here the arrow points at the sidewalk. Want to lift it up?" } ] },
       { name: "BOOKS", label: "book store", icon: "📚", wall: "#D8F5E3", roof: "#2B8A3E", color: "#37B24D", spots: [
         { k: "above", stars: 3, line: "Perfect spot — readers spot it from the sidewalk!" },
         { k: "roof", stars: 2, line: "Good spot! High and clear." },
@@ -1611,7 +1758,8 @@
         sign.style.display = "none";
         sign.innerHTML =
           '<rect x="' + (-sz.w / 2) + '" y="-20" width="' + sz.w + '" height="40" rx="9" fill="' + st.color + '" stroke="#22304A" stroke-width="4"/>' +
-          '<text y="1" text-anchor="middle" dominant-baseline="central" font-family="\'Baloo 2\',\'Comic Sans MS\',sans-serif" font-weight="800" font-size="' + sz.font + '" fill="#FFFFFF" letter-spacing="1">' + st.name + "</text>";
+          (st.badge ? '<text x="' + (-sz.w / 2 + 17) + '" y="1" text-anchor="middle" dominant-baseline="central" font-size="19">' + st.badge + "</text>" : "") +
+          '<text x="' + (st.badge ? 9 : 0) + '" y="1" text-anchor="middle" dominant-baseline="central" font-family="\'Baloo 2\',\'Comic Sans MS\',sans-serif" font-weight="800" font-size="' + sz.font + '" fill="' + (st.letter || "#FFFFFF") + '" letter-spacing="1">' + st.name + "</text>";
         g.appendChild(sign);
         var spots = el("g", {});
         spots.style.display = "none";
@@ -1644,7 +1792,7 @@
       var st = STORES[state.idx];
       state.phase = "call";
       if (S) S.ring();
-      $("liza-bubble").textContent = "☎️ Ring-ring! Next job: the " + st.label + " needs its sign!";
+      $("liza-bubble").textContent = st.call ? "☎️ " + st.call : "☎️ Ring-ring! Next job: the " + st.label + " needs its sign!";
       $("rocco-bubble").textContent = "On my way! Let's roll!";
       $("install-status").textContent = "Tap DRIVE to roll to the " + st.label + "!";
       buttons();
@@ -1674,7 +1822,8 @@
       $("inst-sign-slot").innerHTML =
         '<g transform="translate(' + (-sz.w / 2) + ',4)"><g id="inst-sign">' +
         '<rect width="' + sz.w + '" height="40" rx="9" fill="' + st.color + '" stroke="#22304A" stroke-width="4"/>' +
-        '<text x="' + (sz.w / 2) + '" y="21" text-anchor="middle" dominant-baseline="central" font-family="\'Baloo 2\',\'Comic Sans MS\',sans-serif" font-weight="800" font-size="' + sz.font + '" fill="#FFFFFF" letter-spacing="1">' + st.name + "</text>" +
+        (st.badge ? '<text x="17" y="21" text-anchor="middle" dominant-baseline="central" font-size="19">' + st.badge + "</text>" : "") +
+        '<text x="' + (sz.w / 2 + (st.badge ? 9 : 0)) + '" y="21" text-anchor="middle" dominant-baseline="central" font-family="\'Baloo 2\',\'Comic Sans MS\',sans-serif" font-weight="800" font-size="' + sz.font + '" fill="' + (st.letter || "#FFFFFF") + '" letter-spacing="1">' + st.name + "</text>" +
         "</g></g>";
       if (S) S.pop();
       $("inst-boom").style.transform = "rotate(-16deg)";
@@ -1707,7 +1856,12 @@
       var stars = "⭐".repeat(rec.stars) + "☆".repeat(3 - rec.stars);
       $("rocco-bubble").textContent = stars + " " + rec.line;
       if (S) { if (rec.stars === 3) S.cheer(); else S.ding(); }
-      FX.sparkle(b.sign);
+      /* (Dec 29 fix: this called FX.sparkle, which does not exist —
+         P1FX only has confetti + toast. The throw killed counts()
+         and buttons() on EVERY placement: Rocco's line showed, but
+         the counter never moved and the street could never finish.
+         Best-spot placements get the real confetti instead.) */
+      if (rec.stars === 3) FX.confetti();
       var c = counts();
       if (c.lit === STORES.length) {
         state.phase = "done";
