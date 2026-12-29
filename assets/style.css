@@ -212,6 +212,22 @@ section.block{margin-top:34px;}
 
 /* ---------- play hub & games ---------- */
 .game-stage{background:#fff; border:4px solid var(--sky); border-radius:26px; padding:20px; box-shadow:var(--shadow);}
+
+/* ---------- sticky sign preview (Build-a-Sign + Wrap It!) ----------
+   Bill (Dec 29): "the building with sign should be static and you can
+   scroll the different choices" — the preview pins under the sticky
+   site header while the choice sections scroll beneath it, and keeps
+   updating live with every pick. The top offset matches the header:
+   72px normally, 130px when the header wraps to two rows (<=510px). */
+.sticky-preview{
+  position:sticky; top:72px; z-index:40;
+  background:#fff; padding:6px 0 10px;
+  border-radius:0 0 20px 20px;
+  box-shadow:0 16px 18px -16px rgba(34,48,74,.55);
+}
+@media (max-width:510px){
+  .sticky-preview{top:130px;}
+}
 .phone-wrap{text-align:center;}
 #phone-svg{width:130px; margin:6px auto;}
 #phone-svg.ringing{animation:crew-shake .45s ease infinite; transform-origin:50% 90%;}
