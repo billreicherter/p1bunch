@@ -316,6 +316,29 @@ input.wordbox{
 @keyframes driveby{from{transform:translateX(700px);} to{transform:translateX(-240px);}}
 .placed-sticker{cursor:pointer;}
 
+/* print shop */
+.print-out{overflow:hidden; height:0; transition:height 3.6s linear; margin:0 auto; width:fit-content; max-width:100%;}
+.print-out.noanim{transition:none !important;}
+.print-sheet{
+  border:3px solid var(--ink); border-radius:8px; margin:0 auto; position:relative;
+  overflow:hidden; box-shadow:0 4px 10px rgba(34,48,74,.2); background:#fff;
+}
+.sheet-design{position:absolute; inset:0; display:flex; align-items:center; justify-content:center;}
+.sheet-design img{pointer-events:none;}
+.greatjob{font-weight:800; font-size:2.5rem; line-height:1.02; text-align:center; letter-spacing:1px;}
+#printer-light.blink{animation:lightblink .45s steps(2,start) infinite;}
+@keyframes lightblink{50%{opacity:.15;}}
+#printer-svg.printing{animation:printshake .18s linear infinite;}
+@keyframes printshake{0%,100%{transform:translateX(0);}25%{transform:translateX(1.2px);}75%{transform:translateX(-1.2px);}}
+.done-stack{display:flex; gap:10px; flex-wrap:wrap; margin-top:8px; min-height:64px;}
+.mini-print{
+  width:46px; height:58px; border:2.5px solid var(--ink); border-radius:5px; display:flex;
+  align-items:center; justify-content:center; font-size:24px; font-weight:800;
+  box-shadow:0 3px 6px rgba(34,48,74,.18); animation:pop-in .35s ease; overflow:hidden;
+}
+.mini-print.banner{width:66px; height:32px; font-size:15px;}
+.mini-print img{width:80%; height:80%; object-fit:contain;}
+
 /* memory */
 .memory-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:10px; max-width:520px; margin:14px auto;}
 .mcard{aspect-ratio:1; perspective:600px; cursor:pointer; background:none; border:none; padding:0;}

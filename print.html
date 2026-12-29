@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Print Shop — The P1 Bunch</title>
+<meta name="description" content="Valentina's digital printer! Pick a poster, card or banner, mix a design with your favorite colors, and watch it print out!">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/crew-circle.png">
+</head>
+<body>
+<header class="site">
+  <div class="header-in">
+    <a class="brand" href="index.html"><img src="assets/logo.png" alt="The P1 Bunch logo"><span class="brand-name">The <span class="p1">P1</span> Bunch</span></a>
+    <nav class="main" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="watch.html">Watch</a>
+      <a href="play.html" aria-current="page">Play</a>
+      <a href="crew.html">Meet the Crew</a>
+      <a href="cards.html">Kindness Cards</a>
+      <a href="parents.html">Parents</a>
+    </nav>
+    <div class="header-tools">
+      <button class="tool-btn sound sound-toggle" type="button" aria-label="Turn sound on or off">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.4 5.6a9 9 0 0 1 0 12.8"/></svg>
+        <span class="sound-label">Sound: ON</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="block center">
+    <span class="pill">Valentina's favorite game</span>
+    <h1>Print Shop!</h1>
+    <p style="max-width:600px; margin:0 auto;">Valentina's big digital printer can print posters, cards and banners! Mix a design with your favorite colors — then press PRINT and watch it roll out!</p>
+  </section>
+
+  <section class="block">
+    <div class="game-stage">
+      <svg id="printer-svg" viewBox="0 0 520 300" role="img" aria-label="Valentina's friendly digital printer" style="width:100%; max-width:520px; display:block; margin:0 auto;">
+        <!-- sheet waiting in the tray (preview) -->
+        <g id="tray-preview">
+          <rect id="tray-sheet-rect" x="190" y="4" width="140" height="94" rx="4" fill="#FFFFFF" stroke="#22304A" stroke-width="4"/>
+          <g id="tray-design"></g>
+        </g>
+        <!-- printer body -->
+        <rect x="60" y="92" width="400" height="150" rx="26" fill="#845EF7" stroke="#22304A" stroke-width="6"/>
+        <path d="M60 118 a26 26 0 0 1 26-26 h348 a26 26 0 0 1 26 26 v10 H60 Z" fill="#6741D9"/>
+        <rect x="92" y="146" width="88" height="54" rx="9" fill="#BDEBFF" stroke="#22304A" stroke-width="4"/>
+        <text x="136" y="174" text-anchor="middle" dominant-baseline="central" font-family="'Baloo 2','Comic Sans MS',sans-serif" font-weight="800" font-size="19" fill="#22304A">PRINT!</text>
+        <circle id="printer-light" cx="424" cy="140" r="11" fill="#37B24D" stroke="#22304A" stroke-width="3"/>
+        <circle cx="392" cy="172" r="9" fill="#FFC531" stroke="#22304A" stroke-width="3"/>
+        <circle cx="428" cy="172" r="9" fill="#F06595" stroke="#22304A" stroke-width="3"/>
+        <path d="M210 156 q10 -12 20 0 M240 156 q10 -12 20 0" stroke="#22304A" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <path d="M218 182 q17 12 34 0" stroke="#22304A" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <!-- output slot -->
+        <rect x="100" y="222" width="320" height="18" rx="9" fill="#22304A"/>
+        <rect x="96" y="242" width="34" height="14" rx="5" fill="#6741D9" stroke="#22304A" stroke-width="3"/>
+        <rect x="390" y="242" width="34" height="14" rx="5" fill="#6741D9" stroke="#22304A" stroke-width="3"/>
+      </svg>
+      <div class="print-out" id="print-out">
+        <div class="print-sheet" id="print-sheet"><div class="sheet-design" id="sheet-design"></div></div>
+      </div>
+
+      <p class="center" style="font-weight:800; font-size:1.15rem;" id="print-status">Pick what to print, mix your design and colors — then press PRINT!</p>
+      <p class="center" style="font-weight:800; color:var(--ink-soft); margin:2px 0;" id="print-count">Prints made: 0</p>
+      <p style="font-weight:800; margin:10px 0 0;">📥 Done tray — your prints stack up here:</p>
+      <div class="done-stack" id="done-stack"></div>
+
+      <h3>1 · What are we printing?</h3>
+      <div class="btn-row" style="justify-content:flex-start;">
+        <button class="chip sel" type="button" data-product="poster">🖼️ Poster</button>
+        <button class="chip" type="button" data-product="card">💌 Card</button>
+        <button class="chip" type="button" data-product="banner">🎉 Banner</button>
+      </div>
+
+      <h3>2 · Pick a design</h3>
+      <div class="btn-row" style="justify-content:flex-start;">
+        <button class="chip sel" type="button" data-design="star">⭐ Crew Star</button>
+        <button class="chip" type="button" data-design="logo">🎈 P1 Bunch Logo</button>
+        <button class="chip" type="button" data-design="rainbow">🌈 Rainbow Stripes</button>
+        <button class="chip" type="button" data-design="hearts">💗 Hearts</button>
+        <button class="chip" type="button" data-design="checker">🏁 Checker</button>
+        <button class="chip" type="button" data-design="greatjob">🏆 GREAT JOB!</button>
+      </div>
+
+      <h3>3 · Pick the paper color</h3>
+      <div class="swatches">
+        <button class="swatch sel" type="button" data-sheet-color="#FFFFFF" style="background:#FFFFFF" aria-label="White paper"></button>
+        <button class="swatch" type="button" data-sheet-color="#FFF3D6" style="background:#FFF3D6" aria-label="Cream paper"></button>
+        <button class="swatch" type="button" data-sheet-color="#BDEBFF" style="background:#BDEBFF" aria-label="Sky paper"></button>
+        <button class="swatch" type="button" data-sheet-color="#FFD9E8" style="background:#FFD9E8" aria-label="Pink paper"></button>
+        <button class="swatch" type="button" data-sheet-color="#FFE066" style="background:#FFE066" aria-label="Yellow paper"></button>
+        <button class="swatch" type="button" data-sheet-color="#C3F5D5" style="background:#C3F5D5" aria-label="Mint paper"></button>
+        <button class="swatch" type="button" data-sheet-color="#E5DBFF" style="background:#E5DBFF" aria-label="Lilac paper"></button>
+      </div>
+
+      <h3>4 · Pick the ink color</h3>
+      <div class="swatches">
+        <button class="swatch sel" type="button" data-ink-color="#E63329" style="background:#E63329" aria-label="Red ink"></button>
+        <button class="swatch" type="button" data-ink-color="#2D9CDB" style="background:#2D9CDB" aria-label="Blue ink"></button>
+        <button class="swatch" type="button" data-ink-color="#37B24D" style="background:#37B24D" aria-label="Green ink"></button>
+        <button class="swatch" type="button" data-ink-color="#845EF7" style="background:#845EF7" aria-label="Purple ink"></button>
+        <button class="swatch" type="button" data-ink-color="#FF8A3D" style="background:#FF8A3D" aria-label="Orange ink"></button>
+        <button class="swatch" type="button" data-ink-color="#F06595" style="background:#F06595" aria-label="Pink ink"></button>
+        <button class="swatch" type="button" data-ink-color="#FFC531" style="background:#FFC531" aria-label="Yellow ink"></button>
+        <button class="swatch" type="button" data-ink-color="#22304A" style="background:#22304A" aria-label="Midnight ink"></button>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn green big" id="print-btn" type="button">🖨️ PRINT IT!</button>
+        <a class="btn blue" href="play.html">More Games</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <img src="assets/logo.png" alt="The P1 Bunch logo">
+  <p class="promise-line">"We have fun, we learn something new, and we leave every place better than we found it!"</p>
+  <p>© 2026 The P1 Bunch · <a href="parents.html">Parents Corner</a></p>
+  <p class="note-small" style="color:#B9C6DE;">Grown-ups: The P1 Bunch is made by <a href="https://priority1sign.com" target="_blank" rel="noopener">Priority One Signs</a></p>
+</footer>
+
+<button id="backpack-btn" type="button" aria-label="Open my badge backpack">
+  <svg viewBox="0 0 48 48" fill="none" stroke="#22304A" stroke-width="3" stroke-linejoin="round"><path d="M14 16V13a10 10 0 0 1 20 0v3" stroke-linecap="round"/><path d="M10 16h28l-2 24a4 4 0 0 1-4 4H16a4 4 0 0 1-4-4z" fill="#FFC531"/><rect x="17" y="24" width="14" height="11" rx="3" fill="#E63329"/></svg>
+  <span id="backpack-count">0/7</span>
+</button>
+<div id="backpack-panel" role="dialog" aria-label="My badge backpack">
+  <h3 style="margin-top:0;">🎒 My Backpack</h3>
+  <div id="backpack-list"></div>
+  <p class="note-small">Your badges live right here on this device — nowhere else. No account, no sign-up, just your collection.</p>
+  <button class="btn blue" type="button" onclick="document.getElementById('backpack-panel').classList.remove('open')">Close</button>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/site.js"></script>
+<script src="assets/games.js"></script>
+</body>
+</html>

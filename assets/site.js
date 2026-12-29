@@ -65,7 +65,8 @@
     { id: "memory", name: "Memory Master", how: "Win the memory match", color: "#845EF7" },
     { id: "words", name: "Word Finder", how: "Find every word", color: "#37B24D" },
     { id: "mission", name: "Mission Helper", how: "Solve all 6 crew missions", color: "#E63329" },
-    { id: "wrap", name: "Wrap Star", how: "Wrap a vehicle and take it for a spin", color: "#FF8A3D" }
+    { id: "wrap", name: "Wrap Star", how: "Wrap a vehicle and take it for a spin", color: "#FF8A3D" },
+    { id: "print", name: "Print Pro", how: "Print your first poster, card or banner", color: "#12B5A5" }
   ];
   function getBadges() {
     try { return JSON.parse(localStorage.getItem("p1bunch_badges") || "{}"); }

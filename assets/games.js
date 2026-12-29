@@ -583,6 +583,145 @@
     });
   })();
 
+  /* ================= PRINT SHOP =================
+     Valentina's digital printer. Mix product + design + paper + ink,
+     press PRINT, and watch the sheet roll out line by line.
+     Print Pro badge on the first finished printout. */
+  (function initPrint() {
+    var svg = $("printer-svg"); if (!svg) return;
+    var state = { product: "poster", design: "star", sheet: "#FFFFFF", ink: "#E63329", printing: false, made: 0 };
+    var SIZES = { poster: [230, 290], card: [300, 185], banner: [430, 120] };
+    var STAR = "M50 4 L61 38 L97 38 L68 59 L79 93 L50 71 L21 93 L32 59 L3 38 L39 38 Z";
+    var HEART = "M12 21 C4 14 2 9 5 5.5 C7.5 3 11 3.5 12 6.5 C13 3.5 16.5 3 19 5.5 C22 9 20 14 12 21 Z";
+    function designHTML() {
+      var ink = state.ink;
+      if (state.design === "star")
+        return '<svg viewBox="0 0 100 100" style="width:52%; max-height:78%;"><path d="' + STAR + '" fill="' + ink + '" stroke="#22304A" stroke-width="2.5" stroke-linejoin="round"/></svg>';
+      if (state.design === "logo")
+        return '<img src="assets/logo.png" alt="The P1 Bunch logo" style="width:60%; max-height:82%; object-fit:contain;">';
+      if (state.design === "rainbow") {
+        var cols = [ink, "#FF8A3D", "#FFC531", "#37B24D", "#2D9CDB", "#845EF7"];
+        return '<div style="width:100%; height:100%; display:flex; flex-direction:column;">' +
+          cols.map(function (c) { return '<div style="flex:1; background:' + c + ';"></div>'; }).join("") + "</div>";
+      }
+      if (state.design === "hearts") {
+        var one = '<svg viewBox="0 0 24 24" style="width:15%; margin:2.5%;"><path d="' + HEART + '" fill="' + ink + '"/></svg>';
+        return '<div style="display:flex; flex-wrap:wrap; justify-content:center; align-content:center; width:92%; height:92%;">' + one.repeat(12) + "</div>";
+      }
+      if (state.design === "greatjob")
+        return '<div><div class="greatjob" style="color:' + ink + ';">GREAT<br>JOB!</div>' +
+          '<svg viewBox="0 0 100 100" style="width:26%; display:block; margin:8px auto 0;"><path d="' + STAR + '" fill="' + ink + '"/></svg></div>';
+      return ""; /* checker is painted as the design layer's background */
+    }
+    function renderSheet() {
+      var size = SIZES[state.product];
+      var sheet = $("print-sheet");
+      sheet.style.width = size[0] + "px";
+      sheet.style.height = size[1] + "px";
+      sheet.style.background = state.sheet;
+      var d = $("sheet-design");
+      if (state.design === "checker") {
+        d.innerHTML = "";
+        d.style.background = "repeating-conic-gradient(" + state.ink + " 0% 25%, transparent 0% 50%)";
+        d.style.backgroundSize = "52px 52px";
+      } else {
+        d.style.background = "";
+        d.style.backgroundSize = "";
+        d.innerHTML = designHTML();
+      }
+    }
+    function trayGlyph() {
+      var ink = state.ink, cx = 260, cy = 51;
+      if (state.design === "star")
+        return '<path d="' + STAR + '" transform="translate(222,13) scale(0.76)" fill="' + ink + '" stroke="#22304A" stroke-width="3" stroke-linejoin="round"/>';
+      if (state.design === "hearts")
+        return '<path d="' + HEART + '" transform="translate(224,15) scale(3)" fill="' + ink + '" stroke="#22304A" stroke-width="1" stroke-linejoin="round"/>';
+      if (state.design === "rainbow") {
+        var cols = [ink, "#FF8A3D", "#FFC531", "#37B24D", "#2D9CDB", "#845EF7"];
+        return cols.map(function (c, i) { return '<rect x="198" y="' + (14 + i * 13) + '" width="124" height="12" fill="' + c + '"/>'; }).join("");
+      }
+      if (state.design === "checker") {
+        var out = "";
+        for (var r = 0; r < 4; r++) for (var c = 0; c < 6; c++)
+          if ((r + c) % 2 === 0) out += '<rect x="' + (198 + c * 21) + '" y="' + (13 + r * 19) + '" width="21" height="19" fill="' + ink + '"/>';
+        return out;
+      }
+      if (state.design === "greatjob")
+        return '<text x="' + cx + '" y="' + (cy + 2) + '" text-anchor="middle" dominant-baseline="central" font-family="\'Baloo 2\',\'Comic Sans MS\',sans-serif" font-weight="800" font-size="21" fill="' + ink + '">GREAT JOB!</text>';
+      return '<image href="assets/logo.png" x="224" y="15" width="72" height="72"/>';
+    }
+    function renderTray() {
+      $("tray-sheet-rect").setAttribute("fill", state.sheet);
+      $("tray-design").innerHTML = trayGlyph();
+    }
+    function miniGlyph() {
+      if (state.design === "logo") return '<img src="assets/logo.png" alt="">';
+      if (state.design === "rainbow") return "🌈";
+      if (state.design === "checker") return "🏁";
+      if (state.design === "greatjob") return '<span style="color:' + state.ink + '; font-size:.62em; line-height:1;">GREAT<br>JOB!</span>';
+      if (state.design === "hearts") return '<span style="color:' + state.ink + ';">♥</span>';
+      return '<span style="color:' + state.ink + ';">★</span>';
+    }
+    function wire(attr, key) {
+      document.querySelectorAll("[" + attr + "]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          document.querySelectorAll("[" + attr + "]").forEach(function (x) { x.classList.remove("sel"); });
+          b.classList.add("sel");
+          state[key] = b.getAttribute(attr);
+          if (S) S.pop();
+          renderTray();
+          if (!state.printing) $("print-status").textContent = "Looking good! Press PRINT when you're ready!";
+        });
+      });
+    }
+    wire("data-product", "product");
+    wire("data-design", "design");
+    wire("data-sheet-color", "sheet");
+    wire("data-ink-color", "ink");
+    $("print-btn").addEventListener("click", function () {
+      if (state.printing) return;
+      state.printing = true;
+      var btn = $("print-btn");
+      btn.disabled = true;
+      btn.textContent = "🖨️ Printing…";
+      $("printer-light").classList.add("blink");
+      svg.classList.add("printing");
+      if (S) {
+        /* a friendly printer hum + paper whirs (only when sound is on) */
+        S.tone(75, 0, 3.6, "sawtooth", 0.045);
+        S.tone(150, 0, 3.6, "triangle", 0.03);
+        for (var i = 0; i < 6; i++) S.tone(1400, 0.3 + i * 0.55, 0.03, "square", 0.012);
+      }
+      $("print-status").textContent = "Here it comes… watch it print!";
+      var out = $("print-out");
+      out.classList.add("noanim");
+      out.style.height = "0px";
+      renderSheet();
+      if (out.offsetWidth !== undefined) void out.offsetWidth;
+      out.classList.remove("noanim");
+      out.style.height = SIZES[state.product][1] + "px";
+      setTimeout(function () {
+        state.printing = false;
+        state.made++;
+        $("printer-light").classList.remove("blink");
+        svg.classList.remove("printing");
+        btn.disabled = false;
+        btn.textContent = "🖨️ Print Another!";
+        $("print-count").textContent = "Prints made: " + state.made;
+        var mini = document.createElement("div");
+        mini.className = "mini-print" + (state.product === "banner" ? " banner" : "");
+        mini.style.background = state.sheet;
+        mini.style.transform = "rotate(" + (state.made % 2 ? -3 : 3) + "deg)";
+        mini.innerHTML = miniGlyph();
+        $("done-stack").appendChild(mini);
+        $("print-status").textContent = "Ta-da! Your " + state.product + " is printed! 🎉 Print another — your colors are saved!";
+        if (S) S.ding();
+        Badges.award("print");
+      }, 3750);
+    });
+    renderTray();
+  })();
+
   /* ================= MEMORY MATCH ================= */
   (function initMemory() {
     var grid = $("memory-grid"); if (!grid) return;
