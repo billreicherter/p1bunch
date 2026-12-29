@@ -108,8 +108,52 @@
       <p>…or type your own word (ask a grown-up to help spell!):<br>
       <input class="wordbox" id="word-input" type="text" maxlength="10" placeholder="YOUR WORD" aria-label="Type your own sign word"></p>
 
+      <h3>5 · Build it — spell your sign!</h3>
+      <p style="font-weight:700;" id="asm-status">Tap a letter tile, then tap the spot where it goes on the sign!</p>
+      <div class="asm-board" id="asm-board">
+        <div class="asm-slots" id="asm-slots"></div>
+      </div>
+      <p style="font-weight:800; margin:16px 0 6px;">🧩 Letter parts tray — tap a piece, then tap its spot!</p>
+      <div class="asm-tray" id="asm-tray"></div>
+
+      <div id="crane-area" class="hidden">
+        <h3>6 · Crane time — hang it on the shop!</h3>
+        <p style="font-weight:700;" id="crane-status">Your sign is spelled and shining! Here comes the crane…</p>
+        <div class="crane-scene" id="crane-scene">
+          <div class="crane-store">
+            <div class="crane-store-roof"></div>
+            <div class="crane-mount" id="mount-spot" title="The sign goes here!"></div>
+            <div class="crane-awning"></div>
+            <div class="crane-window"></div>
+            <div class="crane-door"></div>
+          </div>
+          <svg class="crane-truck" viewBox="0 0 220 150" aria-hidden="true">
+            <path d="M52 82 L166 16 L176 27 L64 92 Z" fill="#FFC531" stroke="#22304A" stroke-width="4" stroke-linejoin="round"/>
+            <rect x="8" y="90" width="142" height="24" rx="7" fill="#2D9CDB" stroke="#22304A" stroke-width="4"/>
+            <path d="M148 114 V68 h24 l18 20 v26 Z" fill="#FF8A3D" stroke="#22304A" stroke-width="4" stroke-linejoin="round"/>
+            <rect x="156" y="76" width="20" height="16" rx="3" fill="#BDEBFF" stroke="#22304A" stroke-width="3"/>
+            <path d="M96 114 l-8 18 M118 114 l8 18" stroke="#22304A" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="44" cy="122" r="14" fill="#22304A"/><circle cx="44" cy="122" r="6" fill="#fff"/>
+            <circle cx="128" cy="122" r="14" fill="#22304A"/><circle cx="128" cy="122" r="6" fill="#fff"/>
+            <circle cx="182" cy="122" r="14" fill="#22304A"/><circle cx="182" cy="122" r="6" fill="#fff"/>
+          </svg>
+          <div class="crane-rig" id="crane-rig">
+            <div class="crane-cable" id="crane-cable"></div>
+            <div class="crane-swing" id="crane-swing">
+              <div class="crane-hook"></div>
+              <div class="crane-sign" id="crane-sign">OPEN</div>
+            </div>
+          </div>
+          <div class="crane-ground"></div>
+        </div>
+        <div class="btn-row">
+          <button class="btn yellow big" id="lift-btn" type="button">🏗️ Lift It!</button>
+          <button class="btn green big hidden" id="place-btn" type="button">🎯 Place It!</button>
+          <button class="btn red big hidden" id="again-btn" type="button">🔁 Build Another!</button>
+        </div>
+      </div>
+
       <div class="btn-row">
-        <button class="btn red big" id="hang-sign" type="button">🪧 Hang My Sign!</button>
         <a class="btn blue" href="play.html">More Games</a>
       </div>
     </div>

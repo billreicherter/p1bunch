@@ -185,7 +185,11 @@
     ringPhone();
   })();
 
-  /* ================= BUILD-A-SIGN ================= */
+  /* ================= BUILD-A-SIGN =================
+     Design it (shape/colors/word) → ASSEMBLE it (spell the word with
+     letter tiles) → the letters chase-light to read the word aloud →
+     CRANE finale: lift the finished sign and install it on the shop.
+     The Sign Builder badge fires at the install, not before. */
   (function initBuild() {
     var svg = $("build-svg"); if (!svg) return;
     var state = { shape: "rect", signColor: "#E63329", letterColor: "#FFFFFF", word: "OPEN" };
@@ -200,47 +204,234 @@
       var size = Math.min(64, Math.floor(300 / Math.max(3, w.length * 0.58)));
       textEl.setAttribute("font-size", size);
     }
+
+    /* ---------- step 5: letter assembly ---------- */
+    var stage = "assemble"; // assemble → chase → crane → lifting → ready-to-place → placing → installed
+    var letters = [], filled = [], selectedTile = null;
+    function asmWord() {
+      var w = (state.word || "OPEN").toUpperCase().replace(/\s+/g, "");
+      return w || "OPEN";
+    }
+    function buildAssembly() {
+      stage = "assemble"; selectedTile = null; filled = [];
+      letters = asmWord().split("");
+      var board = $("asm-board");
+      board.style.background = state.signColor;
+      board.style.boxShadow = "";
+      var slotsEl = $("asm-slots");
+      slotsEl.innerHTML = "";
+      letters.forEach(function (ch, i) {
+        var s = document.createElement("div");
+        s.className = "asm-slot";
+        s.setAttribute("data-idx", i);
+        s.setAttribute("data-letter", ch);
+        s.setAttribute("role", "button");
+        s.setAttribute("aria-label", "Letter spot " + (i + 1));
+        s.addEventListener("click", function () { tapSlot(s); });
+        slotsEl.appendChild(s);
+        filled.push(false);
+      });
+      var tray = $("asm-tray");
+      tray.innerHTML = "";
+      shuffle(letters.slice()).forEach(function (ch) {
+        var t = document.createElement("button");
+        t.type = "button"; t.className = "asm-tile"; t.textContent = ch;
+        t.setAttribute("data-letter", ch);
+        t.addEventListener("click", function () { tapTile(t); });
+        tray.appendChild(t);
+      });
+      $("asm-status").textContent = "Tap a letter tile, then tap the spot where it goes on the sign!";
+      $("crane-area").classList.add("hidden");
+    }
+    function tapTile(t) {
+      if (stage !== "assemble" || t.classList.contains("used")) return;
+      if (selectedTile === t) { t.classList.remove("sel"); selectedTile = null; return; }
+      if (selectedTile) selectedTile.classList.remove("sel");
+      selectedTile = t; t.classList.add("sel");
+      if (S) S.pop();
+    }
+    function tapSlot(s) {
+      if (stage !== "assemble") return;
+      var idx = +s.getAttribute("data-idx");
+      if (filled[idx]) return;
+      if (!selectedTile) {
+        $("asm-status").textContent = "Pick a letter tile from the tray first — you can do it!";
+        if (S) S.tryAgain();
+        return;
+      }
+      if (selectedTile.getAttribute("data-letter") === s.getAttribute("data-letter")) {
+        filled[idx] = true;
+        s.classList.add("filled");
+        s.textContent = s.getAttribute("data-letter");
+        s.style.color = state.letterColor;
+        selectedTile.classList.add("used");
+        selectedTile.classList.remove("sel");
+        selectedTile = null;
+        if (S) S.pop();
+        var left = filled.filter(function (f) { return !f; }).length;
+        if (left === 0) startChase();
+        else $("asm-status").textContent = "Yes! " + left + (left === 1 ? " letter" : " letters") + " to go!";
+      } else {
+        var t = selectedTile;
+        s.classList.add("wobble"); t.classList.add("wobble");
+        setTimeout(function () { s.classList.remove("wobble"); t.classList.remove("wobble"); }, 480);
+        t.classList.remove("sel"); selectedTile = null;
+        if (S) S.tryAgain();
+        $("asm-status").textContent = "Good try! That piece goes in a different spot.";
+      }
+    }
+    /* The sign reads itself: letters light up left → right, one by one. */
+    function startChase() {
+      stage = "chase";
+      var slots = $("asm-slots").children;
+      for (var i = 0; i < slots.length; i++) {
+        (function (el, k) {
+          setTimeout(function () {
+            el.classList.add("lit");
+            if (S) S.tone(523 + k * 70, 0, 0.16, "triangle", 0.18);
+          }, 260 * k);
+        })(slots[i], i);
+      }
+      setTimeout(function () {
+        $("asm-board").style.boxShadow = "0 0 36px 10px " + state.signColor;
+        if (S) S.cheer();
+        FX.confetti();
+        $("asm-status").textContent = "You spelled " + asmWord() + "! Your sign is shining! 🎉";
+        stage = "crane";
+        showCrane();
+      }, 260 * slots.length + 400);
+    }
+
+    /* ---------- step 6: crane install finale ---------- */
+    function showCrane() {
+      var sign = $("crane-sign");
+      sign.textContent = asmWord();
+      sign.style.background = state.signColor;
+      sign.style.color = state.letterColor;
+      sign.className = "crane-sign shape-" + state.shape;
+      $("crane-area").classList.remove("hidden");
+      resetCrane();
+      $("crane-status").textContent = "The crane truck is here! Tap LIFT IT! to pick up your sign.";
+      var area = $("crane-area");
+      if (area.scrollIntoView) area.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+    function resetCrane() {
+      var rig = $("crane-rig"), cable = $("crane-cable");
+      rig.classList.add("noanim");
+      rig.style.left = "20%";
+      cable.style.height = "56px";
+      rig.classList.remove("sway");
+      $("crane-sign").classList.remove("installed");
+      $("lift-btn").classList.remove("hidden");
+      $("place-btn").classList.add("hidden");
+      $("again-btn").classList.add("hidden");
+      if (rig.offsetWidth !== undefined) void rig.offsetWidth;
+      setTimeout(function () { rig.classList.remove("noanim"); }, 40);
+    }
+    function sparkleBurst() {
+      var swing = $("crane-swing");
+      var marks = ["✨", "⭐", "✨", "⭐", "✨", "⭐"];
+      marks.forEach(function (m, i) {
+        var sp = document.createElement("span");
+        sp.className = "sparkle";
+        sp.textContent = m;
+        sp.style.left = (6 + i * 17) + "%";
+        sp.style.top = (i % 2 ? "58%" : "-14px");
+        swing.appendChild(sp);
+        setTimeout(function () { sp.remove(); }, 900);
+      });
+    }
+    $("lift-btn").addEventListener("click", function () {
+      if (stage !== "crane") return;
+      stage = "lifting";
+      $("lift-btn").classList.add("hidden");
+      var rig = $("crane-rig"), cable = $("crane-cable");
+      $("crane-status").textContent = "Down comes the hook…";
+      cable.style.height = "228px";
+      setTimeout(function () {
+        $("crane-status").textContent = "Hooked on! Going up, up, up…";
+        if (S) S.pop();
+        cable.style.height = "94px";
+        rig.classList.add("sway");
+      }, 900);
+      setTimeout(function () {
+        $("crane-status").textContent = "Swinging it over the shop — nice and easy…";
+        rig.style.left = "79%";
+      }, 2000);
+      setTimeout(function () {
+        stage = "ready-to-place";
+        $("crane-status").textContent = "It's right over the glowing spot! Tap PLACE IT!";
+        $("place-btn").classList.remove("hidden");
+        if (S) S.ding();
+      }, 3250);
+    });
+    function placeSign() {
+      if (stage !== "ready-to-place") return;
+      stage = "placing";
+      $("place-btn").classList.add("hidden");
+      $("crane-status").textContent = "Lowering it in…";
+      $("crane-cable").style.height = "76px";
+      setTimeout(function () {
+        $("crane-rig").classList.remove("sway");
+        var sign = $("crane-sign");
+        sign.classList.add("installed");
+        /* a friendly wobble as it settles — never a drop, never a fail */
+        sign.animate([
+          { transform: "rotate(1.6deg)" }, { transform: "rotate(-1.2deg)" },
+          { transform: "rotate(0.6deg)" }, { transform: "rotate(0deg)" }
+        ], { duration: 550, easing: "ease-out" });
+        sparkleBurst();
+        if (S) S.cheer();
+        FX.confetti();
+        $("crane-status").textContent = "You installed your sign! Now the whole street can see it! 🌟";
+        stage = "installed";
+        $("again-btn").classList.remove("hidden");
+        Badges.award("builder");
+      }, 950);
+    }
+    $("place-btn").addEventListener("click", placeSign);
+    $("mount-spot").addEventListener("click", placeSign);
+    $("again-btn").addEventListener("click", function () {
+      buildAssembly();
+      var b = $("asm-board");
+      if (b.scrollIntoView) b.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+
+    /* ---------- pickers (any change starts a fresh sign) ---------- */
     document.querySelectorAll("[data-shape]").forEach(function (b) {
       b.addEventListener("click", function () {
         document.querySelectorAll("[data-shape]").forEach(function (x) { x.classList.remove("sel"); });
         b.classList.add("sel"); state.shape = b.getAttribute("data-shape");
-        if (S) S.pop(); render();
+        if (S) S.pop(); render(); buildAssembly();
       });
     });
     document.querySelectorAll("[data-sign-color]").forEach(function (b) {
       b.addEventListener("click", function () {
         document.querySelectorAll("[data-sign-color]").forEach(function (x) { x.classList.remove("sel"); });
         b.classList.add("sel"); state.signColor = b.getAttribute("data-sign-color");
-        if (S) S.pop(); render();
+        if (S) S.pop(); render(); buildAssembly();
       });
     });
     document.querySelectorAll("[data-letter-color]").forEach(function (b) {
       b.addEventListener("click", function () {
         document.querySelectorAll("[data-letter-color]").forEach(function (x) { x.classList.remove("sel"); });
         b.classList.add("sel"); state.letterColor = b.getAttribute("data-letter-color");
-        if (S) S.pop(); render();
+        if (S) S.pop(); render(); buildAssembly();
       });
     });
     document.querySelectorAll("[data-word]").forEach(function (b) {
       b.addEventListener("click", function () {
         state.word = b.getAttribute("data-word");
         $("word-input").value = "";
-        if (S) S.ding(); render();
+        if (S) S.ding(); render(); buildAssembly();
       });
     });
     $("word-input").addEventListener("input", function (e) {
-      state.word = e.target.value.toUpperCase().slice(0, 10) || "OPEN"; render();
-    });
-    $("hang-sign").addEventListener("click", function () {
-      var sign = $("sign-group");
-      sign.animate([
-        { transform: "translateY(-46px)", opacity: 0.3 },
-        { transform: "translateY(0)", opacity: 1 }
-      ], { duration: 650, easing: "cubic-bezier(.2,.8,.3,1.2)" });
-      if (S) S.cheer();
-      Badges.award("builder");
+      state.word = e.target.value.toUpperCase().slice(0, 10) || "OPEN";
+      render(); buildAssembly();
     });
     render();
+    buildAssembly();
   })();
 
   /* ================= MEMORY MATCH ================= */
