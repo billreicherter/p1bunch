@@ -441,6 +441,10 @@ input.wordbox{
 .coloring-svg .fillable{stroke:var(--ink); stroke-width:5; stroke-linejoin:round; stroke-linecap:round; cursor:pointer; transform-box:fill-box; transform-origin:center;}
 .coloring-svg .lineonly{fill:none; stroke:var(--ink); stroke-width:5; stroke-linejoin:round; stroke-linecap:round;}
 .scene-tabs{display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-bottom:8px;}
+.fleet-label{text-align:center; font-weight:800; font-size:1.15rem; margin:16px 0 6px;}
+.scene-tab .tab-thumb{width:44px; height:30px; vertical-align:-9px; margin-right:7px;}
+.scene-tab .tab-thumb *{fill:currentColor;}
+.coloring-svg text.fillable{font-family:'Baloo 2',sans-serif; font-weight:800; font-size:21px; paint-order:stroke; stroke-width:4;}
 
 /* watch */
 .ep-card{text-decoration:none; color:var(--ink); display:block;}
