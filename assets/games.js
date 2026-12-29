@@ -2246,25 +2246,45 @@
     }
     return "";
   }
+  function heroShield(s) {
+    /* Superman-style chest shield (Bill, Dec 29): the strength's emblem
+       sits BIG inside a bold shield on the hero's chest — strength-color
+       rim, dark outline, cream field, dark inner ring — so a kid reads
+       it instantly as THE hero's badge, like Superman's S. The emblem
+       swaps with the strength pick because heroSVG is rebuilt per hero. */
+    var ec = s.id === "honesty" ? s.dark : s.color; /* yellow sun needs the darker gold on cream */
+    return '<g class="h-shield">'
+      + '<path d="M150 290C117 269 103 241 103 201v-11h94v11c0 40-14 68-47 89z" fill="' + s.color + '" stroke="#22304A" stroke-width="5" stroke-linejoin="round"/>'
+      + '<path d="M150 277C125 261 114 238 114 203v-2h72v2c0 35-11 58-36 74z" fill="#FFF9EF" stroke="' + s.dark + '" stroke-width="4" stroke-linejoin="round"/>'
+      + '<g transform="translate(120.5 201) scale(0.59)">' + heroEmblem(s.emblem, ec) + '</g>'
+      + '</g>';
+  }
   function heroSVG(s, d, a) {
-    return '<svg viewBox="0 0 300 360" role="img" aria-label="Your sign superhero">'
-      + '<path d="M54 84C8 150 6 258 42 334h216c36-76 34-184-12-250-48 26-144 26-192 0z" fill="' + s.dark + '"/>'
+    /* Animated hero (Bill, Dec 29): the parts are grouped so CSS can
+       move them — .h-bob floats the whole hero, .h-cape flutters,
+       .h-arm-l/.h-arm-r sway (and fly up under #hero-figure.cheering),
+       .h-shield pops for the celebration. See style.css hero section. */
+    return '<svg class="hero-svg" viewBox="0 0 300 360" role="img" aria-label="Your sign superhero">'
+      + '<g class="h-bob">'
+      + '<g class="h-cape"><path d="M54 84C8 150 6 258 42 334h216c36-76 34-184-12-250-48 26-144 26-192 0z" fill="' + s.dark + '"/></g>'
       + '<rect x="102" y="316" width="34" height="24" rx="9" fill="#22304A"/>'
       + '<rect x="164" y="316" width="34" height="24" rx="9" fill="#22304A"/>'
-      + '<rect x="24" y="176" width="38" height="17" rx="8.5" fill="' + s.color + '" stroke="#22304A" stroke-width="3.5" transform="rotate(-18 43 184)"/>'
-      + '<rect x="238" y="176" width="38" height="17" rx="8.5" fill="' + s.color + '" stroke="#22304A" stroke-width="3.5" transform="rotate(18 257 184)"/>'
       + '<rect x="55" y="76" width="190" height="238" rx="26" fill="' + s.color + '" stroke="#22304A" stroke-width="5"/>'
       + '<rect x="71" y="92" width="158" height="206" rx="18" fill="#FFF9EF"/>'
       + '<circle cx="126" cy="140" r="7.5" fill="#22304A"/><circle cx="174" cy="140" r="7.5" fill="#22304A"/>'
       + '<circle cx="129" cy="137" r="2.6" fill="#fff"/><circle cx="177" cy="137" r="2.6" fill="#fff"/>'
       + '<circle cx="106" cy="161" r="8" fill="#F06595" opacity=".5"/><circle cx="194" cy="161" r="8" fill="#F06595" opacity=".5"/>'
       + '<path d="M131 160q19 17 38 0" fill="none" stroke="#22304A" stroke-width="4.5" stroke-linecap="round"/>'
-      + '<circle cx="150" cy="238" r="31" fill="#fff" stroke="#22304A" stroke-width="4"/>'
-      + '<g transform="translate(124 212) scale(0.52)">' + heroEmblem(s.emblem, s.color) + '</g>'
+      /* arms draw ON TOP of the board so the celebration swing-up stays
+         visible instead of sliding behind the sign body */
+      + '<g class="h-arm-l"><rect x="10" y="176" width="54" height="17" rx="8.5" fill="' + s.color + '" stroke="#22304A" stroke-width="3.5" transform="rotate(-18 37 184)"/></g>'
+      + '<g class="h-arm-r"><rect x="236" y="176" width="54" height="17" rx="8.5" fill="' + s.color + '" stroke="#22304A" stroke-width="3.5" transform="rotate(18 263 184)"/></g>'
+      + heroShield(s)
       + '<g transform="translate(102 2)">' + heroDessertArt(d.id) + '</g>'
       + '<g transform="translate(214 246)">' + heroPropArt(a.prop) + '</g>'
-      + '<path d="M36 100l3 7.5L46.5 110 39 113.5 36 121l-3-7.5L25.5 110 33 106.5z" fill="#FFC531"/>'
-      + '<path d="M262 92l2.4 6 6 2.4-6 2.4-2.4 6-2.4-6-6-2.4 6-2.4z" fill="#FFC531"/>'
+      + '<path class="h-spark" d="M36 100l3 7.5L46.5 110 39 113.5 36 121l-3-7.5L25.5 110 33 106.5z" fill="#FFC531"/>'
+      + '<path class="h-spark two" d="M262 92l2.4 6 6 2.4-6 2.4-2.4 6-2.4-6-6-2.4 6-2.4z" fill="#FFC531"/>'
+      + '</g>'
       + '</svg>';
   }
   (function initHero() {
@@ -2308,6 +2328,14 @@
     fillChoices(gS, HERO_STRENGTHS, "s", function () { go(2); });
     fillChoices(gD, HERO_DESSERTS, "d", function () { go(3); });
     fillChoices(gA, HERO_ACTIVITIES, "a", finish);
+    function celebrate() {
+      var f = $("hero-figure");
+      if (!f) return;
+      f.classList.remove("cheering");
+      void f.offsetWidth; /* restart the animation if it is already running */
+      f.classList.add("cheering");
+      setTimeout(function () { f.classList.remove("cheering"); }, 1000);
+    }
     function finish() {
       var s = picks.s, d = picks.d, a = picks.a;
       if (!s || !d || !a) return;
@@ -2324,6 +2352,11 @@
       show("hero-result");
       dots(4);
       scrollTop();
+      var fig = $("hero-figure");
+      fig.classList.remove("enter");
+      void fig.offsetWidth;
+      fig.classList.add("enter"); /* heroic landing, then the celebration */
+      setTimeout(celebrate, 700);
       Badges.award("hero");
     }
     var speakBtn = $("hero-speak");
@@ -2338,6 +2371,7 @@
           u.rate = 0.95;
           u.pitch = 1.1;
           window.speechSynthesis.speak(u);
+          celebrate(); /* arms up, chest out while the mission is read */
         } catch (e) { FX.toast("Your hero's mission is right there to read!"); }
       });
     }
@@ -2345,6 +2379,7 @@
     if (again) again.addEventListener("click", function () {
       picks = { s: null, d: null, a: null };
       missionText = "";
+      $("hero-figure").classList.remove("enter", "cheering");
       document.querySelectorAll(".hero-choices .choice").forEach(function (x) { x.classList.remove("sel"); });
       if ("speechSynthesis" in window) { try { window.speechSynthesis.cancel(); } catch (e) {} }
       if (S) S.pop();
