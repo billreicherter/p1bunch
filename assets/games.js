@@ -281,37 +281,68 @@
   /* ================= WORD SEARCH ================= */
   (function initWords() {
     var gridEl = $("ws-grid"); if (!gridEl) return;
-    var WORDS = ["SIGN", "CREW", "BUILD", "SAFETY", "TEAM", "HELP"];
-    var N = 10, cells = [], placed = {}, startCell = null, foundCount = 0;
+    /* Word bank: every puzzle deals 6 fresh words at random, so the
+       "New Puzzle" button really does bring new words — not just a
+       reshuffle of the same six. */
+    var BANK = [
+      { w: "SIGN", ic: "🪧" }, { w: "CREW", ic: "👋" }, { w: "BUILD", ic: "🔨" },
+      { w: "SAFETY", ic: "🦺" }, { w: "TEAM", ic: "🤝" }, { w: "HELP", ic: "💛" },
+      { w: "TRUCK", ic: "🚚" }, { w: "LADDER", ic: "🪜" }, { w: "PAINT", ic: "🎨" },
+      { w: "TOOLS", ic: "🧰" }, { w: "KIND", ic: "💚" }, { w: "SHARE", ic: "🤲" },
+      { w: "SMILE", ic: "😊" }, { w: "LEARN", ic: "📚" }, { w: "PLAY", ic: "🧸" },
+      { w: "SING", ic: "🎤" }, { w: "CALL", ic: "📞" }, { w: "RING", ic: "🔔" },
+      { w: "STAR", ic: "⭐" }, { w: "FIX", ic: "🔧" }, { w: "LIFT", ic: "💪" },
+      { w: "TAPE", ic: "📏" }, { w: "GLOVE", ic: "🧤" }, { w: "HAPPY", ic: "😄" },
+      { w: "PROUD", ic: "🏆" }, { w: "BRAVE", ic: "🦁" }, { w: "CLEAN", ic: "🧼" },
+      { w: "BOLT", ic: "🔩" }, { w: "NAIL", ic: "📌" }
+    ];
+    var PER_ROUND = 6;
+    var N = 10, cells = [], placed = {}, active = [], activeWords = [], startCell = null, foundCount = 0;
     var FILL = "ABCDEFGHIKLMNOPRSTUWY";
     function rc(r, c) { return cells[r * N + c]; }
+    /* Try to place one word; returns its coords, or null if it won't fit. */
+    function tryPlace(letters, w) {
+      var tries = 0;
+      while (tries++ < 300) {
+        var horiz = Math.random() < 0.5, rev = Math.random() < 0.5;
+        var word = rev ? w.split("").reverse().join("") : w;
+        var r = Math.floor(Math.random() * N), c = Math.floor(Math.random() * N);
+        var dr = horiz ? 0 : 1, dc = horiz ? 1 : 0;
+        var er = r + dr * (w.length - 1), ec = c + dc * (w.length - 1);
+        if (er >= N || ec >= N) continue;
+        var ok = true;
+        for (var k = 0; k < w.length; k++) {
+          var cur = letters[(r + dr * k) * N + (c + dc * k)];
+          if (cur && cur !== word[k]) { ok = false; break; }
+        }
+        if (!ok) continue;
+        var coords = [];
+        for (var k2 = 0; k2 < w.length; k2++) {
+          var rr = r + dr * k2, cc = c + dc * k2;
+          letters[rr * N + cc] = word[k2]; coords.push([rr, cc]);
+        }
+        return coords;
+      }
+      return null;
+    }
     function build() {
       var letters = [];
       for (var i = 0; i < N * N; i++) letters.push(null);
-      placed = {}; foundCount = 0; startCell = null;
-      WORDS.forEach(function (w) {
-        var tries = 0;
-        while (tries++ < 300) {
-          var horiz = Math.random() < 0.5, rev = Math.random() < 0.5;
-          var word = rev ? w.split("").reverse().join("") : w;
-          var r = Math.floor(Math.random() * N), c = Math.floor(Math.random() * N);
-          var dr = horiz ? 0 : 1, dc = horiz ? 1 : 0;
-          var er = r + dr * (w.length - 1), ec = c + dc * (w.length - 1);
-          if (er >= N || ec >= N) continue;
-          var ok = true;
-          for (var k = 0; k < w.length; k++) {
-            var cur = letters[(r + dr * k) * N + (c + dc * k)];
-            if (cur && cur !== word[k]) { ok = false; break; }
-          }
-          if (!ok) continue;
-          var coords = [];
-          for (var k2 = 0; k2 < w.length; k2++) {
-            var rr = r + dr * k2, cc = c + dc * k2;
-            letters[rr * N + cc] = word[k2]; coords.push([rr, cc]);
-          }
-          placed[w] = coords; break;
-        }
-      });
+      placed = {}; active = []; activeWords = []; foundCount = 0; startCell = null;
+      /* Deal fresh words in random order until 6 are in the grid. If a
+         word won't fit, the next bank word takes its place — so the
+         list below always shows exactly the words in this puzzle. */
+      var deal = shuffle(BANK.slice());
+      for (var di = 0; di < deal.length && active.length < PER_ROUND; di++) {
+        var coords = tryPlace(letters, deal[di].w);
+        if (coords) { placed[deal[di].w] = coords; active.push(deal[di]); activeWords.push(deal[di].w); }
+      }
+      var listEl = document.querySelector(".ws-words");
+      if (listEl) {
+        listEl.innerHTML = active.map(function (e) {
+          return '<li data-word="' + e.w + '">' + e.w + " " + e.ic + "</li>";
+        }).join("");
+      }
       gridEl.innerHTML = ""; cells = [];
       for (var r2 = 0; r2 < N; r2++) for (var c2 = 0; c2 < N; c2++) {
         var ch = letters[r2 * N + c2] || FILL[Math.floor(Math.random() * FILL.length)];
@@ -321,8 +352,7 @@
         b.addEventListener("click", onTap);
         gridEl.appendChild(b); cells.push(b);
       }
-      document.querySelectorAll(".ws-words li").forEach(function (li) { li.classList.remove("done"); });
-      $("ws-status").textContent = "Find all 6 words! Tap the FIRST letter, then the LAST letter of a word.";
+      $("ws-status").textContent = "Find all " + activeWords.length + " words! Tap the FIRST letter, then the LAST letter of a word.";
     }
     function clearSel() {
       cells.forEach(function (x) { x.classList.remove("start", "path"); });
@@ -342,18 +372,18 @@
       else if (c1 === c2) { var s2 = Math.min(r1, r2); for (var r = s2; r <= Math.max(r1, r2); r++) seg.push(rc(r, c1)); }
       var str = seg.map(function (x) { return x.textContent; }).join("");
       var strR = str.split("").reverse().join("");
-      var hit = WORDS.indexOf(str) >= 0 ? str : (WORDS.indexOf(strR) >= 0 ? strR : null);
+      var hit = activeWords.indexOf(str) >= 0 ? str : (activeWords.indexOf(strR) >= 0 ? strR : null);
       if (hit && placed[hit]) {
         seg.forEach(function (x) { x.classList.add("found"); x.classList.remove("start", "path"); });
         var li = document.querySelector('.ws-words li[data-word="' + hit + '"]');
         if (li) li.classList.add("done");
         delete placed[hit]; foundCount++;
         if (S) S.ding();
-        if (foundCount >= WORDS.length) {
+        if (foundCount >= activeWords.length) {
           $("ws-status").textContent = "You found every word! Amazing, Word Finder!";
           setTimeout(function () { Badges.award("words"); }, 400);
         } else {
-          $("ws-status").textContent = "You found " + hit + "! " + (WORDS.length - foundCount) + " to go!";
+          $("ws-status").textContent = "You found " + hit + "! " + (activeWords.length - foundCount) + " to go!";
         }
       } else {
         if (S) S.tryAgain();
