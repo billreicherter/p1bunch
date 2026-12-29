@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="8.5in" height="11in" viewBox="0 0 816 1056" role="img" aria-label="The Friendly Storefront">
+<title>The Friendly Storefront — printable Encouragement Card from The P1 Bunch</title>
+<g fill="none" stroke="#22304A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" font-family="'Baloo 2','Comic Sans MS',Verdana,Geneva,sans-serif" color="#22304A">
+  <rect x="40" y="40" width="736" height="976" rx="26" stroke="#9AA7BD" stroke-width="2.5" stroke-dasharray="12 9" fill="white"/>
+  <text x="408" y="112" text-anchor="middle" font-size="42" font-weight="bold" fill="#22304A" stroke="none" letter-spacing="3">ENCOURAGEMENT CARD</text>
+  <text x="408" y="150" text-anchor="middle" font-size="23" fill="#22304A" stroke="none">Color it, finish the message, and mail it to brighten somebody's day!</text>
+
+  <!-- friendly storefront -->
+  <line x1="110" y1="522" x2="706" y2="522"/>
+  <g><line x1="174" y1="214" x2="188" y2="214"/><line x1="164" y1="238" x2="174" y2="248"/><line x1="140" y1="248" x2="140" y2="262"/><line x1="116" y1="238" x2="106" y2="248"/><line x1="106" y1="214" x2="92" y2="214"/><line x1="116" y1="190" x2="106" y2="180"/><line x1="140" y1="180" x2="140" y2="166"/><line x1="164" y1="190" x2="174" y2="180"/><circle cx="140" cy="214" r="26"/></g>
+  <path d="M 611 222 a 26 20 0 0 1 6 -22 a 30 22 0 0 1 52 -6 a 24 18 0 0 1 20 21 a 20 15 0 0 1 -12 21 H 611 Z"/>
+  <rect x="216" y="238" width="384" height="284"/>
+  <path d="M 196 238 L 408 176 L 620 238" fill="none"/>
+  <!-- sign board on the shop -->
+  <rect x="266" y="256" width="284" height="56" rx="12"/>
+  <path d="M 408 292.1 C 386.8 276.9, 394.4 259.0, 408 270.9 C 421.6 259.0, 429.2 276.9, 408 292.1 Z"/>
+  <polygon points="316.0,271.0 319.2,279.6 328.4,280.0 321.2,285.7 323.6,294.5 316.0,289.5 308.4,294.5 310.8,285.7 303.6,280.0 312.8,279.6"/>
+  <polygon points="500.0,271.0 503.2,279.6 512.4,280.0 505.2,285.7 507.6,294.5 500.0,289.5 492.4,294.5 494.8,285.7 487.6,280.0 496.8,279.6"/>
+  <!-- awning -->
+  <line x1="236" y1="356" x2="580" y2="356"/>
+  <path d="M 236 356 a 17 15 0 0 0 34 0" fill="none"/><path d="M 270 356 a 17 15 0 0 0 34 0" fill="none"/><path d="M 304 356 a 17 15 0 0 0 34 0" fill="none"/><path d="M 338 356 a 17 15 0 0 0 34 0" fill="none"/><path d="M 372 356 a 17 15 0 0 0 34 0" fill="none"/><path d="M 406 356 a 17 15 0 0 0 34 0" fill="none"/><path d="M 440 356 a 17 15 0 0 0 34 0" fill="none"/><path d="M 474 356 a 17 15 0 0 0 34 0" fill="none"/><path d="M 508 356 a 17 15 0 0 0 34 0" fill="none"/><path d="M 542 356 a 17 15 0 0 0 34 0" fill="none"/><path d="M 576 356 a 17 15 0 0 0 34 0" fill="none"/>
+  <!-- door + window -->
+  <rect x="262" y="404" width="76" height="118"/>
+  <circle cx="326" cy="466" r="5"/>
+  <rect x="392" y="396" width="168" height="92" rx="8"/>
+  <line x1="476" y1="396" x2="476" y2="488"/>
+  <line x1="392" y1="442" x2="560" y2="442"/>
+  <!-- flower boxes -->
+  <path d="M 400 500 h 152 M 416 500 v 14 M 476 500 v 14 M 536 500 v 14" fill="none"/>
+  <path d="M 446 382.4 C 432.2 372.6, 437.2 361.0, 446 368.7 C 454.8 361.0, 459.8 372.6, 446 382.4 Z"/>
+  <path d="M 512 382.4 C 498.2 372.6, 503.2 361.0, 512 368.7 C 520.8 361.0, 525.8 372.6, 512 382.4 Z"/>
+
+  <!-- starter message -->
+  <rect x="90" y="572" width="636" height="112" rx="20" fill="#FFF7E0" stroke-width="4"/>
+  <text x="408" y="560" text-anchor="middle" font-size="21" fill="#22304A" stroke="none" font-style="italic">A message to get you started — copy it, or write your own below:</text>
+  <text x="408" y="640" text-anchor="middle" font-size="37" font-weight="bold">You make the world brighter!</text>
+  <!-- writing lines -->
+  <text x="90" y="736" font-size="26" font-weight="bold" fill="#22304A" stroke="none">My message:</text>
+  <g stroke="#B9C6DE" stroke-width="2.5">
+    <line x1="90" y1="782" x2="726" y2="782"/>
+    <line x1="90" y1="830" x2="726" y2="830"/>
+    <line x1="90" y1="878" x2="726" y2="878"/>
+  </g>
+  <!-- mail block -->
+  <text x="408" y="938" text-anchor="middle" font-size="23" font-weight="bold" fill="#22304A" stroke="none">Mail your card to: The P1 Bunch</text>
+  <text x="408" y="968" text-anchor="middle" font-size="23" fill="#22304A" stroke="none">4100 N Powerline Rd, Suite L2, Pompano Beach, FL 33073</text>
+  <text x="408" y="998" text-anchor="middle" font-size="17" fill="#22304A" stroke="none">Encouragement Cards with Inspiring My Generation · The P1 Bunch · p1bunch.com</text>
+</g>
+</svg>

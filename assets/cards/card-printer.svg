@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="8.5in" height="11in" viewBox="0 0 816 1056" role="img" aria-label="The Happy Printer">
+<title>The Happy Printer — printable Encouragement Card from The P1 Bunch</title>
+<g fill="none" stroke="#22304A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" font-family="'Baloo 2','Comic Sans MS',Verdana,Geneva,sans-serif" color="#22304A">
+  <rect x="40" y="40" width="736" height="976" rx="26" stroke="#9AA7BD" stroke-width="2.5" stroke-dasharray="12 9" fill="white"/>
+  <text x="408" y="112" text-anchor="middle" font-size="42" font-weight="bold" fill="#22304A" stroke="none" letter-spacing="3">ENCOURAGEMENT CARD</text>
+  <text x="408" y="150" text-anchor="middle" font-size="23" fill="#22304A" stroke="none">Color it, finish the message, and mail it to brighten somebody's day!</text>
+
+  <!-- big friendly printer -->
+  <path d="M 176 211 L 180 222 L 191 226 L 180 230 L 176 241 L 172 230 L 161 226 L 172 222 Z"/>
+  <path d="M 648 225 L 652 236 L 663 240 L 652 244 L 648 255 L 644 244 L 633 240 L 644 236 Z"/>
+  <path d="M 620 408 L 623 417 L 632 420 L 623 423 L 620 432 L 617 423 L 608 420 L 617 417 Z"/>
+  <!-- paper going in -->
+  <rect x="283" y="182" width="250" height="128" rx="6"/>
+  <line x1="313" y1="222" x2="503" y2="222"/>
+  <line x1="313" y1="254" x2="503" y2="254"/>
+  <line x1="313" y1="286" x2="453" y2="286"/>
+  <!-- printer body -->
+  <rect x="206" y="310" width="404" height="118" rx="22"/>
+  <circle cx="556" cy="344" r="11"/>
+  <rect x="238" y="332" width="66" height="16" rx="8"/>
+  <!-- paper coming out with a heart -->
+  <path d="M 276 428 h 264 v 84 a 10 10 0 0 1 -10 10 H 286 a 10 10 0 0 1 -10 -10 Z"/>
+  <path d="M 408 490.5 C 370.5 463.5, 384.0 432.0, 408 453.0 C 432.0 432.0, 445.5 463.5, 408 490.5 Z"/>
+  <line x1="300" y1="500" x2="516" y2="500" stroke-dasharray="2 10"/>
+
+  <!-- starter message -->
+  <rect x="90" y="572" width="636" height="112" rx="20" fill="#FFF7E0" stroke-width="4"/>
+  <text x="408" y="560" text-anchor="middle" font-size="21" fill="#22304A" stroke="none" font-style="italic">A message to get you started — copy it, or write your own below:</text>
+  <text x="408" y="640" text-anchor="middle" font-size="37" font-weight="bold">Keep going — you've got this!</text>
+  <!-- writing lines -->
+  <text x="90" y="736" font-size="26" font-weight="bold" fill="#22304A" stroke="none">My message:</text>
+  <g stroke="#B9C6DE" stroke-width="2.5">
+    <line x1="90" y1="782" x2="726" y2="782"/>
+    <line x1="90" y1="830" x2="726" y2="830"/>
+    <line x1="90" y1="878" x2="726" y2="878"/>
+  </g>
+  <!-- mail block -->
+  <text x="408" y="938" text-anchor="middle" font-size="23" font-weight="bold" fill="#22304A" stroke="none">Mail your card to: The P1 Bunch</text>
+  <text x="408" y="968" text-anchor="middle" font-size="23" fill="#22304A" stroke="none">4100 N Powerline Rd, Suite L2, Pompano Beach, FL 33073</text>
+  <text x="408" y="998" text-anchor="middle" font-size="17" fill="#22304A" stroke="none">Encouragement Cards with Inspiring My Generation · The P1 Bunch · p1bunch.com</text>
+</g>
+</svg>

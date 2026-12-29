@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="8.5in" height="11in" viewBox="0 0 816 1056" role="img" aria-label="The Crew Star Badge">
+<title>The Crew Star Badge — printable Encouragement Card from The P1 Bunch</title>
+<g fill="none" stroke="#22304A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" font-family="'Baloo 2','Comic Sans MS',Verdana,Geneva,sans-serif" color="#22304A">
+  <rect x="40" y="40" width="736" height="976" rx="26" stroke="#9AA7BD" stroke-width="2.5" stroke-dasharray="12 9" fill="white"/>
+  <text x="408" y="112" text-anchor="middle" font-size="42" font-weight="bold" fill="#22304A" stroke="none" letter-spacing="3">ENCOURAGEMENT CARD</text>
+  <text x="408" y="150" text-anchor="middle" font-size="23" fill="#22304A" stroke="none">Color it, finish the message, and mail it to brighten somebody's day!</text>
+
+  <!-- crew star badge -->
+  <path d="M 168 209 L 172 220 L 183 224 L 172 228 L 168 239 L 164 228 L 153 224 L 164 220 Z"/>
+  <path d="M 650 209 L 654 220 L 665 224 L 654 228 L 650 239 L 646 228 L 635 224 L 646 220 Z"/>
+  <path d="M 196 440 L 199 449 L 208 452 L 199 455 L 196 464 L 193 455 L 184 452 L 193 449 Z"/>
+  <path d="M 624 440 L 627 449 L 636 452 L 627 455 L 624 464 L 621 455 L 612 452 L 621 449 Z"/>
+  <path d="M 150 347.1 C 127.5 330.9, 135.6 312.0, 150 324.6 C 164.4 312.0, 172.5 330.9, 150 347.1 Z"/>
+  <path d="M 666 347.1 C 643.5 330.9, 651.6 312.0, 666 324.6 C 680.4 312.0, 688.5 330.9, 666 347.1 Z"/>
+  <!-- ribbons -->
+  <path d="M 336 428 L 306 540 L 366 512 L 396 552 L 408 452" fill="none"/>
+  <path d="M 480 428 L 510 540 L 450 512 L 420 552 L 408 452" fill="none"/>
+  <!-- big star -->
+  <polygon points="408.0,168.0 444.4,265.8 548.8,270.3 467.0,335.2 495.0,435.7 408.0,378.0 321.0,435.7 349.0,335.2 267.2,270.3 371.6,265.8"/>
+  <polygon points="408.0,204.0 435.6,278.0 514.5,281.4 452.7,330.5 473.8,406.6 408.0,363.0 342.2,406.6 363.3,330.5 301.5,281.4 380.4,278.0" stroke-dasharray="3 12"/>
+  <!-- smiley -->
+  <circle cx="372" cy="298" r="8" fill="#22304A" stroke="none"/>
+  <circle cx="444" cy="298" r="8" fill="#22304A" stroke="none"/>
+  <path d="M 374 336 a 40 34 0 0 0 68 0" fill="none"/>
+  <circle cx="346" cy="326" r="10"/>
+  <circle cx="470" cy="326" r="10"/>
+
+  <!-- starter message -->
+  <rect x="90" y="572" width="636" height="112" rx="20" fill="#FFF7E0" stroke-width="4"/>
+  <text x="408" y="560" text-anchor="middle" font-size="21" fill="#22304A" stroke="none" font-style="italic">A message to get you started — copy it, or write your own below:</text>
+  <text x="408" y="640" text-anchor="middle" font-size="37" font-weight="bold">You are not alone.</text>
+  <!-- writing lines -->
+  <text x="90" y="736" font-size="26" font-weight="bold" fill="#22304A" stroke="none">My message:</text>
+  <g stroke="#B9C6DE" stroke-width="2.5">
+    <line x1="90" y1="782" x2="726" y2="782"/>
+    <line x1="90" y1="830" x2="726" y2="830"/>
+    <line x1="90" y1="878" x2="726" y2="878"/>
+  </g>
+  <!-- mail block -->
+  <text x="408" y="938" text-anchor="middle" font-size="23" font-weight="bold" fill="#22304A" stroke="none">Mail your card to: The P1 Bunch</text>
+  <text x="408" y="968" text-anchor="middle" font-size="23" fill="#22304A" stroke="none">4100 N Powerline Rd, Suite L2, Pompano Beach, FL 33073</text>
+  <text x="408" y="998" text-anchor="middle" font-size="17" fill="#22304A" stroke="none">Encouragement Cards with Inspiring My Generation · The P1 Bunch · p1bunch.com</text>
+</g>
+</svg>

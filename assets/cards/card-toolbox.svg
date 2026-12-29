@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="8.5in" height="11in" viewBox="0 0 816 1056" role="img" aria-label="Toolbox and Heart">
+<title>Toolbox and Heart — printable Encouragement Card from The P1 Bunch</title>
+<g fill="none" stroke="#22304A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" font-family="'Baloo 2','Comic Sans MS',Verdana,Geneva,sans-serif" color="#22304A">
+  <rect x="40" y="40" width="736" height="976" rx="26" stroke="#9AA7BD" stroke-width="2.5" stroke-dasharray="12 9" fill="white"/>
+  <text x="408" y="112" text-anchor="middle" font-size="42" font-weight="bold" fill="#22304A" stroke="none" letter-spacing="3">ENCOURAGEMENT CARD</text>
+  <text x="408" y="150" text-anchor="middle" font-size="23" fill="#22304A" stroke="none">Color it, finish the message, and mail it to brighten somebody's day!</text>
+
+  <!-- toolbox with tools and a big heart -->
+  <line x1="110" y1="522" x2="706" y2="522"/>
+  <g><line x1="174" y1="216" x2="188" y2="216"/><line x1="164" y1="240" x2="174" y2="250"/><line x1="140" y1="250" x2="140" y2="264"/><line x1="116" y1="240" x2="106" y2="250"/><line x1="106" y1="216" x2="92" y2="216"/><line x1="116" y1="192" x2="106" y2="182"/><line x1="140" y1="182" x2="140" y2="168"/><line x1="164" y1="192" x2="174" y2="182"/><circle cx="140" cy="216" r="26"/></g>
+  <path d="M 609 224 a 26 20 0 0 1 6 -22 a 30 22 0 0 1 52 -6 a 24 18 0 0 1 20 21 a 20 15 0 0 1 -12 21 H 609 Z"/>
+  <path d="M 408 267.8 C 353.0 228.2, 372.8 182.0, 408 212.8 C 443.2 182.0, 463.0 228.2, 408 267.8 Z"/>
+  <path d="M 300 205 L 304 214 L 313 218 L 304 222 L 300 231 L 296 222 L 287 218 L 296 214 Z"/>
+  <path d="M 516 205 L 520 214 L 529 218 L 520 222 L 516 231 L 512 222 L 503 218 L 512 214 Z"/>
+  <!-- tools poking out: wrench + hammer -->
+  <path d="M 292 384 l -8 -64 a 20 20 0 1 1 26 -22 l -10 14 l 14 8 l -6 64 Z"/>
+  <path d="M 512 384 l 4 -58 M 478 322 h 66 v 26 h -66 Z M 500 348 l 2 36" fill="none"/>
+  <!-- toolbox -->
+  <path d="M 356 356 a 52 30 0 0 1 104 0" fill="none"/>
+  <rect x="222" y="356" width="372" height="140" rx="16"/>
+  <line x1="222" y1="404" x2="594" y2="404"/>
+  <rect x="382" y="388" width="52" height="34" rx="8"/>
+  <circle cx="408" cy="405" r="6"/>
+  <path d="M 300 462.1 C 278.8 446.9, 286.4 429.0, 300 440.9 C 313.6 429.0, 321.2 446.9, 300 462.1 Z"/>
+  <path d="M 516 462.1 C 494.8 446.9, 502.4 429.0, 516 440.9 C 529.6 429.0, 537.2 446.9, 516 462.1 Z"/>
+  <path d="M 352 462 h 112" />
+
+  <!-- starter message -->
+  <rect x="90" y="572" width="636" height="112" rx="20" fill="#FFF7E0" stroke-width="4"/>
+  <text x="408" y="560" text-anchor="middle" font-size="21" fill="#22304A" stroke="none" font-style="italic">A message to get you started — copy it, or write your own below:</text>
+  <text x="408" y="640" text-anchor="middle" font-size="37" font-weight="bold">Your smile helps somebody today!</text>
+  <!-- writing lines -->
+  <text x="90" y="736" font-size="26" font-weight="bold" fill="#22304A" stroke="none">My message:</text>
+  <g stroke="#B9C6DE" stroke-width="2.5">
+    <line x1="90" y1="782" x2="726" y2="782"/>
+    <line x1="90" y1="830" x2="726" y2="830"/>
+    <line x1="90" y1="878" x2="726" y2="878"/>
+  </g>
+  <!-- mail block -->
+  <text x="408" y="938" text-anchor="middle" font-size="23" font-weight="bold" fill="#22304A" stroke="none">Mail your card to: The P1 Bunch</text>
+  <text x="408" y="968" text-anchor="middle" font-size="23" fill="#22304A" stroke="none">4100 N Powerline Rd, Suite L2, Pompano Beach, FL 33073</text>
+  <text x="408" y="998" text-anchor="middle" font-size="17" fill="#22304A" stroke="none">Encouragement Cards with Inspiring My Generation · The P1 Bunch · p1bunch.com</text>
+</g>
+</svg>
