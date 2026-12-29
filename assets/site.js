@@ -64,7 +64,8 @@
     { id: "builder", name: "Sign Builder", how: "Hang your own sign", color: "#2D9CDB" },
     { id: "memory", name: "Memory Master", how: "Win the memory match", color: "#845EF7" },
     { id: "words", name: "Word Finder", how: "Find every word", color: "#37B24D" },
-    { id: "mission", name: "Mission Helper", how: "Solve all 6 crew missions", color: "#E63329" }
+    { id: "mission", name: "Mission Helper", how: "Solve all 6 crew missions", color: "#E63329" },
+    { id: "wrap", name: "Wrap Star", how: "Wrap a vehicle and take it for a spin", color: "#FF8A3D" }
   ];
   function getBadges() {
     try { return JSON.parse(localStorage.getItem("p1bunch_badges") || "{}"); }
@@ -77,7 +78,7 @@
     var earned = getBadges();
     var count = BADGES.filter(function (b) { return earned[b.id]; }).length;
     var cnt = document.getElementById("backpack-count");
-    if (cnt) cnt.textContent = count + "/5";
+    if (cnt) cnt.textContent = count + "/" + BADGES.length;
     var list = document.getElementById("backpack-list");
     if (list) {
       list.innerHTML = BADGES.map(function (b) {

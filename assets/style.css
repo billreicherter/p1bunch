@@ -296,6 +296,26 @@ input.wordbox{
 .sparkle{position:absolute; font-size:19px; pointer-events:none; z-index:6; animation:sparklepop .85s ease-out forwards;}
 @keyframes sparklepop{0%{transform:scale(.4); opacity:0;}35%{opacity:1;}100%{transform:scale(1.35) translateY(-14px); opacity:0;}}
 
+/* wrap it! */
+.wrap-tray{display:flex; gap:10px; flex-wrap:wrap; margin:8px 0 4px;}
+.sticker-btn{
+  font:inherit; font-weight:800; cursor:pointer; border:3px solid var(--blue); background:#fff;
+  border-radius:16px; padding:10px 14px; min-height:56px; display:inline-flex; align-items:center;
+  gap:8px; font-size:1.05rem; color:var(--ink); user-select:none;
+}
+.sticker-btn .big-emoji{font-size:1.55rem;}
+.sticker-btn img{width:34px; height:34px; object-fit:contain;}
+.sticker-btn.sel{background:var(--yellow); border-color:var(--yellow-dark); transform:scale(1.06);}
+.sticker-btn.wobble{animation:crew-shake .45s ease;}
+#wrap-svg{touch-action:manipulation;}
+#wrap-svg .wheel-in{transform-box:fill-box; transform-origin:center;}
+#wrap-svg.driving .wheel-in{animation:wheelspin .45s linear infinite;}
+@keyframes wheelspin{to{transform:rotate(360deg);}}
+#wrap-svg.driving .scenery-bit{animation:driveby 1.5s linear infinite;}
+#wrap-svg.driving .scenery-bit.s2{animation-delay:-.75s;}
+@keyframes driveby{from{transform:translateX(700px);} to{transform:translateX(-240px);}}
+.placed-sticker{cursor:pointer;}
+
 /* memory */
 .memory-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:10px; max-width:520px; margin:14px auto;}
 .mcard{aspect-ratio:1; perspective:600px; cursor:pointer; background:none; border:none; padding:0;}

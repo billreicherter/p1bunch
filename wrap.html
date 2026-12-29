@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wrap It! — The P1 Bunch</title>
+<meta name="description" content="Pick a car, truck or van, paint it, and stick on signs and shapes like a real vehicle wrap — then take it for a spin!">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/crew-circle.png">
+</head>
+<body>
+<header class="site">
+  <div class="header-in">
+    <a class="brand" href="index.html"><img src="assets/logo.png" alt="The P1 Bunch logo"><span class="brand-name">The <span class="p1">P1</span> Bunch</span></a>
+    <nav class="main" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="watch.html">Watch</a>
+      <a href="play.html" aria-current="page">Play</a>
+      <a href="crew.html">Meet the Crew</a>
+      <a href="cards.html">Kindness Cards</a>
+      <a href="parents.html">Parents</a>
+    </nav>
+    <div class="header-tools">
+      <button class="tool-btn sound sound-toggle" type="button" aria-label="Turn sound on or off">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.4 5.6a9 9 0 0 1 0 12.8"/></svg>
+        <span class="sound-label">Sound: ON</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="block center">
+    <span class="pill">New game!</span>
+    <h1>Wrap It!</h1>
+    <p style="max-width:600px; margin:0 auto;">Real sign crews wrap cars and trucks with bright designs! Pick a ride, paint it, stick on your signs and shapes — then take it for a spin!</p>
+  </section>
+
+  <section class="block">
+    <div class="game-stage">
+      <svg id="wrap-svg" viewBox="0 0 640 400" role="img" aria-label="A vehicle waiting for its wrap" style="width:100%; max-width:640px; display:block; margin:0 auto;">
+        <rect x="0" y="0" width="640" height="400" rx="18" fill="#CDEFFF"/>
+        <circle cx="572" cy="48" r="27" fill="#FFC531" stroke="#D99E06" stroke-width="4"/>
+        <ellipse cx="92" cy="50" rx="48" ry="18" fill="#FFFFFF"/>
+        <ellipse cx="132" cy="42" rx="34" ry="14" fill="#FFFFFF"/>
+        <g transform="translate(548,0)"><g class="scenery-bit">
+          <rect x="-5" y="252" width="10" height="34" fill="#8A5A2B"/>
+          <circle cx="0" cy="232" r="30" fill="#37B24D"/><circle cx="-24" cy="248" r="20" fill="#2F9E44"/><circle cx="24" cy="248" r="20" fill="#2F9E44"/>
+        </g></g>
+        <g transform="translate(96,0)"><g class="scenery-bit s2">
+          <rect x="-5" y="258" width="10" height="28" fill="#8A5A2B"/>
+          <circle cx="0" cy="240" r="24" fill="#37B24D"/><circle cx="-19" cy="253" r="16" fill="#2F9E44"/><circle cx="19" cy="253" r="16" fill="#2F9E44"/>
+        </g></g>
+        <rect x="0" y="318" width="640" height="82" fill="#8A94A8"/>
+        <path d="M0 358 H640" stroke="#FFF3D6" stroke-width="6" stroke-dasharray="34 26"/>
+        <g id="drive-g">
+          <!-- CAR -->
+          <g id="veh-car" class="veh">
+            <path class="veh-body" d="M58 308 L64 262 Q66 248 84 246 L140 242 Q158 206 208 202 L322 200 Q366 202 398 240 L478 246 Q528 250 540 268 L546 308 Z" fill="#E63329" stroke="#22304A" stroke-width="5" stroke-linejoin="round"/>
+            <path d="M160 240 Q176 214 210 211 L250 210 L250 240 Z" fill="#BDEBFF" stroke="#22304A" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M262 210 L318 209 Q352 211 376 240 L262 240 Z" fill="#BDEBFF" stroke="#22304A" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M255 246 L255 300" stroke="#22304A" stroke-width="3" opacity=".3"/>
+            <rect x="270" y="252" width="22" height="7" rx="3" fill="#22304A" opacity=".45"/>
+            <g class="wheel" transform="translate(150,310)"><circle r="25" fill="#22304A"/><g class="wheel-in"><circle r="11" fill="#fff" stroke="#22304A" stroke-width="3"/><path d="M-11 0H11M0-11V11" stroke="#22304A" stroke-width="3"/></g></g>
+            <g class="wheel" transform="translate(462,310)"><circle r="25" fill="#22304A"/><g class="wheel-in"><circle r="11" fill="#fff" stroke="#22304A" stroke-width="3"/><path d="M-11 0H11M0-11V11" stroke="#22304A" stroke-width="3"/></g></g>
+          </g>
+          <!-- PICKUP TRUCK -->
+          <g id="veh-pickup" class="veh" style="display:none">
+            <path class="veh-body" d="M56 306 L56 240 L250 240 L250 306 Z" fill="#E63329" stroke="#22304A" stroke-width="5" stroke-linejoin="round"/>
+            <path d="M56 258 H250" stroke="#22304A" stroke-width="3" opacity=".3"/>
+            <path class="veh-body" d="M250 306 L250 236 L330 236 Q344 236 354 248 L382 282 Q390 290 400 292 L452 296 Q466 298 466 306 Z" fill="#E63329" stroke="#22304A" stroke-width="5" stroke-linejoin="round"/>
+            <path d="M262 246 L322 246 Q336 246 344 256 L360 276 L262 276 Z" fill="#BDEBFF" stroke="#22304A" stroke-width="4" stroke-linejoin="round"/>
+            <g class="wheel" transform="translate(140,310)"><circle r="25" fill="#22304A"/><g class="wheel-in"><circle r="11" fill="#fff" stroke="#22304A" stroke-width="3"/><path d="M-11 0H11M0-11V11" stroke="#22304A" stroke-width="3"/></g></g>
+            <g class="wheel" transform="translate(400,310)"><circle r="25" fill="#22304A"/><g class="wheel-in"><circle r="11" fill="#fff" stroke="#22304A" stroke-width="3"/><path d="M-11 0H11M0-11V11" stroke="#22304A" stroke-width="3"/></g></g>
+          </g>
+          <!-- WORK VAN -->
+          <g id="veh-van" class="veh" style="display:none">
+            <path class="veh-body" d="M70 308 L70 196 Q70 168 100 166 L430 166 Q462 166 478 190 L512 246 Q524 264 524 282 L524 308 Z" fill="#E63329" stroke="#22304A" stroke-width="5" stroke-linejoin="round"/>
+            <path d="M440 178 L470 196 L496 240 L440 240 Z" fill="#BDEBFF" stroke="#22304A" stroke-width="4" stroke-linejoin="round"/>
+            <rect x="96" y="186" width="110" height="54" rx="8" fill="#BDEBFF" stroke="#22304A" stroke-width="4"/>
+            <rect x="230" y="186" width="120" height="110" fill="none" stroke="#22304A" stroke-width="3" opacity=".3"/>
+            <g class="wheel" transform="translate(150,310)"><circle r="25" fill="#22304A"/><g class="wheel-in"><circle r="11" fill="#fff" stroke="#22304A" stroke-width="3"/><path d="M-11 0H11M0-11V11" stroke="#22304A" stroke-width="3"/></g></g>
+            <g class="wheel" transform="translate(440,310)"><circle r="25" fill="#22304A"/><g class="wheel-in"><circle r="11" fill="#fff" stroke="#22304A" stroke-width="3"/><path d="M-11 0H11M0-11V11" stroke="#22304A" stroke-width="3"/></g></g>
+          </g>
+          <!-- BOX TRUCK -->
+          <g id="veh-box" class="veh" style="display:none">
+            <rect class="veh-body" x="54" y="138" width="336" height="168" fill="#E63329" stroke="#22304A" stroke-width="5"/>
+            <path d="M54 162 H390 M54 282 H390" stroke="#22304A" stroke-width="3" opacity=".25"/>
+            <path class="veh-body" d="M390 306 L390 232 L448 232 Q462 232 472 244 L498 274 Q506 284 506 296 L506 306 Z" fill="#E63329" stroke="#22304A" stroke-width="5" stroke-linejoin="round"/>
+            <path d="M402 242 L444 242 Q456 242 464 252 L480 272 L402 272 Z" fill="#BDEBFF" stroke="#22304A" stroke-width="4" stroke-linejoin="round"/>
+            <g class="wheel" transform="translate(140,310)"><circle r="25" fill="#22304A"/><g class="wheel-in"><circle r="11" fill="#fff" stroke="#22304A" stroke-width="3"/><path d="M-11 0H11M0-11V11" stroke="#22304A" stroke-width="3"/></g></g>
+            <g class="wheel" transform="translate(300,310)"><circle r="25" fill="#22304A"/><g class="wheel-in"><circle r="11" fill="#fff" stroke="#22304A" stroke-width="3"/><path d="M-11 0H11M0-11V11" stroke="#22304A" stroke-width="3"/></g></g>
+            <g class="wheel" transform="translate(452,310)"><circle r="25" fill="#22304A"/><g class="wheel-in"><circle r="11" fill="#fff" stroke="#22304A" stroke-width="3"/><path d="M-11 0H11M0-11V11" stroke="#22304A" stroke-width="3"/></g></g>
+          </g>
+          <g id="wrap-layer"></g>
+        </g>
+      </svg>
+
+      <h3>1 · Pick a vehicle</h3>
+      <div class="btn-row" style="justify-content:flex-start;">
+        <button class="chip sel" type="button" data-vehicle="car">🚗 Car</button>
+        <button class="chip" type="button" data-vehicle="pickup">🛻 Pickup Truck</button>
+        <button class="chip" type="button" data-vehicle="van">🚐 Work Van</button>
+        <button class="chip" type="button" data-vehicle="box">🚚 Box Truck</button>
+      </div>
+
+      <h3>2 · Paint it</h3>
+      <div class="swatches">
+        <button class="swatch sel" type="button" data-paint="#E63329" style="background:#E63329" aria-label="Red"></button>
+        <button class="swatch" type="button" data-paint="#2D9CDB" style="background:#2D9CDB" aria-label="Blue"></button>
+        <button class="swatch" type="button" data-paint="#37B24D" style="background:#37B24D" aria-label="Green"></button>
+        <button class="swatch" type="button" data-paint="#845EF7" style="background:#845EF7" aria-label="Purple"></button>
+        <button class="swatch" type="button" data-paint="#FF8A3D" style="background:#FF8A3D" aria-label="Orange"></button>
+        <button class="swatch" type="button" data-paint="#F06595" style="background:#F06595" aria-label="Pink"></button>
+        <button class="swatch" type="button" data-paint="#FFC531" style="background:#FFC531" aria-label="Yellow"></button>
+        <button class="swatch" type="button" data-paint="#22304A" style="background:#22304A" aria-label="Midnight"></button>
+      </div>
+
+      <h3>3 · Stick on your designs!</h3>
+      <p style="font-weight:700;" id="wrap-status">Tap a sticker to pick it up, then tap the vehicle to stick it on. Tap a stuck-on sticker to pop it off!</p>
+      <div class="wrap-tray">
+        <button class="sticker-btn" type="button" data-sticker="word"><span class="big-emoji">🪧</span> My Word Sign</button>
+        <button class="sticker-btn" type="button" data-sticker="logo"><img src="assets/logo.png" alt=""> P1 Bunch Logo</button>
+        <button class="sticker-btn" type="button" data-sticker="star"><span class="big-emoji">⭐</span> Star</button>
+        <button class="sticker-btn" type="button" data-sticker="heart"><span class="big-emoji">💗</span> Heart</button>
+        <button class="sticker-btn" type="button" data-sticker="bolt"><span class="big-emoji">⚡</span> Lightning</button>
+        <button class="sticker-btn" type="button" data-sticker="stripes"><span class="big-emoji">🏁</span> Racing Stripes</button>
+        <button class="sticker-btn" type="button" data-sticker="flames"><span class="big-emoji">🔥</span> Flames</button>
+      </div>
+      <p style="font-weight:800; margin:12px 0 4px;">Words for your word-sign:</p>
+      <div class="btn-row" style="justify-content:flex-start;">
+        <button class="chip" type="button" data-wword="OPEN">OPEN</button>
+        <button class="chip" type="button" data-wword="YUM!">YUM!</button>
+        <button class="chip" type="button" data-wword="TOYS">TOYS</button>
+        <button class="chip" type="button" data-wword="BOOKS">BOOKS</button>
+        <button class="chip" type="button" data-wword="PETS">PETS</button>
+        <button class="chip" type="button" data-wword="PIZZA">PIZZA</button>
+      </div>
+      <p>…or type your own word:<br>
+      <input class="wordbox" id="wrap-word-input" type="text" maxlength="8" placeholder="YOUR WORD" aria-label="Type your own word for the sign sticker"></p>
+
+      <div class="btn-row">
+        <button class="btn red big" id="spin-btn" type="button">🚗 Take It for a Spin!</button>
+        <a class="btn blue" href="play.html">More Games</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <img src="assets/logo.png" alt="The P1 Bunch logo">
+  <p class="promise-line">"We have fun, we learn something new, and we leave every place better than we found it!"</p>
+  <p>© 2026 The P1 Bunch · <a href="parents.html">Parents Corner</a></p>
+  <p class="note-small" style="color:#B9C6DE;">Grown-ups: The P1 Bunch is made by <a href="https://priority1sign.com" target="_blank" rel="noopener">Priority One Signs</a></p>
+</footer>
+
+<button id="backpack-btn" type="button" aria-label="Open my badge backpack">
+  <svg viewBox="0 0 48 48" fill="none" stroke="#22304A" stroke-width="3" stroke-linejoin="round"><path d="M14 16V13a10 10 0 0 1 20 0v3" stroke-linecap="round"/><path d="M10 16h28l-2 24a4 4 0 0 1-4 4H16a4 4 0 0 1-4-4z" fill="#FFC531"/><rect x="17" y="24" width="14" height="11" rx="3" fill="#E63329"/></svg>
+  <span id="backpack-count">0/6</span>
+</button>
+<div id="backpack-panel" role="dialog" aria-label="My badge backpack">
+  <h3 style="margin-top:0;">🎒 My Backpack</h3>
+  <div id="backpack-list"></div>
+  <p class="note-small">Your badges live right here on this device — nowhere else. No account, no sign-up, just your collection.</p>
+  <button class="btn blue" type="button" onclick="document.getElementById('backpack-panel').classList.remove('open')">Close</button>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/site.js"></script>
+<script src="assets/games.js"></script>
+</body>
+</html>

@@ -434,6 +434,155 @@
     buildAssembly();
   })();
 
+  /* ================= WRAP IT! =================
+     Pick a vehicle, paint it, tap stickers onto the body panels,
+     then take it for a spin. Wrap Star badge on the first drive-off. */
+  (function initWrap() {
+    var svg = $("wrap-svg"); if (!svg) return;
+    var NS = "http://www.w3.org/2000/svg";
+    var state = { vehicle: "car", paint: "#E63329", word: "OPEN", sticker: null, driving: false };
+    /* Body-panel zones per vehicle (viewBox coords) — stickers only stick here. */
+    var ZONES = {
+      car: [[55, 190, 500, 125]],
+      pickup: [[50, 220, 425, 95]],
+      van: [[65, 160, 490, 150]],
+      box: [[55, 130, 345, 175], [395, 220, 120, 90]]
+    };
+    function inZone(x, y) {
+      return ZONES[state.vehicle].some(function (r) {
+        return x >= r[0] && x <= r[0] + r[2] && y >= r[1] && y <= r[1] + r[3];
+      });
+    }
+    function stickerSVG(type) {
+      if (type === "star") return '<path d="M0-30 L8-10 L29-9 L13 4 L18 25 L0 13 L-18 25 L-13 4 L-29-9 L-8-10 Z" fill="#FFC531" stroke="#22304A" stroke-width="3" stroke-linejoin="round"/>';
+      if (type === "heart") return '<path d="M0 26 C -34 4 -30 -24 -12 -24 C -4 -24 0 -18 0 -12 C 0 -18 4 -24 12 -24 C 30 -24 34 4 0 26 Z" fill="#F06595" stroke="#22304A" stroke-width="3" stroke-linejoin="round"/>';
+      if (type === "bolt") return '<path d="M8-30 L-16 6 L-4 6 L-10 30 L18-8 L5-8 Z" fill="#FFC531" stroke="#22304A" stroke-width="3" stroke-linejoin="round"/>';
+      if (type === "stripes") return '<g transform="rotate(-16)"><rect x="-52" y="-21" width="104" height="11" rx="5" fill="#E63329"/><rect x="-52" y="-5" width="104" height="11" rx="5" fill="#FFFFFF" stroke="#22304A" stroke-width="2"/><rect x="-52" y="11" width="104" height="11" rx="5" fill="#2D9CDB"/></g>';
+      if (type === "flames") return '<path d="M-40 22 Q-44 -2 -28 -14 Q-30 2 -22 6 Q-24 -16 -8 -26 Q-6 -12 2 -8 Q4 -22 14 -28 Q16 -10 26 -2 Q36 6 32 22 Q16 30 0 30 Q-24 30 -40 22 Z" fill="#FF8A3D" stroke="#22304A" stroke-width="3" stroke-linejoin="round"/><path d="M-18 24 Q-20 6 -8 0 Q-6 8 0 10 Q2 0 10 -4 Q18 6 14 24 Q0 28 -18 24 Z" fill="#FFC531"/>';
+      if (type === "logo") return '<image href="assets/logo.png" x="-42" y="-42" width="84" height="84"/>';
+      /* word sign */
+      var w = state.word.replace(/[<>&"]/g, "") || "OPEN";
+      var tw = Math.max(96, w.length * 23 + 34);
+      return '<rect x="' + (-tw / 2) + '" y="-27" width="' + tw + '" height="54" rx="11" fill="#FFFFFF" stroke="#22304A" stroke-width="5"/>' +
+        '<text y="2" text-anchor="middle" dominant-baseline="central" font-family="\'Baloo 2\',\'Comic Sans MS\',sans-serif" font-weight="800" font-size="27" fill="#22304A" letter-spacing="1">' + w + "</text>";
+    }
+    function placeSticker(x, y) {
+      var g = document.createElementNS(NS, "g");
+      g.setAttribute("class", "placed-sticker");
+      g.setAttribute("data-sticker", state.sticker);
+      g.setAttribute("transform", "translate(" + Math.round(x) + "," + Math.round(y) + ") rotate(" + (Math.floor(Math.random() * 9) - 4) + ")");
+      g.innerHTML = stickerSVG(state.sticker);
+      $("wrap-layer").appendChild(g);
+    }
+    function findSticker(node) {
+      while (node && node !== svg) {
+        if (node.classList && node.classList.contains("placed-sticker")) return node;
+        node = node.parentNode;
+      }
+      return null;
+    }
+    document.querySelectorAll("[data-vehicle]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        document.querySelectorAll("[data-vehicle]").forEach(function (x) { x.classList.remove("sel"); });
+        b.classList.add("sel");
+        state.vehicle = b.getAttribute("data-vehicle");
+        ["car", "pickup", "van", "box"].forEach(function (k) {
+          $("veh-" + k).style.display = (k === state.vehicle) ? "" : "none";
+        });
+        if (S) S.pop();
+      });
+    });
+    document.querySelectorAll("[data-paint]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        document.querySelectorAll("[data-paint]").forEach(function (x) { x.classList.remove("sel"); });
+        b.classList.add("sel");
+        state.paint = b.getAttribute("data-paint");
+        svg.querySelectorAll(".veh-body").forEach(function (p) { p.setAttribute("fill", state.paint); });
+        if (S) S.pop();
+      });
+    });
+    document.querySelectorAll("[data-sticker]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var t = b.getAttribute("data-sticker");
+        if (state.sticker === t) {
+          state.sticker = null; b.classList.remove("sel");
+          $("wrap-status").textContent = "Tap a sticker to pick it up, then tap the vehicle to stick it on!";
+          return;
+        }
+        document.querySelectorAll("[data-sticker]").forEach(function (x) { x.classList.remove("sel"); });
+        state.sticker = t; b.classList.add("sel");
+        if (S) S.pop();
+        $("wrap-status").textContent = "Now tap the vehicle where it should go!";
+      });
+    });
+    document.querySelectorAll("[data-wword]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        state.word = b.getAttribute("data-wword");
+        $("wrap-word-input").value = "";
+        if (S) S.ding();
+        $("wrap-status").textContent = "Your word sign says " + state.word + "! Pick up the Word Sign sticker and stick it on!";
+      });
+    });
+    $("wrap-word-input").addEventListener("input", function (e) {
+      state.word = e.target.value.toUpperCase().replace(/[<>&"]/g, "").slice(0, 8) || "OPEN";
+    });
+    svg.addEventListener("click", function (e) {
+      if (state.driving) return;
+      var rect = svg.getBoundingClientRect();
+      var x = (e.clientX - rect.left) * 640 / rect.width;
+      var y = (e.clientY - rect.top) * 400 / rect.height;
+      if (state.sticker) {
+        if (!inZone(x, y)) {
+          if (S) S.tryAgain();
+          var sel = document.querySelector('.sticker-btn.sel');
+          if (sel) { sel.classList.add("wobble"); setTimeout(function () { sel.classList.remove("wobble"); }, 480); }
+          $("wrap-status").textContent = "Oops! Stickers only stick ON the vehicle — try the doors or the side!";
+          return;
+        }
+        placeSticker(x, y);
+        if (S) S.pop();
+        $("wrap-status").textContent = "Stuck on! Add more, or tap Take It for a Spin!";
+      } else {
+        var g = findSticker(e.target);
+        if (g) {
+          g.remove();
+          if (S) S.pop();
+          $("wrap-status").textContent = "Sticker popped off! Tap a sticker, then tap the vehicle to stick it on.";
+        }
+      }
+    });
+    $("spin-btn").addEventListener("click", function () {
+      if (state.driving) return;
+      state.driving = true;
+      svg.classList.add("driving");
+      if (S) {
+        S.tone(784, 0, 0.13, "square", 0.1);
+        S.tone(784, 0.2, 0.13, "square", 0.1);
+        S.tone(1046, 0.42, 0.22, "square", 0.08);
+      }
+      $("wrap-status").textContent = "Beep beep! There it goes — looking GREAT!";
+      var g = $("drive-g");
+      g.style.transition = "transform 3.6s linear, opacity .35s ease";
+      g.style.transform = "translateX(780px)";
+      setTimeout(function () {
+        g.style.transition = "none";
+        g.style.opacity = "0";
+        g.style.transform = "translateX(0px)";
+        setTimeout(function () {
+          g.style.transition = "opacity .4s ease";
+          g.style.opacity = "1";
+          svg.classList.remove("driving");
+          state.driving = false;
+          if (S) S.cheer();
+          FX.confetti();
+          $("wrap-status").textContent = "What a ride! Your wrap looks AMAZING! 🌟";
+          $("spin-btn").textContent = "🚗 Drive Again!";
+          Badges.award("wrap");
+        }, 430);
+      }, 3750);
+    });
+  })();
+
   /* ================= MEMORY MATCH ================= */
   (function initMemory() {
     var grid = $("memory-grid"); if (!grid) return;
