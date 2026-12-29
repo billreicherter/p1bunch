@@ -67,7 +67,8 @@
     { id: "mission", name: "Mission Helper", how: "Solve all 6 crew missions", color: "#E63329" },
     { id: "wrap", name: "Wrap Star", how: "Wrap a vehicle and take it for a spin", color: "#FF8A3D" },
     { id: "print", name: "Print Pro", how: "Print your first poster, card or banner", color: "#12B5A5" },
-    { id: "install", name: "Install Pro", how: "Light up the whole street on Install Day", color: "#E63329" }
+    { id: "install", name: "Install Pro", how: "Light up the whole street on Install Day", color: "#E63329" },
+    { id: "hero", name: "Hero Maker", how: "Make your own sign superhero", color: "#FFC531" }
   ];
   function getBadges() {
     try { return JSON.parse(localStorage.getItem("p1bunch_badges") || "{}"); }

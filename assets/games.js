@@ -2134,4 +2134,221 @@
       fills = 0; if (S) S.pop();
     });
   })();
+  /* ================= MAKE YOUR SIGN SUPERHERO =================
+     Bill, Dec 29: kids answer 3 tap-only questions (their strength,
+     favorite dessert, favorite activity) and the sign shop builds
+     them a superhero SIGN whose mission statement treats their
+     strength as a real superpower. Nothing is typed, stored or
+     sent — the picks live in page memory only. Every statement
+     closes with Bill's line: "Every kid is special and the world
+     is waiting on you to do great things. Go be great!" */
+  var HERO_CLOSING = "Every kid is special and the world is waiting on you to do great things. Go be great!";
+  var HERO_STRENGTHS = [
+    { id: "kindness", word: "Kindness", emoji: "💛", color: "#F06595", dark: "#C74B78", name: "Captain Kindness", emblem: "heart", templates: [
+      "I am {name}! My superpower is kindness — I use it to help every friend feel included, because nobody should ever feel left out. {snack} {act}",
+      "I am {name}! With my power of kindness, I turn regular days into better days — one kind word, one shared smile at a time. {snack} {act}",
+      "I am {name}! My kindness power is always on: I notice when a friend feels small, and I know just how to help them feel big again. {snack} {act}"
+    ] },
+    { id: "courage", word: "Courage", emoji: "🦁", color: "#E63329", dark: "#B71F16", name: "Captain Courage", emblem: "bolt", templates: [
+      "I am {name}! My superpower is being brave — I can do hard things even when my knees feel wobbly, and I help my friends feel brave too. {snack} {act}",
+      "I am {name}! Being brave is my power: I speak up, I try new things, and I never let being scared make my choices for me. {snack} {act}",
+      "I am {name}! My brave power reminds me that brave doesn't mean not scared — it means going anyway, and bringing a friend along. {snack} {act}"
+    ] },
+    { id: "calm", word: "Calm", emoji: "🌊", color: "#2D9CDB", dark: "#1B6FA8", name: "Super Calm", emblem: "wave", templates: [
+      "I am {name}! My superpower is staying calm — when feelings get stormy, I breathe slow and steady, and my calm helps everybody around me settle too. {snack} {act}",
+      "I am {name}! I carry calm like a superpower: four slow breaths, quiet shoulders, clear head — ready for anything. {snack} {act}",
+      "I am {name}! My calm power keeps my heart slow and my mind clear, even when the day gets loud. A calm hero helps the whole crew think. {snack} {act}"
+    ] },
+    { id: "patience", word: "Patience", emoji: "🌱", color: "#12B5A5", dark: "#0B8577", name: "Captain Patience", emblem: "leaf", templates: [
+      "I am {name}! My superpower is patience — I know good things grow one day at a time, and I can wait without giving up on them. {snack} {act}",
+      "I am {name}! Patience is my power: I can wait my turn with a smile, and waiting never wastes my day. {snack} {act}",
+      "I am {name}! With my patience power, I give things the time they need to grow — seeds, skills, and friendships too. {snack} {act}"
+    ] },
+    { id: "honesty", word: "Honesty", emoji: "☀️", color: "#FFC531", dark: "#D99E06", name: "Captain Honesty", emblem: "sun", templates: [
+      "I am {name}! My superpower is telling the truth — my words are strong because they're real, and everybody knows they can trust me. {snack} {act}",
+      "I am {name}! Honesty is my power: I tell the truth kindly, I own my mistakes out loud, and I fix what I can. {snack} {act}",
+      "I am {name}! With my truth power, I keep my promises and say what I mean — that's how a hero earns trust. {snack} {act}"
+    ] },
+    { id: "helping", word: "Helping", emoji: "👐", color: "#37B24D", dark: "#258636", name: "The Great Helper", emblem: "star", templates: [
+      "I am {name}! My superpower is helping — I see what needs doing and I jump in, because a hero's hands are always ready. {snack} {act}",
+      "I am {name}! Helping is my power: big jobs, small jobs, somebody else's jobs — if it helps, I'm there. {snack} {act}",
+      "I am {name}! My helping power makes loads lighter and days brighter — nobody has to carry the heavy stuff alone. {snack} {act}"
+    ] },
+    { id: "listening", word: "Listening", emoji: "👂", color: "#845EF7", dark: "#6741D9", name: "Super Listener", emblem: "ear", templates: [
+      "I am {name}! My superpower is listening — I hear the words AND the feelings under them, so my friends know they truly matter. {snack} {act}",
+      "I am {name}! Listening is my power: ears open, heart open, mouth quiet until it's my turn — that's how I learn what people really need. {snack} {act}",
+      "I am {name}! With my listening power, I catch the quiet voices other heroes miss — every voice deserves to be heard. {snack} {act}"
+    ] },
+    { id: "grit", word: "Never Giving Up", emoji: "💪", color: "#FF8A3D", dark: "#D96C1E", name: "Captain Never-Give-Up", emblem: "mountain", templates: [
+      "I am {name}! My superpower is never giving up — when something is hard, I try again, and again, until hard turns into done. {snack} {act}",
+      "I am {name}! Never giving up is my power: falling down is just part of the trip, and I always, always get back up. {snack} {act}",
+      "I am {name}! With my keep-going power, every mistake teaches me something and every try makes me stronger. {snack} {act}"
+    ] }
+  ];
+  var HERO_DESSERTS = [
+    { id: "cupcake", word: "Cupcake", emoji: "🧁", snack: "Cupcakes are my power snack — one bite and I'm charged up and ready to help!" },
+    { id: "icecream", word: "Ice Cream", emoji: "🍦", snack: "Ice cream is my power snack — cool, sweet, and perfect after a heroic day!" },
+    { id: "donut", word: "Donut", emoji: "🍩", snack: "Donuts are my power snack — round, happy, and full of hero fuel!" },
+    { id: "cookies", word: "Cookies", emoji: "🍪", snack: "Cookies are my power snack — and I always save one to share with a friend!" },
+    { id: "brownie", word: "Brownie", emoji: "🍫", snack: "Brownies are my power snack — a little square of pure power!" },
+    { id: "fruitcup", word: "Fruit Cup", emoji: "🍓", snack: "Fruit cups are my power snack — fresh, bright, and full of growing power!" },
+    { id: "pudding", word: "Pudding", emoji: "🍮", snack: "Pudding is my power snack — smooth, sweet, and ready in a flash!" },
+    { id: "cakepop", word: "Cake Pop", emoji: "🍭", snack: "Cake pops are my power snack — a tiny treat with big hero energy!" }
+  ];
+  var HERO_ACTIVITIES = [
+    { id: "building", word: "Building", emoji: "🔨", prop: "wrench", act: "When I build, I stack my strength into everything I make — and I build up my friends too!" },
+    { id: "drawing", word: "Drawing", emoji: "🎨", prop: "brush", act: "When I draw, I color the world a little brighter for everybody in it!" },
+    { id: "dancing", word: "Dancing", emoji: "💃", prop: "music", act: "When I dance, I spread joy everywhere I go — try not to smile, I dare you!" },
+    { id: "reading", word: "Reading", emoji: "📚", prop: "book", act: "When I read, I collect new ideas and share the best ones with my friends!" },
+    { id: "outside", word: "Playing Outside", emoji: "🌳", prop: "ball", act: "When I play outside, the whole playground gets happier — everybody's invited!" },
+    { id: "singing", word: "Singing", emoji: "🎤", prop: "mic", act: "When I sing, my song lifts everybody up a little higher!" },
+    { id: "helping", word: "Helping Friends", emoji: "🤝", prop: "heart", act: "When I help my friends, my power doubles — helping is how heroes multiply!" },
+    { id: "sports", word: "Sports", emoji: "⚽", prop: "trophy", act: "When I play sports, I cheer for the whole team — win or lose, we rise together!" }
+  ];
+  function heroEmblem(kind, color) {
+    switch (kind) {
+      case "heart": return '<path d="M50 86C22 64 12 48 12 32 12 18 22 10 33 10c7 0 14 4 17 11 3-7 10-11 17-11 11 0 21 8 21 22 0 16-10 32-38 54z" fill="' + color + '"/>';
+      case "bolt": return '<path d="M56 4L24 56h20l-8 40 36-54H50z" fill="' + color + '"/>';
+      case "sun": return '<circle cx="50" cy="50" r="17" fill="' + color + '"/><g stroke="' + color + '" stroke-width="7" stroke-linecap="round"><path d="M50 10v11M50 79v11M10 50h11M79 50h11M22 22l8 8M70 70l8 8M78 22l-8 8M30 70l-8 8"/></g>';
+      case "wave": return '<g fill="none" stroke="' + color + '" stroke-width="8" stroke-linecap="round"><path d="M8 36c11-12 21-12 32 0s21 12 32 0 16-10 20-6"/><path d="M8 63c11-12 21-12 32 0s21 12 32 0 16-10 20-6"/></g>';
+      case "leaf": return '<path d="M50 6c26 12 36 32 32 56C78 86 60 96 42 92 22 88 12 66 18 42 23 22 34 12 50 6z" fill="' + color + '"/><path d="M32 76C42 54 58 34 76 22" fill="none" stroke="#FFF9EF" stroke-width="5" stroke-linecap="round"/>';
+      case "star": return '<path d="M50 5l12.5 27.5L92 36 70 56l7.5 29L50 69 22.5 85 30 56 8 36l29.5-3.5z" fill="' + color + '"/>';
+      case "ear": return '<path d="M63 12C41 12 27 29 27 47c0 13 7 20 13 27 5 6 9 13 19 13 9 0 14-7 12-14-2-7-9-8-14-14-4-5-5-11-3-17 2-6 8-10 14-10" fill="none" stroke="' + color + '" stroke-width="8" stroke-linecap="round"/><circle cx="56" cy="53" r="4.5" fill="' + color + '"/>';
+      case "mountain": return '<path d="M6 88L36 36l13 20 11-14 34 46z" fill="' + color + '"/><path d="M36 36V15" stroke="#22304A" stroke-width="5" stroke-linecap="round"/><path d="M36 15h17l-5.5 6.5L53 28H36z" fill="#E63329"/>';
+    }
+    return "";
+  }
+  function heroDessertArt(id) {
+    var ink = 'stroke="#22304A" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"';
+    switch (id) {
+      case "cupcake": return '<g ' + ink + '><path d="M28 42h40l-6 26H34z" fill="#FFC531"/><path d="M35 42v26M48 42v26M61 42v26" stroke-width="2.5"/><path d="M48 10c-12 0-20 8-19 17-8 2-9 12-1 15h40c8-3 7-13-1-15 1-9-7-17-19-17z" fill="#F06595"/><circle cx="48" cy="9" r="5.5" fill="#E63329"/></g>';
+      case "icecream": return '<g ' + ink + '><path d="M33 36h30l-15 34z" fill="#E8A33D"/><path d="M37 48l14-8M59 48l-14-8" stroke-width="2.5"/><circle cx="48" cy="25" r="16" fill="#F06595"/><circle cx="48" cy="7" r="4.5" fill="#E63329"/></g>';
+      case "donut": return '<g ' + ink + '><path d="M48 12a24 24 0 1 0 0 48 24 24 0 1 0 0-48zM48 28a8 8 0 1 1 0 16 8 8 0 1 1 0-16z" fill="#E8A33D" fill-rule="evenodd"/><circle cx="48" cy="36" r="18.5" fill="none" stroke="#F06595" stroke-width="9"/><g stroke="#fff" stroke-width="3"><path d="M35 22l6 3M57 19l2 6M61 41l-6 2M36 49l5-3"/></g></g>';
+      case "cookies": return '<g ' + ink + '><circle cx="46" cy="38" r="24" fill="#D9903F"/><g fill="#5B3A1E" stroke="none"><circle cx="36" cy="30" r="3.4"/><circle cx="52" cy="26" r="3.4"/><circle cx="56" cy="44" r="3.4"/><circle cx="40" cy="48" r="3.4"/><circle cx="48" cy="37" r="3.4"/></g></g>';
+      case "brownie": return '<g ' + ink + '><rect x="25" y="22" width="46" height="34" rx="8" fill="#6B4226"/><path d="M25 30a8 8 0 0 1 8-8h30a8 8 0 0 1 8 8v4H25z" fill="#8A5A33"/><g fill="#4A2C14" stroke="none"><circle cx="36" cy="44" r="2.6"/><circle cx="50" cy="49" r="2.6"/><circle cx="61" cy="43" r="2.6"/></g></g>';
+      case "fruitcup": return '<g ' + ink + '><path d="M29 27h38l-6 39H35z" fill="#CDEFFF"/><circle cx="39" cy="19" r="8" fill="#E63329"/><circle cx="52" cy="14" r="8" fill="#FF8A3D"/><circle cx="61" cy="21" r="7" fill="#845EF7"/><path d="M52 6c2-3 6-4 9-3-1 3-3 5-7 5" fill="#37B24D"/></g>';
+      case "pudding": return '<g ' + ink + '><path d="M32 32h32l-5 34H37z" fill="#FFE3EE"/><path d="M32 32c0-11 7-17 16-17s16 6 16 17z" fill="#FFC531"/><circle cx="48" cy="12" r="4.5" fill="#E63329"/></g>';
+      case "cakepop": return '<g ' + ink + '><rect x="45" y="36" width="6" height="32" rx="3" fill="#E8A33D"/><circle cx="48" cy="24" r="16" fill="#845EF7"/><g stroke="#fff" stroke-width="2.6"><path d="M40 16l4 3M54 14l1 5M58 26l-5 2M42 30l4-2"/></g></g>';
+    }
+    return "";
+  }
+  function heroPropArt(id) {
+    var ink = 'stroke="#22304A" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"';
+    switch (id) {
+      case "wrench": return '<g transform="translate(10 10) scale(1.25)"><path d="M30 6a9 9 0 1 0 9 12L24 33a4 4 0 0 1-6-6l6-6A9 9 0 0 0 30 6z" fill="#98A2B8" stroke="#22304A" stroke-width="2.6" stroke-linejoin="round"/></g>';
+      case "brush": return '<g ' + ink + '><path d="M52 4l20 20-12 12-20-20z" fill="#E63329"/><path d="M40 16l20 20-8 8-20-20z" fill="#C3CCDE"/><path d="M32 24l20 20c-9 5-20 3-27-4S18 30 32 24z" fill="#2D9CDB"/></g>';
+      case "music": return '<g><path d="M32 58V20l34-8v38" fill="none" stroke="#22304A" stroke-width="6" stroke-linejoin="round"/><path d="M32 20l34-8v13l-34 8z" fill="#845EF7" stroke="#22304A" stroke-width="3.5" stroke-linejoin="round"/><ellipse cx="24" cy="60" rx="9" ry="6.5" fill="#22304A" transform="rotate(-18 24 60)"/><ellipse cx="58" cy="52" rx="9" ry="6.5" fill="#22304A" transform="rotate(-18 58 52)"/></g>';
+      case "book": return '<g ' + ink + '><path d="M40 20C32 12 18 10 8 14v48c10-4 24-2 32 6 8-8 22-10 32-6V14c-10-4-24-2-32 6z" fill="#2D9CDB"/><path d="M40 20v48" stroke="#FFF9EF"/><g stroke="#FFF9EF" stroke-width="2.5"><path d="M15 25c6-2 12-1 17 2M15 37c6-2 12-1 17 2M48 27c5-3 11-4 17-2M48 39c5-3 11-4 17-2"/></g></g>';
+      case "ball": return '<g ' + ink + '><circle cx="40" cy="40" r="27" fill="#fff"/><path d="M40 27l10 7-4 12H34l-4-12z" fill="#22304A"/><g stroke-width="2.6"><path d="M40 14v13M62 29l-12 5M57 61l-7-15M23 61l7-15M18 29l12 5"/></g></g>';
+      case "mic": return '<g ' + ink + '><rect x="29" y="6" width="22" height="34" rx="11" fill="#4A5878"/><path d="M32 18h16M32 27h16" stroke="#CDEFFF" stroke-width="3"/><path d="M23 33a17 17 0 0 0 34 0" fill="none" stroke-width="4.5"/><path d="M40 52v9" stroke-width="4.5"/><rect x="33" y="60" width="14" height="12" rx="4" fill="#22304A"/></g>';
+      case "heart": return '<g transform="translate(6 8) scale(0.68)"><path d="M50 86C22 64 12 48 12 32 12 18 22 10 33 10c7 0 14 4 17 11 3-7 10-11 17-11 11 0 21 8 21 22 0 16-10 32-38 54z" fill="#E63329"/></g>';
+      case "trophy": return '<g ' + ink + '><path d="M24 10h32v12a16 14 0 0 1-32 0z" fill="#FFC531"/><path d="M24 16c-8-2-13 2-12 8 1 7 8 10 14 9M56 16c8-2 13 2 12 8-1 7-8 10-14 9" fill="none"/><rect x="35" y="38" width="10" height="10" fill="#D99E06"/><rect x="25" y="48" width="30" height="9" rx="3" fill="#22304A"/></g>';
+    }
+    return "";
+  }
+  function heroSVG(s, d, a) {
+    return '<svg viewBox="0 0 300 360" role="img" aria-label="Your sign superhero">'
+      + '<path d="M54 84C8 150 6 258 42 334h216c36-76 34-184-12-250-48 26-144 26-192 0z" fill="' + s.dark + '"/>'
+      + '<rect x="102" y="316" width="34" height="24" rx="9" fill="#22304A"/>'
+      + '<rect x="164" y="316" width="34" height="24" rx="9" fill="#22304A"/>'
+      + '<rect x="24" y="176" width="38" height="17" rx="8.5" fill="' + s.color + '" stroke="#22304A" stroke-width="3.5" transform="rotate(-18 43 184)"/>'
+      + '<rect x="238" y="176" width="38" height="17" rx="8.5" fill="' + s.color + '" stroke="#22304A" stroke-width="3.5" transform="rotate(18 257 184)"/>'
+      + '<rect x="55" y="76" width="190" height="238" rx="26" fill="' + s.color + '" stroke="#22304A" stroke-width="5"/>'
+      + '<rect x="71" y="92" width="158" height="206" rx="18" fill="#FFF9EF"/>'
+      + '<circle cx="126" cy="140" r="7.5" fill="#22304A"/><circle cx="174" cy="140" r="7.5" fill="#22304A"/>'
+      + '<circle cx="129" cy="137" r="2.6" fill="#fff"/><circle cx="177" cy="137" r="2.6" fill="#fff"/>'
+      + '<circle cx="106" cy="161" r="8" fill="#F06595" opacity=".5"/><circle cx="194" cy="161" r="8" fill="#F06595" opacity=".5"/>'
+      + '<path d="M131 160q19 17 38 0" fill="none" stroke="#22304A" stroke-width="4.5" stroke-linecap="round"/>'
+      + '<circle cx="150" cy="238" r="31" fill="#fff" stroke="#22304A" stroke-width="4"/>'
+      + '<g transform="translate(124 212) scale(0.52)">' + heroEmblem(s.emblem, s.color) + '</g>'
+      + '<g transform="translate(102 2)">' + heroDessertArt(d.id) + '</g>'
+      + '<g transform="translate(214 246)">' + heroPropArt(a.prop) + '</g>'
+      + '<path d="M36 100l3 7.5L46.5 110 39 113.5 36 121l-3-7.5L25.5 110 33 106.5z" fill="#FFC531"/>'
+      + '<path d="M262 92l2.4 6 6 2.4-6 2.4-2.4 6-2.4-6-6-2.4 6-2.4z" fill="#FFC531"/>'
+      + '</svg>';
+  }
+  (function initHero() {
+    var gS = $("hero-strengths"), gD = $("hero-desserts"), gA = $("hero-activities");
+    if (!gS || !gD || !gA) return;
+    var picks = { s: null, d: null, a: null };
+    var missionText = "";
+    function dots(n) {
+      document.querySelectorAll(".hero-dot").forEach(function (el) {
+        var d = +el.getAttribute("data-dot");
+        el.classList.toggle("on", d === n);
+        el.classList.toggle("done", d < n);
+      });
+    }
+    function show(id) {
+      ["hero-step-1", "hero-step-2", "hero-step-3", "hero-result"].forEach(function (x) {
+        $(x).classList.toggle("hidden", x !== id);
+      });
+    }
+    function scrollTop() {
+      var box = $("hero-stage-box");
+      if (box && box.scrollIntoView) box.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+    function go(n) { show("hero-step-" + n); dots(n); scrollTop(); }
+    function fillChoices(el, items, key, next) {
+      items.forEach(function (it) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "choice";
+        b.innerHTML = '<span class="big-emoji" aria-hidden="true">' + it.emoji + '</span><span>' + it.word + '</span>';
+        b.addEventListener("click", function () {
+          picks[key] = it;
+          el.querySelectorAll(".choice").forEach(function (x) { x.classList.remove("sel"); });
+          b.classList.add("sel");
+          if (S) S.pop();
+          setTimeout(next, 380);
+        });
+        el.appendChild(b);
+      });
+    }
+    fillChoices(gS, HERO_STRENGTHS, "s", function () { go(2); });
+    fillChoices(gD, HERO_DESSERTS, "d", function () { go(3); });
+    fillChoices(gA, HERO_ACTIVITIES, "a", finish);
+    function finish() {
+      var s = picks.s, d = picks.d, a = picks.a;
+      if (!s || !d || !a) return;
+      var t = s.templates[Math.floor(Math.random() * s.templates.length)];
+      missionText = t.split("{name}").join(s.name).split("{snack}").join(d.snack).split("{act}").join(a.act) + " " + HERO_CLOSING;
+      $("hero-figure").innerHTML = heroSVG(s, d, a);
+      $("hero-name").textContent = s.name;
+      var pill = $("hero-power");
+      pill.textContent = "⚡ Superpower: " + s.word;
+      pill.style.background = s.color;
+      pill.style.color = s.id === "honesty" ? "#22304A" : "#fff";
+      $("hero-card").style.borderColor = s.color;
+      $("hero-mission").textContent = missionText;
+      show("hero-result");
+      dots(4);
+      scrollTop();
+      Badges.award("hero");
+    }
+    var speakBtn = $("hero-speak");
+    if (speakBtn) {
+      if (!("speechSynthesis" in window)) speakBtn.classList.add("hidden");
+      speakBtn.addEventListener("click", function () {
+        if (!missionText) return;
+        if (S && !S.enabled) { FX.toast("Ask a grown-up to turn the Sound ON to hear it!"); return; }
+        try {
+          window.speechSynthesis.cancel();
+          var u = new SpeechSynthesisUtterance(missionText);
+          u.rate = 0.95;
+          u.pitch = 1.1;
+          window.speechSynthesis.speak(u);
+        } catch (e) { FX.toast("Your hero's mission is right there to read!"); }
+      });
+    }
+    var again = $("hero-again");
+    if (again) again.addEventListener("click", function () {
+      picks = { s: null, d: null, a: null };
+      missionText = "";
+      document.querySelectorAll(".hero-choices .choice").forEach(function (x) { x.classList.remove("sel"); });
+      if ("speechSynthesis" in window) { try { window.speechSynthesis.cancel(); } catch (e) {} }
+      if (S) S.pop();
+      go(1);
+    });
+  })();
 })();

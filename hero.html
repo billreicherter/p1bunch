@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Make Your Sign Superhero — The P1 Bunch</title>
+<meta name="description" content="Answer 3 questions and the P1 Bunch sign shop builds YOU into a superhero sign — with your own superpower and your own mission statement!">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/crew-circle.png">
+</head>
+<body>
+<header class="site">
+  <div class="header-in">
+    <a class="brand" href="index.html"><img src="assets/logo.png" alt="The P1 Bunch logo"><span class="brand-name">The <span class="p1">P1</span> Bunch</span></a>
+    <div class="header-tools">
+      <a class="grownups-door" href="parents.html">For Grown-Ups</a>
+      <button class="tool-btn sound sound-toggle" type="button" aria-label="Turn sound on or off">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.4 5.6a9 9 0 0 1 0 12.8"/></svg>
+        <span class="sound-label">Sound: ON</span>
+      </button>
+    </div>
+  </div>
+</header>
+  <nav class="kidnav" aria-label="Kids">
+    <a href="index.html"><span class="kid-ic" aria-hidden="true">🏠</span><span>Home</span></a>
+    <a href="play.html" aria-current="page"><span class="kid-ic" aria-hidden="true">🎮</span><span>Play</span></a>
+    <a href="watch.html"><span class="kid-ic" aria-hidden="true">📺</span><span>Watch</span></a>
+    <a href="crew.html"><span class="kid-ic" aria-hidden="true">👋</span><span>Crew</span></a>
+    <a href="cards.html"><span class="kid-ic" aria-hidden="true">💌</span><span>Cards</span></a>
+  </nav>
+
+<main class="wrap">
+  <section class="block center">
+    <span class="pill">The Sign Superhero Studio</span>
+    <h1>Make Your Sign Superhero</h1>
+    <p style="max-width:620px; margin:0 auto;">Every hero starts with a sign! Answer <strong>3 questions</strong> and our sign shop will build <strong>YOU</strong> into a superhero sign — with your own superpower, your own look, and your own mission statement. Finish to earn the <strong>Hero Maker</strong> badge!</p>
+    <p class="hero-promise">"Every kid is special and the world is waiting on you to do great things. Go be great!"</p>
+  </section>
+
+  <section class="block">
+    <div class="game-stage" id="hero-stage-box">
+      <div class="hero-progress" id="hero-progress" aria-hidden="true">
+        <span class="hero-dot on" data-dot="1">1</span>
+        <span class="hero-dot" data-dot="2">2</span>
+        <span class="hero-dot" data-dot="3">3</span>
+        <span class="hero-dot" data-dot="4">⭐</span>
+      </div>
+
+      <div id="hero-step-1" class="hero-step">
+        <h2 class="center">💪 1 · What's your strength?</h2>
+        <p class="center" style="margin-top:0;">Every kid has a superpower hiding inside. Which one is YOURS? Tap it!</p>
+        <div class="choice-grid hero-choices" id="hero-strengths"></div>
+      </div>
+
+      <div id="hero-step-2" class="hero-step hidden">
+        <h2 class="center">🧁 2 · What's your favorite dessert?</h2>
+        <p class="center" style="margin-top:0;">Every hero needs a power snack! Which treat charges YOU up?</p>
+        <div class="choice-grid hero-choices" id="hero-desserts"></div>
+      </div>
+
+      <div id="hero-step-3" class="hero-step hidden">
+        <h2 class="center">🎉 3 · What's your favorite activity?</h2>
+        <p class="center" style="margin-top:0;">Last one! What do you love doing most?</p>
+        <div class="choice-grid hero-choices" id="hero-activities"></div>
+      </div>
+
+      <div id="hero-result" class="hidden">
+        <h2 class="center">⭐ Meet your superhero! ⭐</h2>
+        <div class="hero-card" id="hero-card">
+          <div class="hero-stage" id="hero-figure"></div>
+          <h2 class="hero-name center" id="hero-name"></h2>
+          <div class="center"><span class="pill" id="hero-power"></span></div>
+          <p class="mission-text" id="hero-mission"></p>
+          <p class="hero-promise center">"Every kid is special and the world is waiting on you to do great things. Go be great!"</p>
+        </div>
+        <div class="btn-row">
+          <button class="btn purple" id="hero-speak" type="button">🔊 Hear My Mission!</button>
+          <button class="btn green" id="hero-again" type="button">🔁 Make Another Hero</button>
+          <a class="btn blue" href="play.html">More Games</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <img src="assets/logo.png" alt="The P1 Bunch logo">
+  <p class="promise-line">"We have fun, we learn something new, and we leave every place better than we found it!"</p>
+  <p>© 2026 The P1 Bunch · <a href="parents.html">For Grown-Ups</a></p>
+  <p class="note-small" style="color:#B9C6DE;">Grown-ups: The P1 Bunch is made by <a href="https://priority1sign.com" target="_blank" rel="noopener">Priority One Signs</a></p>
+</footer>
+
+<button id="backpack-btn" type="button" aria-label="Open my badge backpack">
+  <svg viewBox="0 0 48 48" fill="none" stroke="#22304A" stroke-width="3" stroke-linejoin="round"><path d="M14 16V13a10 10 0 0 1 20 0v3" stroke-linecap="round"/><path d="M10 16h28l-2 24a4 4 0 0 1-4 4H16a4 4 0 0 1-4-4z" fill="#FFC531"/><rect x="17" y="24" width="14" height="11" rx="3" fill="#E63329"/></svg>
+  <span id="backpack-count">0/9</span>
+</button>
+<div id="backpack-panel" role="dialog" aria-label="My badge backpack">
+  <h3 style="margin-top:0;">🎒 My Backpack</h3>
+  <div id="backpack-list"></div>
+  <p class="note-small">Your badges live right here on this device — nowhere else. No account, no sign-up, just your collection.</p>
+  <button class="btn blue" type="button" onclick="document.getElementById('backpack-panel').classList.remove('open')">Close</button>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/site.js"></script>
+<script src="assets/games.js"></script>
+</body>
+</html>
