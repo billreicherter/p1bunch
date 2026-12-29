@@ -615,6 +615,29 @@
       for (var q = 0; q < 4; q++) out.push({ li: li, q: q, ch: ch, decoy: false, used: false });
       return out;
     }
+    /* One single rendering of a letter, shared by the frame guide
+       (q = -1: the whole letter) and by every tray/placed piece
+       (q = 0..3: one quadrant of the same letter). The letter is
+       drawn once on a 100x100 box; each piece's viewBox IS its
+       quadrant (e.g. "50 0 50 50"), so the quadrant's content fills
+       the piece at any tile size, and the four pieces side by side
+       in the frame reconstruct exactly the guide letter.
+       This replaces two broken attempts: (1) the original fixed-
+       pixel glyph (a 120px box with -60px offsets and a 92px font),
+       which only lined up on a tile whose visible area was exactly
+       60px — with border-box sizing the tray tile shows 52px and a
+       placed frame cell ~47px, so every fragment came out a wrong-
+       scale, off-center crop; and (2) a clipPath version, which
+       clipped correctly but left each fragment sitting in its own
+       corner of the tile at half size instead of filling the piece
+       (Bill's "still not constructing the letter correct", Dec 29). */
+    var QUAD_XY = [[0, 0], [50, 0], [0, 50], [50, 50]];
+    function letterSVG(ch, q) {
+      var f = signFont(state.font);
+      var vb = q >= 0 ? (QUAD_XY[q][0] + " " + QUAD_XY[q][1] + " 50 50") : "0 0 100 100";
+      return '<svg class="glyph-svg" viewBox="' + vb + '" aria-hidden="true" focusable="false">' +
+        '<text x="50" y="79" text-anchor="middle" font-size="80" style="font-family:' + f.stack + ";font-weight:" + f.weight + '" fill="' + state.letterColor + '">' + ch + "</text></svg>";
+    }
     function buildAssembly() {
       ensureContrast(); /* backstop: letters can never hide */
       stage = "assemble"; selectedPiece = null;
@@ -651,10 +674,7 @@
       frame.innerHTML = "";
       var guide = document.createElement("div");
       guide.className = "piece-guide";
-      guide.style.fontFamily = f.stack;
-      guide.style.fontWeight = f.weight;
-      guide.style.color = state.letterColor;
-      guide.textContent = ch;
+      guide.innerHTML = letterSVG(ch, -1);
       frame.appendChild(guide);
       var quads = document.createElement("div");
       quads.className = "piece-quads";
@@ -698,7 +718,7 @@
         b.style.background = state.signColor;
         b.setAttribute("data-q", p.q);
         b.setAttribute("aria-label", "Letter piece");
-        b.innerHTML = '<span class="glyph pq' + p.q + '" style="font-family:' + f.stack + ";font-weight:" + f.weight + ";color:" + state.letterColor + '">' + p.ch + "</span>";
+        b.innerHTML = letterSVG(p.ch, p.q);
         b._piece = p;
         b.addEventListener("click", function () { tapPiece(b); });
         tray.appendChild(b);
@@ -712,7 +732,7 @@
           b.style.background = state.signColor;
           b.setAttribute("data-q", p.q);
           b.setAttribute("aria-label", "Letter piece");
-          b.innerHTML = '<span class="glyph pq' + p.q + '" style="font-family:' + f.stack + ";font-weight:" + f.weight + ";color:" + state.letterColor + '">' + p.ch + "</span>";
+          b.innerHTML = letterSVG(p.ch, p.q);
           b._piece = p;
           b.addEventListener("click", function () { tapPiece(b); });
           tray.appendChild(b);

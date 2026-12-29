@@ -553,7 +553,7 @@ footer.site img{width:110px; margin:0 auto 6px;}
   border:5px solid var(--ink); border-radius:14px; overflow:hidden;
 }
 .piece-guide{
-  position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+  position:absolute; inset:4px; display:flex; align-items:center; justify-content:center;
   font-size:96px; line-height:1; pointer-events:none;
 }
 .piece-frame.guide-1 .piece-guide{opacity:.38;}
@@ -570,14 +570,10 @@ footer.site img{width:110px; margin:0 auto 6px;}
   border:4px solid var(--ink); border-radius:12px; cursor:pointer;
   box-shadow:0 4px 0 rgba(34,48,74,.35); user-select:none;
 }
-.piece .glyph{
-  position:absolute; width:120px; height:120px; line-height:120px; text-align:center;
-  font-size:92px; pointer-events:none;
+.piece .glyph-svg{
+  width:100%; height:100%; display:block; pointer-events:none;
 }
-.piece .glyph.pq0{left:0; top:0;}
-.piece .glyph.pq1{left:-60px; top:0;}
-.piece .glyph.pq2{left:0; top:-60px;}
-.piece .glyph.pq3{left:-60px; top:-60px;}
+.piece-guide svg{width:100%; height:100%; display:block;}
 .piece.sel{outline:5px solid var(--yellow); transform:scale(1.1) rotate(-3deg); z-index:2;}
 .piece.wobble{animation:crew-shake .45s ease;}
 .piece.placed{border:none; box-shadow:none; background:transparent !important; width:100%; height:100%; cursor:default;}
