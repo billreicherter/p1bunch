@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Install Day — The P1 Bunch</title>
+<meta name="description" content="Drive Rocco's crane truck down the street and install signs on six shops — and pick the BEST spot for every sign!">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/crew-circle.png">
+</head>
+<body>
+<header class="site">
+  <div class="header-in">
+    <a class="brand" href="index.html"><img src="assets/logo.png" alt="The P1 Bunch logo"><span class="brand-name">The <span class="p1">P1</span> Bunch</span></a>
+    <nav class="main" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="watch.html">Watch</a>
+      <a href="play.html" aria-current="page">Play</a>
+      <a href="crew.html">Meet the Crew</a>
+      <a href="cards.html">Kindness Cards</a>
+      <a href="parents.html">Parents</a>
+    </nav>
+    <div class="header-tools">
+      <button class="tool-btn sound sound-toggle" type="button" aria-label="Turn sound on or off">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.4 5.6a9 9 0 0 1 0 12.8"/></svg>
+        <span class="sound-label">Sound: ON</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="block center">
+    <span class="pill">Rocco's big job</span>
+    <h1>Install Day!</h1>
+    <p style="max-width:620px; margin:0 auto;">Liza is calling in the jobs! Drive Rocco's crane truck down the street, lift each shop's sign, and pick the <strong>best spot</strong> to hang it — the spot everybody can see!</p>
+  </section>
+
+  <section class="block">
+    <div class="game-stage">
+      <div class="call-row">
+        <div class="caller"><img src="assets/liza.png" alt="Liza the Scheduler"><span>Liza</span></div>
+        <div class="bubble" id="liza-bubble">☎️ Ring-ring! Ready for today's jobs, Rocco?</div>
+      </div>
+      <div class="call-row">
+        <div class="caller"><img src="assets/rocco.png" alt="Rocco the Salesman"><span>Rocco</span></div>
+        <div class="bubble rocco" id="rocco-bubble">Let's light up the whole street!</div>
+      </div>
+
+      <svg id="street-svg" viewBox="0 0 1080 470" role="img" aria-label="A street of six shops waiting for their signs" style="width:100%; display:block;">
+        <rect x="0" y="0" width="1080" height="330" fill="#DFF3FF"/>
+        <g fill="#FFFFFF" opacity=".85"><ellipse cx="140" cy="46" rx="52" ry="16"/><ellipse cx="560" cy="30" rx="66" ry="18"/><ellipse cx="950" cy="52" rx="56" ry="15"/></g>
+        <g id="stores-g"></g>
+        <rect x="0" y="330" width="1080" height="140" fill="#8A97A8"/>
+        <rect x="0" y="330" width="1080" height="26" fill="#C9D4DF"/>
+        <g stroke="#FFFFFF" stroke-width="6" stroke-dasharray="46 30" opacity=".8"><line x1="10" y1="420" x2="1070" y2="420"/></g>
+        <g id="truck-g">
+          <g id="inst-boom">
+            <line x1="52" y1="82" x2="118" y2="16" stroke="#22304A" stroke-width="11" stroke-linecap="round"/>
+            <g id="inst-cable">
+              <line x1="118" y1="16" x2="118" y2="30" stroke="#22304A" stroke-width="4"/>
+              <path d="M118 30 q0 10 -8 10" fill="none" stroke="#22304A" stroke-width="4" stroke-linecap="round"/>
+              <g id="inst-sign-slot"></g>
+            </g>
+          </g>
+          <rect x="8" y="78" width="148" height="52" rx="10" fill="#2D9CDB" stroke="#22304A" stroke-width="5"/>
+          <path d="M104 78 v-24 a8 8 0 0 1 8-8 h22 a8 8 0 0 1 7 5 l10 27 Z" fill="#2D9CDB" stroke="#22304A" stroke-width="5"/>
+          <rect x="112" y="54" width="22" height="20" rx="3" fill="#BDEBFF" stroke="#22304A" stroke-width="3"/>
+          <image href="assets/rocco.png" x="106" y="6" width="46" height="46"/>
+          <g class="wheel-in"><circle cx="42" cy="132" r="17" fill="#22304A"/><circle cx="42" cy="132" r="7" fill="#C9D4DF"/></g>
+          <g class="wheel-in"><circle cx="126" cy="132" r="17" fill="#22304A"/><circle cx="126" cy="132" r="7" fill="#C9D4DF"/></g>
+        </g>
+      </svg>
+
+      <p class="center" style="font-weight:800; font-size:1.15rem;" id="install-status">Tap DRIVE to roll to the first shop!</p>
+      <p class="center" style="font-weight:800; color:var(--ink-soft); margin:2px 0;" id="install-count">0 of 6 stores lit · Best spots: 0 of 6</p>
+      <div class="btn-row">
+        <button class="btn yellow big" id="drive-btn" type="button">🚚 DRIVE!</button>
+        <button class="btn blue big" id="raise-btn" type="button" style="display:none;">🏗️ RAISE the Sign!</button>
+        <button class="btn green big" id="move-btn" type="button" style="display:none;">🔁 Move It</button>
+        <button class="btn yellow big" id="next-btn" type="button" style="display:none;">➡️ Next Shop!</button>
+        <button class="btn blue big" id="newday-btn" type="button" style="display:none;">🌅 New Day</button>
+        <a class="btn blue" href="play.html">More Games</a>
+      </div>
+      <p class="note-small center">When the sign is up, tap a glowing spot on the shop to hang it there. ⭐⭐⭐ means everybody can see it!</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <img src="assets/logo.png" alt="The P1 Bunch logo">
+  <p class="promise-line">"We have fun, we learn something new, and we leave every place better than we found it!"</p>
+  <p>© 2026 The P1 Bunch · <a href="parents.html">Parents Corner</a></p>
+  <p class="note-small" style="color:#B9C6DE;">Grown-ups: The P1 Bunch is made by <a href="https://priority1sign.com" target="_blank" rel="noopener">Priority One Signs</a></p>
+</footer>
+
+<button id="backpack-btn" type="button" aria-label="Open my badge backpack">
+  <svg viewBox="0 0 48 48" fill="none" stroke="#22304A" stroke-width="3" stroke-linejoin="round"><path d="M14 16V13a10 10 0 0 1 20 0v3" stroke-linecap="round"/><path d="M10 16h28l-2 24a4 4 0 0 1-4 4H16a4 4 0 0 1-4-4z" fill="#FFC531"/><rect x="17" y="24" width="14" height="11" rx="3" fill="#E63329"/></svg>
+  <span id="backpack-count">0/8</span>
+</button>
+<div id="backpack-panel" role="dialog" aria-label="My badge backpack">
+  <h3 style="margin-top:0;">🎒 My Backpack</h3>
+  <div id="backpack-list"></div>
+  <p class="note-small">Your badges live right here on this device — nowhere else. No account, no sign-up, just your collection.</p>
+  <button class="btn blue" type="button" onclick="document.getElementById('backpack-panel').classList.remove('open')">Close</button>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/site.js"></script>
+<script src="assets/games.js"></script>
+</body>
+</html>

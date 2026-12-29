@@ -339,6 +339,29 @@ input.wordbox{
 .mini-print.banner{width:66px; height:32px; font-size:15px;}
 .mini-print img{width:80%; height:80%; object-fit:contain;}
 
+/* install day */
+.call-row{display:flex; align-items:center; gap:12px; margin:6px 0; text-align:left;}
+.caller{display:flex; flex-direction:column; align-items:center; font-weight:800; font-size:.85rem; flex:0 0 64px;}
+.caller img{width:56px; height:56px; border-radius:50%; border:3px solid var(--blue); background:#fff; object-fit:cover;}
+.bubble{
+  position:relative; background:#fff; border:3px solid var(--blue); border-radius:16px;
+  padding:10px 14px; font-weight:700; flex:1;
+}
+.bubble.rocco{border-color:var(--yellow-dark); background:#FFF8E1;}
+#street-svg .wheel-in{transform-box:fill-box; transform-origin:center;}
+#street-svg.driving .wheel-in{animation:wheelspin .4s linear infinite;}
+#truck-g{transition:transform 2.2s ease;}
+#inst-boom{transition:transform .8s ease; transform-box:fill-box; transform-origin:8% 92%;}
+#inst-cable{transition:transform 1.4s ease;}
+#inst-sign{transform-origin:top center;}
+#inst-sign.swag{animation:signsway 2.6s ease-in-out infinite;}
+.store-sign{transition:filter .4s ease;}
+.store-sign.lit{filter:drop-shadow(0 0 9px rgba(255,197,49,.95));}
+.spot-marker{cursor:pointer; animation:spotpulse 1.1s ease-in-out infinite;}
+.spot-marker circle{fill:rgba(255,197,49,.35); stroke:#FFC531; stroke-width:3;}
+.spot-marker text{font-size:19px;}
+@keyframes spotpulse{0%,100%{opacity:.55;}50%{opacity:1;}}
+
 /* memory */
 .memory-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:10px; max-width:520px; margin:14px auto;}
 .mcard{aspect-ratio:1; perspective:600px; cursor:pointer; background:none; border:none; padding:0;}

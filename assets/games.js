@@ -722,6 +722,215 @@
     renderTray();
   })();
 
+  /* ================= INSTALL DAY =================
+     Liza calls in the jobs; kids drive Rocco's crane truck store to
+     store, raise each sign, and pick the BEST mounting spot (every
+     spot works — spots are rated 1-3 stars for visibility).
+     Install Pro badge when the whole street is lit. */
+  (function initInstall() {
+    var svg = $("street-svg"); if (!svg) return;
+    var NS = "http://www.w3.org/2000/svg";
+    var SPOT_POS = { above: 140, roof: 92, mid: 192, low: 234 };
+    var STORES = [
+      { name: "BAKERY", label: "bakery", icon: "🧁", wall: "#FFE3C2", roof: "#E8853D", color: "#FF8A3D", spots: [
+        { k: "above", stars: 3, line: "Perfect spot — everybody can see it!" },
+        { k: "roof", stars: 2, line: "Good spot! Nice and high." },
+        { k: "low", stars: 1, line: "It works! But the truck might block it — want to try a higher spot?" } ] },
+      { name: "PIZZA", label: "pizza shop", icon: "🍕", wall: "#FFD9D9", roof: "#C92A2A", color: "#E63329", spots: [
+        { k: "roof", stars: 3, line: "Perfect spot — hungry drivers spot it from down the street!" },
+        { k: "above", stars: 2, line: "Good spot! Right over the door." },
+        { k: "mid", stars: 1, line: "It works! But the big window hides half of it — want to try higher?" } ] },
+      { name: "TOYS", label: "toy store", icon: "🧸", wall: "#E5DBFF", roof: "#7048C9", color: "#845EF7", spots: [
+        { k: "above", stars: 3, line: "Perfect spot — kids see it the second they walk up!" },
+        { k: "mid", stars: 2, line: "Good spot! Bright and easy to spot." },
+        { k: "low", stars: 1, line: "It works! But strollers might block it — want to try a higher spot?" } ] },
+      { name: "BARBER", label: "barber shop", icon: "💈", wall: "#D3F0FF", roof: "#1971C2", color: "#2D9CDB", spots: [
+        { k: "mid", stars: 3, line: "Perfect spot — right where everyone walks by!" },
+        { k: "above", stars: 2, line: "Good spot! Over the door works great." },
+        { k: "roof", stars: 1, line: "It works! But it's SO high, people below might miss it — want to try lower?" } ] },
+      { name: "ICE CREAM", label: "ice cream shop", icon: "🍦", wall: "#FFD9E8", roof: "#D6336C", color: "#F06595", spots: [
+        { k: "roof", stars: 3, line: "Perfect spot — the whole street can see it!" },
+        { k: "low", stars: 2, line: "Good spot! Right at treat height." },
+        { k: "mid", stars: 1, line: "It works! But the awning shadow covers it — want to try the roof?" } ] },
+      { name: "BOOKS", label: "book store", icon: "📚", wall: "#D8F5E3", roof: "#2B8A3E", color: "#37B24D", spots: [
+        { k: "above", stars: 3, line: "Perfect spot — readers spot it from the sidewalk!" },
+        { k: "roof", stars: 2, line: "Good spot! High and clear." },
+        { k: "low", stars: 1, line: "It works! But the book cart might block it — want to try a higher spot?" } ] }
+    ];
+    var state = { idx: 0, phase: "call", placed: {} };
+    var built = [];
+    function signSize(name) {
+      var font = name.length > 7 ? 14 : 17;
+      return { w: Math.max(104, Math.round(name.length * font * 0.62) + 28), h: 40, font: font };
+    }
+    function el(tag, attrs) {
+      var e = document.createElementNS(NS, tag);
+      for (var k in attrs) e.setAttribute(k, attrs[k]);
+      return e;
+    }
+    function renderStores() {
+      var host = $("stores-g");
+      STORES.forEach(function (st, i) {
+        var x0 = 16 + i * 178, cx = x0 + 80, sz = signSize(st.name);
+        var g = el("g", {});
+        var art = el("g", {});
+        art.innerHTML =
+          '<rect x="' + x0 + '" y="150" width="160" height="180" fill="' + st.wall + '" stroke="#22304A" stroke-width="5"/>' +
+          '<polygon points="' + (x0 - 6) + ',150 ' + (x0 + 166) + ',150 ' + (x0 + 146) + ',116 ' + (x0 + 14) + ',116" fill="' + st.roof + '" stroke="#22304A" stroke-width="5" stroke-linejoin="round"/>' +
+          '<rect x="' + (x0 + 58) + '" y="262" width="44" height="68" fill="#B07D4F" stroke="#22304A" stroke-width="4"/>' +
+          '<rect x="' + (x0 + 110) + '" y="262" width="38" height="42" fill="#BDEBFF" stroke="#22304A" stroke-width="4"/>' +
+          '<text x="' + (x0 + 30) + '" y="296" text-anchor="middle" font-size="30">' + st.icon + "</text>";
+        g.appendChild(art);
+        var board = el("rect", { x: cx - sz.w / 2, y: 120, width: sz.w, height: 40, rx: 8, fill: "#3A4658", stroke: "#22304A", "stroke-width": 4 });
+        g.appendChild(board);
+        var sign = el("g", { "class": "store-sign" });
+        sign.style.display = "none";
+        sign.innerHTML =
+          '<rect x="' + (-sz.w / 2) + '" y="-20" width="' + sz.w + '" height="40" rx="9" fill="' + st.color + '" stroke="#22304A" stroke-width="4"/>' +
+          '<text y="1" text-anchor="middle" dominant-baseline="central" font-family="\'Baloo 2\',\'Comic Sans MS\',sans-serif" font-weight="800" font-size="' + sz.font + '" fill="#FFFFFF" letter-spacing="1">' + st.name + "</text>";
+        g.appendChild(sign);
+        var spots = el("g", {});
+        spots.style.display = "none";
+        st.spots.forEach(function (sp, si) {
+          var m = el("g", { "class": "spot-marker", transform: "translate(" + cx + "," + SPOT_POS[sp.k] + ")" });
+          m.innerHTML = '<circle r="17"/><text y="1" text-anchor="middle" dominant-baseline="central">⭐</text>';
+          m.addEventListener("click", function () { place(i, si); });
+          spots.appendChild(m);
+        });
+        g.appendChild(spots);
+        host.appendChild(g);
+        built.push({ board: board, sign: sign, spots: spots, cx: cx });
+      });
+    }
+    function show(id, on) { $(id).style.display = on ? "" : "none"; }
+    function buttons() {
+      show("drive-btn", state.phase === "call");
+      show("raise-btn", state.phase === "atStore");
+      show("move-btn", state.phase === "placed");
+      show("next-btn", state.phase === "placed" && state.idx < STORES.length - 1);
+      show("newday-btn", state.phase === "done");
+    }
+    function counts() {
+      var lit = Object.keys(state.placed).length;
+      var best = Object.keys(state.placed).filter(function (k) { return state.placed[k] === 3; }).length;
+      $("install-count").textContent = lit + " of 6 stores lit · Best spots: " + best + " of 6";
+      return { lit: lit, best: best };
+    }
+    function startJob() {
+      var st = STORES[state.idx];
+      state.phase = "call";
+      if (S) S.ring();
+      $("liza-bubble").textContent = "☎️ Ring-ring! Next job: the " + st.label + " needs its sign!";
+      $("rocco-bubble").textContent = "On my way! Let's roll!";
+      $("install-status").textContent = "Tap DRIVE to roll to the " + st.label + "!";
+      buttons();
+    }
+    $("drive-btn").addEventListener("click", function () {
+      if (state.phase !== "call") return;
+      state.phase = "driving";
+      buttons();
+      var tx = state.idx === 0 ? 6 : state.idx * 178 - 22;
+      svg.classList.add("driving");
+      if (S) { S.tone(196, 0, 0.16, "square", 0.07); S.tone(196, 0.24, 0.16, "square", 0.07); }
+      $("truck-g").style.transform = "translate(" + tx + "px,232px)";
+      $("install-status").textContent = "Here we go… 🚚";
+      setTimeout(function () {
+        svg.classList.remove("driving");
+        state.phase = "atStore";
+        $("rocco-bubble").textContent = "Here we are! Let's get that sign UP!";
+        $("install-status").textContent = "Tap RAISE to lift the " + STORES[state.idx].name + " sign!";
+        buttons();
+      }, 2350);
+    });
+    $("raise-btn").addEventListener("click", function () {
+      if (state.phase !== "atStore") return;
+      state.phase = "raising";
+      buttons();
+      var st = STORES[state.idx], sz = signSize(st.name);
+      $("inst-sign-slot").innerHTML =
+        '<g transform="translate(' + (-sz.w / 2) + ',4)"><g id="inst-sign">' +
+        '<rect width="' + sz.w + '" height="40" rx="9" fill="' + st.color + '" stroke="#22304A" stroke-width="4"/>' +
+        '<text x="' + (sz.w / 2) + '" y="21" text-anchor="middle" dominant-baseline="central" font-family="\'Baloo 2\',\'Comic Sans MS\',sans-serif" font-weight="800" font-size="' + sz.font + '" fill="#FFFFFF" letter-spacing="1">' + st.name + "</text>" +
+        "</g></g>";
+      if (S) S.pop();
+      $("inst-boom").style.transform = "rotate(-16deg)";
+      setTimeout(function () {
+        $("inst-cable").style.transform = "translateY(-150px)";
+        var s = $("inst-sign"); if (s) s.classList.add("swag");
+        if (S) { S.tone(520, 0, 0.14, "sine", 0.07); S.tone(660, 0.18, 0.14, "sine", 0.07); }
+      }, 850);
+      setTimeout(function () {
+        state.phase = "choosing";
+        built[state.idx].spots.style.display = "";
+        $("rocco-bubble").textContent = "The sign is UP! Where should it go? Pick a glowing spot!";
+        $("install-status").textContent = "Tap a glowing ⭐ spot on the shop to hang the sign there!";
+        buttons();
+      }, 2450);
+    });
+    function place(si, spotIdx) {
+      if (si !== state.idx || state.phase !== "choosing") return;
+      var st = STORES[si], rec = st.spots[spotIdx], b = built[si];
+      state.phase = "placed";
+      b.spots.style.display = "none";
+      $("inst-cable").style.transform = "";
+      $("inst-boom").style.transform = "";
+      $("inst-sign-slot").innerHTML = "";
+      b.board.style.display = "none";
+      b.sign.setAttribute("transform", "translate(" + b.cx + "," + SPOT_POS[rec.k] + ")");
+      b.sign.style.display = "";
+      b.sign.classList.add("lit");
+      state.placed[si] = rec.stars;
+      var stars = "⭐".repeat(rec.stars) + "☆".repeat(3 - rec.stars);
+      $("rocco-bubble").textContent = stars + " " + rec.line;
+      if (S) { if (rec.stars === 3) S.cheer(); else S.ding(); }
+      FX.sparkle(b.sign);
+      var c = counts();
+      if (c.lit === STORES.length) {
+        state.phase = "done";
+        $("liza-bubble").textContent = "☎️ That's every job done — amazing work, crew!";
+        $("rocco-bubble").textContent = "🎉 We lit up the WHOLE street! Best spots: " + c.best + " of 6!";
+        $("install-status").textContent = "🎉 THE WHOLE STREET IS LIT! Best spots: " + c.best + " of 6! Great installing!";
+        if (S) { S.tone(784, 0, 0.13, "square", 0.1); S.tone(784, 0.2, 0.13, "square", 0.1); }
+        FX.confetti();
+        Badges.award("install");
+      } else {
+        $("install-status").textContent = st.name + " is lit! " + (rec.stars === 3 ? "Best spot! 🌟" : "Tap Move It to try another spot, or roll on!");
+      }
+      buttons();
+    }
+    $("move-btn").addEventListener("click", function () {
+      if (state.phase !== "placed") return;
+      state.phase = "choosing";
+      built[state.idx].spots.style.display = "";
+      $("rocco-bubble").textContent = "Okay — tap a different glowing spot!";
+      $("install-status").textContent = "Tap a glowing ⭐ spot to move the sign!";
+      buttons();
+    });
+    $("next-btn").addEventListener("click", function () {
+      if (state.phase !== "placed") return;
+      state.idx++;
+      startJob();
+    });
+    $("newday-btn").addEventListener("click", function () {
+      if (state.phase !== "done") return;
+      state.idx = 0;
+      state.placed = {};
+      built.forEach(function (b) {
+        b.sign.style.display = "none";
+        b.sign.classList.remove("lit");
+        b.board.style.display = "";
+        b.spots.style.display = "none";
+      });
+      $("truck-g").style.transform = "translate(6px,232px)";
+      counts();
+      startJob();
+    });
+    renderStores();
+    $("truck-g").style.transform = "translate(6px,232px)";
+    counts();
+    startJob();
+  })();
+
   /* ================= MEMORY MATCH ================= */
   (function initMemory() {
     var grid = $("memory-grid"); if (!grid) return;
