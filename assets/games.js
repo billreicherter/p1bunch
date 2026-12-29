@@ -912,6 +912,7 @@
         row.appendChild(b);
       });
       box.appendChild(row);
+      markWordChips();
     }
     function setLevel(l) {
       state.level = l;
@@ -982,11 +983,31 @@
       state.word = c[0];
       $("mystery-clue").textContent = c[1];
     }
+    /* The chosen word must LOOK chosen: highlight its chip in both
+       pickers (quick row + library), the same .sel every other picker
+       on the page uses. Called after any re-render of the quick row. */
+    function markWordChips() {
+      document.querySelectorAll("#level-words [data-lword], #word-picker [data-word]").forEach(function (b) {
+        var w = b.getAttribute("data-lword") || b.getAttribute("data-word");
+        b.classList.toggle("sel", w === state.word);
+      });
+    }
     function pickWord(w) {
       state.word = w;
       $("word-input").value = "";
       if (state.mode === "mystery") setMode("free");
       render(); buildAssembly();
+      /* A tap must DO something the player can see from step 7: the
+         chip lights up, a toast names the word, and the page glides
+         down to the letter assembly it just built. (Dec 29 bug: the
+         tap rebuilt the off-screen assembly with zero on-screen
+         feedback, so the game looked dead — Bill hit it on his phone.) */
+      markWordChips();
+      if (FX) FX.toast("🧩 Building " + w + "! Piece the letters together!");
+      var board = $("asm-board");
+      if (board && board.scrollIntoView) {
+        setTimeout(function () { board.scrollIntoView({ behavior: "smooth", block: "center" }); }, 80);
+      }
     }
 
     /* ---------- pickers (any design change starts a fresh sign) ---------- */
@@ -1024,6 +1045,7 @@
       state.word = e.target.value.toUpperCase().replace(/[^A-Z]/g, "").slice(0, 10) || "OPEN";
       if (state.mode === "mystery") setMode("free");
       render(); buildAssembly();
+      markWordChips();
     });
     renderProg();
     renderLevelWords();
