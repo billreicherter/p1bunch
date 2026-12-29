@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Build-a-Sign — The P1 Bunch</title>
-<meta name="description" content="Pick a sign shape, colors and words, then hang your sign on the shop — just like the P1 Bunch!">
+<meta name="description" content="Pick a sign shape, colors, letters and pictures, piece the broken letters together, then crane your sign onto the shop — just like the P1 Bunch!">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
@@ -35,11 +35,40 @@
   <section class="block center">
     <span class="pill">Valentina's favorite game</span>
     <h1>Build-a-Sign!</h1>
-    <p style="max-width:600px; margin:0 auto;">Every shop needs a sign that says <em>its</em> name. Pick a shape, pick your colors, choose your words — then hang it up high for the whole street to see!</p>
+    <p style="max-width:600px; margin:0 auto;">Every shop needs a sign that says <em>its</em> name. Design your sign, piece the broken letters back together — then crane it up high for the whole street to see!</p>
   </section>
 
   <section class="block">
     <div class="game-stage">
+      <div class="prog-panel">
+        <span>🏗️ Signs Built: <b id="prog-signs">0</b></span>
+        <span>⭐ Star Jar: <b id="prog-stars">0</b></span>
+      </div>
+
+      <h3>Pick your level</h3>
+      <div class="btn-row" style="justify-content:flex-start;">
+        <button class="chip sel" type="button" data-level="1">🌱 Level 1 · Starter</button>
+        <button class="chip" type="button" data-level="2">🔨 Level 2 · Builder</button>
+        <button class="chip" type="button" data-level="3">🏆 Level 3 · Pro</button>
+      </div>
+      <p style="font-weight:700;">Starter shows you the letter. Builder mixes pieces from two letters. Pro hides the guide — and sneaks in decoy pieces!</p>
+
+      <h3>Pick a game</h3>
+      <div class="btn-row" style="justify-content:flex-start;">
+        <button class="chip sel" type="button" data-mode="free">🎨 Free Build</button>
+        <button class="chip" type="button" data-mode="order">📋 Customer Orders</button>
+        <button class="chip" type="button" data-mode="mystery">🕵️ Mystery Sign</button>
+      </div>
+
+      <div id="order-card" class="order-card hidden">
+        <img src="assets/crew-liza.png" alt="Liza the Scheduler">
+        <p id="order-text">Liza has an order for you!</p>
+      </div>
+      <div id="mystery-card" class="order-card hidden">
+        <div class="mystery-clue" id="mystery-clue">🧁</div>
+        <p>🕵️ <b>Mystery Sign!</b> The picture is your only clue. Piece the letters together to reveal the hidden word!</p>
+      </div>
+
       <svg id="build-svg" viewBox="0 0 640 430" role="img" aria-label="A friendly shop waiting for your sign" style="width:100%; max-width:640px; display:block; margin:0 auto;">
         <rect x="0" y="0" width="640" height="430" rx="18" fill="#CDEFFF"/>
         <circle cx="565" cy="52" r="30" fill="#FFC531" stroke="#D99E06" stroke-width="4"/>
@@ -55,25 +84,24 @@
         <path d="M160 335h80M400 335h80" stroke="#22304A" stroke-width="4"/>
         <!-- grass -->
         <path d="M0 430 L0 405 Q80 392 160 405 T320 405 T480 405 T640 405 L640 430 Z" fill="#37B24D"/>
-        <!-- YOUR sign -->
-        <g id="sign-group">
-          <path d="M235 18 v26 M405 18 v26" stroke="#22304A" stroke-width="5" stroke-linecap="round"/>
-          <rect id="shape-rect" x="165" y="42" width="310" height="86" rx="8" fill="#E63329" stroke="#22304A" stroke-width="6"/>
-          <rect id="shape-round" x="165" y="42" width="310" height="86" rx="43" fill="#E63329" stroke="#22304A" stroke-width="6" style="display:none"/>
-          <circle id="shape-circle" cx="320" cy="85" r="56" fill="#E63329" stroke="#22304A" stroke-width="6" style="display:none"/>
-          <ellipse id="shape-oval" cx="320" cy="85" rx="155" ry="50" fill="#E63329" stroke="#22304A" stroke-width="6" style="display:none"/>
-          <polygon id="shape-star" points="320,22 340,62 384,64 352,92 362,134 320,112 278,134 288,92 256,64 300,62" fill="#E63329" stroke="#22304A" stroke-width="6" stroke-linejoin="round" style="display:none"/>
-          <text id="sign-text" x="320" y="88" text-anchor="middle" dominant-baseline="central" font-family="'Baloo 2','Comic Sans MS',sans-serif" font-weight="800" font-size="52" fill="#FFFFFF" letter-spacing="2">OPEN</text>
-        </g>
+        <!-- hangers + YOUR sign (drawn by the game) -->
+        <path d="M232 0 v30 M408 0 v30" stroke="#22304A" stroke-width="5" stroke-linecap="round"/>
+        <g id="sign-group" transform="translate(150,28)"></g>
       </svg>
 
       <h3>1 · Pick a shape</h3>
       <div class="btn-row" style="justify-content:flex-start;">
         <button class="chip sel" type="button" data-shape="rect">▭ Rectangle</button>
-        <button class="chip" type="button" data-shape="round">Roundy</button>
+        <button class="chip" type="button" data-shape="round">⬭ Roundy</button>
+        <button class="chip" type="button" data-shape="oval">🥚 Oval</button>
         <button class="chip" type="button" data-shape="circle">● Circle</button>
-        <button class="chip" type="button" data-shape="oval">Oval</button>
         <button class="chip" type="button" data-shape="star">★ Star</button>
+        <button class="chip" type="button" data-shape="burst">✸ Starburst</button>
+        <button class="chip" type="button" data-shape="arrow">➜ Arrow</button>
+        <button class="chip" type="button" data-shape="shield">🛡️ Shield</button>
+        <button class="chip" type="button" data-shape="cloud">☁️ Cloud</button>
+        <button class="chip" type="button" data-shape="banner">🎀 Banner</button>
+        <button class="chip" type="button" data-shape="house">🏠 House</button>
       </div>
 
       <h3>2 · Pick your sign color</h3>
@@ -96,30 +124,71 @@
         <button class="swatch" type="button" data-letter-color="#FFD9E8" style="background:#FFD9E8" aria-label="Light pink"></button>
       </div>
 
-      <h3>4 · Choose your words</h3>
+      <h3>4 · Pick a letter style</h3>
+      <div class="btn-row" id="font-picker" style="justify-content:flex-start;"></div>
+
+      <h3>5 · Pick a border</h3>
       <div class="btn-row" style="justify-content:flex-start;">
-        <button class="chip" type="button" data-word="OPEN">OPEN</button>
-        <button class="chip" type="button" data-word="YUM!">YUM!</button>
-        <button class="chip" type="button" data-word="TOYS">TOYS</button>
-        <button class="chip" type="button" data-word="BOOKS">BOOKS</button>
-        <button class="chip" type="button" data-word="PETS">PETS</button>
-        <button class="chip" type="button" data-word="PIZZA">PIZZA</button>
+        <button class="chip sel" type="button" data-border="none">🚫 No Border</button>
+        <button class="chip" type="button" data-border="single">▢ Single Line</button>
+        <button class="chip" type="button" data-border="double">◎ Double Line</button>
+        <button class="chip" type="button" data-border="bulbs">💡 Marquee Bulbs</button>
+        <button class="chip" type="button" data-border="neon">🌈 Neon Tube</button>
+        <button class="chip" type="button" data-border="rope">🪢 Rope</button>
+        <button class="chip" type="button" data-border="stars">✨ Stars</button>
       </div>
+
+      <h3>6 · Pick a background</h3>
+      <div class="btn-row" style="justify-content:flex-start;">
+        <button class="chip sel" type="button" data-pattern="solid">🎨 Solid</button>
+        <button class="chip" type="button" data-pattern="stripes">🦓 Stripes</button>
+        <button class="chip" type="button" data-pattern="dots">🔵 Dots</button>
+        <button class="chip" type="button" data-pattern="checker">🏁 Checker</button>
+        <button class="chip" type="button" data-pattern="rainbow">🌈 Rainbow</button>
+        <button class="chip" type="button" data-pattern="sunset">🌇 Sunset</button>
+        <button class="chip" type="button" data-pattern="night">🌃 Night Sky</button>
+      </div>
+
+      <h3>7 · Choose your words</h3>
+      <div id="level-words"></div>
+      <p style="font-weight:700;">…or pick ANY name from the whole library — hundreds of words! Scroll and tap one:</p>
+      <div class="word-picker" id="word-picker" aria-label="Sign word library"></div>
       <p>…or type your own word (ask a grown-up to help spell!):<br>
       <input class="wordbox" id="word-input" type="text" maxlength="10" placeholder="YOUR WORD" aria-label="Type your own sign word"></p>
 
-      <h3>5 · Build it — spell your sign!</h3>
-      <p style="font-weight:700;" id="asm-status">Tap a letter tile, then tap the spot where it goes on the sign!</p>
+      <h3>8 · Add pictures</h3>
+      <p style="font-weight:700;">Tap a picture, then tap a picture spot on your sign (the + circles). You can add two! Tap a filled spot to pop its picture off.</p>
+      <div class="btn-row" id="icon-tray" style="justify-content:flex-start;"></div>
+
+      <h3>9 · Pick a finish</h3>
+      <div class="btn-row" style="justify-content:flex-start;">
+        <button class="chip sel" type="button" data-finish="plain">🙂 Plain</button>
+        <button class="chip" type="button" data-finish="neon">💡 Neon Glow</button>
+        <button class="chip" type="button" data-finish="sparkle">✨ Marquee Sparkle</button>
+        <button class="chip" type="button" data-finish="shadow">🧊 3D Shadow</button>
+      </div>
+
+      <h3>10 · Build it — piece the letters together!</h3>
+      <p style="font-weight:700;" id="asm-status">Tap a letter piece, then tap where it goes in the frame!</p>
       <div class="asm-board" id="asm-board">
         <div class="asm-slots" id="asm-slots"></div>
       </div>
-      <p style="font-weight:800; margin:16px 0 6px;">🧩 Letter parts tray — tap a piece, then tap its spot!</p>
+      <p style="font-weight:800; margin:16px 0 6px;" id="piece-label">🧩 Build the letter!</p>
+      <div class="piece-frame guide-1" id="piece-frame"></div>
+      <p style="font-weight:800; margin:16px 0 6px;">🧩 Letter pieces — tap a piece, then tap its corner of the frame!</p>
       <div class="asm-tray" id="asm-tray"></div>
 
       <div id="crane-area" class="hidden">
-        <h3>6 · Crane time — hang it on the shop!</h3>
+        <h3>11 · Crane time — hang it on the shop!</h3>
         <p style="font-weight:700;" id="crane-status">Your sign is spelled and shining! Here comes the crane…</p>
-        <div class="crane-scene" id="crane-scene">
+        <p style="font-weight:800; margin:10px 0 4px;">How should we mount it?</p>
+        <div class="btn-row" style="justify-content:flex-start;">
+          <button class="chip sel" type="button" data-mount="wall">🧱 On the Wall</button>
+          <button class="chip" type="button" data-mount="pole">🏗️ On a Pole</button>
+          <button class="chip" type="button" data-mount="hanging">⛓️ Hanging</button>
+          <button class="chip" type="button" data-mount="rooftop">🏠 Rooftop</button>
+        </div>
+        <div class="crane-scene mount-wall" id="crane-scene">
           <div class="crane-store">
             <div class="crane-store-roof"></div>
             <div class="crane-mount" id="mount-spot" title="The sign goes here!"></div>
@@ -145,6 +214,13 @@
             </div>
           </div>
           <div class="crane-ground"></div>
+        </div>
+        <div id="order-result" class="hidden">
+          <div class="order-stars" id="order-stars">⭐⭐⭐</div>
+          <p style="font-weight:800;" id="order-verdict"></p>
+          <div class="btn-row">
+            <button class="btn yellow big" id="new-order-btn" type="button">📋 Next Order!</button>
+          </div>
         </div>
         <div class="btn-row">
           <button class="btn yellow big" id="lift-btn" type="button">🏗️ Lift It!</button>

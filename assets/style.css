@@ -223,6 +223,16 @@ input.wordbox{
   border:3px solid var(--blue); width:min(320px,100%); text-transform:uppercase;
 }
 
+/* sign word library picker (build-a-sign + wrap it!) — 55 words, grouped, scrollable */
+.word-picker{
+  max-height:264px; overflow-y:auto; -webkit-overflow-scrolling:touch;
+  border:3px dashed #C9D4E8; border-radius:16px; background:#FBFCFF;
+  padding:4px 12px 12px; margin:6px 0 10px; text-align:left;
+}
+.word-group-label{font-weight:800; font-size:1.02rem; margin:12px 0 0;}
+.word-picker .word-row{justify-content:flex-start; margin:6px 0 2px; gap:8px;}
+.word-picker .chip{padding:7px 14px; min-height:44px; font-size:1rem;}
+
 /* build-a-sign: letter assembly */
 .asm-board{
   border:5px solid var(--ink); border-radius:16px; padding:18px 12px; min-height:106px;
@@ -234,6 +244,10 @@ input.wordbox{
   display:flex; align-items:center; justify-content:center; font-size:1.9rem; font-weight:800;
   color:#fff; background:rgba(0,0,0,.16); cursor:pointer; user-select:none;
 }
+/* long words (7+ letters) get smaller slots/tiles so the whole word fits the board */
+.asm-slots.long{gap:6px;}
+.asm-slots.long .asm-slot{width:36px; height:50px; font-size:1.4rem; border-width:3px; border-radius:10px;}
+.asm-tray.long .asm-tile{width:42px; height:52px; font-size:1.3rem;}
 .asm-slot.filled{border-style:solid; border-color:#fff; background:rgba(255,255,255,.25); animation:pop-in .3s ease;}
 .asm-slot.lit{background:var(--yellow); color:var(--ink); border-color:#fff; box-shadow:0 0 18px 5px rgba(255,197,49,.95);}
 .asm-slot.wobble,.asm-tile.wobble{animation:crew-shake .45s ease;}
@@ -459,3 +473,130 @@ footer.site img{width:110px; margin:0 auto 6px;}
   body{background:#fff;}
   .wrap{padding:0;}
 }
+
+/* ===== Build-a-Sign expansion: library, fonts, components, levels, modes ===== */
+.word-picker{max-height:308px;}
+.font-chip .font-ag{font-size:1.25rem; margin-right:2px;}
+.icon-chip .big-emoji{font-size:1.3rem;}
+.prog-panel{
+  display:flex; gap:22px; flex-wrap:wrap; justify-content:center; font-weight:800; font-size:1.08rem;
+  background:#FFF7DE; border:3px solid var(--yellow-dark); border-radius:14px; padding:10px 16px; margin-bottom:8px;
+}
+.order-card{
+  display:flex; gap:14px; align-items:center; text-align:left;
+  background:#fff; border:4px solid var(--purple); border-radius:16px; padding:12px 16px; margin:12px 0;
+}
+.order-card img{width:64px; height:64px; border-radius:50%; object-fit:cover; border:3px solid var(--purple);}
+.order-card p{font-weight:700; margin:0;}
+.mystery-clue{font-size:3rem; line-height:1; padding:6px 10px; background:#FFF3D6; border-radius:14px; border:3px dashed var(--yellow-dark);}
+.order-stars{font-size:2rem; letter-spacing:4px; text-align:center;}
+.chip.pulse{animation:chipPulse 0.7s ease-in-out 4;}
+@keyframes chipPulse{0%,100%{transform:scale(1);}50%{transform:scale(1.13); background:var(--yellow);}}
+/* picture spots on the sign preview */
+.pic-spot{cursor:pointer;}
+.pic-spot-ring{fill:rgba(255,255,255,.22); stroke:#FFFFFF; stroke-width:2.5; stroke-dasharray:5 4;}
+.pic-spot.has .pic-spot-ring{fill:rgba(255,255,255,.10); stroke:rgba(255,255,255,.45);}
+.pic-spot-plus{fill:#FFFFFF; font-size:23px; font-weight:800; font-family:'Baloo 2',sans-serif;}
+/* marquee bulbs twinkle */
+.sign-bulb.b1{animation:bulbA .9s ease-in-out infinite alternate;}
+.sign-bulb.b2{animation:bulbB .9s ease-in-out infinite alternate;}
+@keyframes bulbA{from{opacity:1;}to{opacity:.3;}}
+@keyframes bulbB{from{opacity:.3;}to{opacity:1;}}
+/* neon finish glow on the preview sign */
+#sign-group.fin-neon{filter:drop-shadow(0 0 5px rgba(255,255,255,.85)) drop-shadow(0 0 15px rgba(255,197,49,.8));}
+/* assembly board faces (patterns over the sign color) */
+.asm-board{position:relative;}
+.asm-board.face-stripes{background-image:repeating-linear-gradient(45deg, rgba(255,255,255,.20) 0 14px, rgba(255,255,255,0) 14px 28px);}
+.asm-board.face-dots{background-image:radial-gradient(rgba(255,255,255,.30) 5px, transparent 6.5px); background-size:30px 30px;}
+.asm-board.face-checker{background-image:repeating-conic-gradient(rgba(255,255,255,.16) 0% 25%, rgba(0,0,0,.07) 0% 50%); background-size:34px 34px;}
+.asm-board.face-rainbow{background:linear-gradient(90deg,#E63329,#FF8A3D,#FFC531,#37B24D,#2D9CDB,#845EF7);}
+.asm-board.face-sunset{background:linear-gradient(180deg,#FFC531,#FF8A3D,#D6336C);}
+.asm-board.face-night{background:#1B2A4A;}
+/* broken-letter workshop */
+.piece-frame{
+  position:relative; width:128px; height:128px; margin:6px auto;
+  border:5px solid var(--ink); border-radius:14px; overflow:hidden;
+}
+.piece-guide{
+  position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+  font-size:96px; line-height:1; pointer-events:none;
+}
+.piece-frame.guide-1 .piece-guide{opacity:.38;}
+.piece-frame.guide-2 .piece-guide{opacity:.15;}
+.piece-frame.guide-3 .piece-guide{opacity:0;}
+.piece-quads{position:absolute; inset:0; display:grid; grid-template-columns:1fr 1fr; grid-template-rows:1fr 1fr; gap:4px; padding:4px;}
+.quad{
+  position:relative; border:3px dashed rgba(255,255,255,.75); border-radius:9px;
+  background:rgba(0,0,0,.14); cursor:pointer; overflow:hidden;
+}
+.quad.wobble{animation:crew-shake .45s ease;}
+.piece{
+  position:relative; width:60px; height:60px; overflow:hidden; padding:0;
+  border:4px solid var(--ink); border-radius:12px; cursor:pointer;
+  box-shadow:0 4px 0 rgba(34,48,74,.35); user-select:none;
+}
+.piece .glyph{
+  position:absolute; width:120px; height:120px; line-height:120px; text-align:center;
+  font-size:92px; pointer-events:none;
+}
+.piece .glyph.pq0{left:0; top:0;}
+.piece .glyph.pq1{left:-60px; top:0;}
+.piece .glyph.pq2{left:0; top:-60px;}
+.piece .glyph.pq3{left:-60px; top:-60px;}
+.piece.sel{outline:5px solid var(--yellow); transform:scale(1.1) rotate(-3deg); z-index:2;}
+.piece.wobble{animation:crew-shake .45s ease;}
+.piece.placed{border:none; box-shadow:none; background:transparent !important; width:100%; height:100%; cursor:default;}
+/* crane sign now carries the full rendered sign */
+.crane-sign{background:transparent; border:none; padding:0; width:min(250px,58vw);}
+.crane-sign-svg{width:100%; height:auto; display:block;}
+.crane-sign.fin-neon.installed{box-shadow:0 0 18px 8px #FFFFFF, 0 0 48px 20px rgba(255,197,49,.9); border-radius:12px;}
+/* crane mounts */
+.crane-scene.mount-pole .crane-mount::after{
+  content:""; position:absolute; left:50%; transform:translateX(-50%); top:54px;
+  width:11px; height:158px; border-radius:5px;
+  background:repeating-linear-gradient(180deg,var(--ink) 0 10px,#4A5878 10px 20px);
+}
+.crane-scene.mount-hanging .crane-mount::before,
+.crane-scene.mount-hanging .crane-mount::after{
+  content:""; position:absolute; top:-42px; width:5px; height:46px;
+  background:repeating-linear-gradient(180deg,var(--ink) 0 6px,#4A5878 6px 12px);
+}
+.crane-scene.mount-hanging .crane-mount::before{left:16%; transform:rotate(14deg);}
+.crane-scene.mount-hanging .crane-mount::after{right:16%; transform:rotate(-14deg);}
+.crane-scene.mount-rooftop .crane-mount{top:-64px;}
+.crane-scene.mount-rooftop .crane-mount::after{
+  content:""; position:absolute; left:6%; right:6%; top:56px; height:9px;
+  background:var(--ink); border-radius:4px;
+}
+
+/* ===== Wrap It! expansion: panels, maker, my wraps ===== */
+.placed-sticker.piece-sel{filter:drop-shadow(0 0 3px #FFC531) drop-shadow(0 0 8px #FFC531);}
+.piece-controls{
+  border:3px dashed #C9D4E8; border-radius:16px; background:#FBFCFF;
+  padding:12px 14px; margin:12px 0; text-align:center;
+}
+.nudge-pad{display:flex; flex-direction:column; align-items:center; gap:6px; margin-bottom:6px;}
+.nudge-row{display:flex; gap:6px;}
+.nudge-pad .chip{min-height:48px; min-width:56px; padding:7px 12px;}
+.maker-printer{
+  border:4px solid var(--ink); border-radius:16px; background:#EAF6FF;
+  padding:10px 12px 14px; margin:10px 0;
+}
+.maker-printer-top{font-weight:800; font-size:1.1rem; text-align:center; margin-bottom:6px;}
+.maker-paper{
+  width:min(320px,88%); margin:0 auto; overflow:hidden; height:0;
+  background:#fff; border:3px solid var(--ink); border-top:none; border-radius:0 0 10px 10px;
+}
+.printed-chip{
+  font:inherit; font-weight:800; cursor:pointer; background:#fff; color:var(--ink);
+  border:3px solid var(--blue); border-radius:14px; padding:8px; width:132px;
+  display:inline-flex; flex-direction:column; align-items:center; gap:4px;
+}
+.printed-chip svg{width:100%; height:auto; display:block;}
+.printed-chip.sel{background:var(--yellow); border-color:var(--ink);}
+.mywraps-strip{display:flex; gap:12px; flex-wrap:wrap;}
+.mywrap-card{
+  display:flex; gap:10px; align-items:center; background:#FFF7DE;
+  border:3px solid var(--yellow-dark); border-radius:14px; padding:10px 14px; font-weight:700;
+}
+.mywrap-emoji{font-size:2.2rem;}

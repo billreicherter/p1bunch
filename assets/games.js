@@ -185,104 +185,552 @@
     ringPhone();
   })();
 
+  /* ================= SIGN WORD LIBRARY =================
+     One shared library for Build-a-Sign AND Wrap It! Bill asked for
+     "50 or more names, not just one" (Dec 28, 11:48 PM), then raised
+     it the same night: "assemble a sign should have 100's of words."
+     200+ unique kid-friendly words in 6 groups; every word ≤10
+     letters so it fits the sign board, the letter assembly and the
+     wrap word-sign. Both pickers render from this one list. */
+  var SIGN_WORD_GROUPS = [
+    { label: "🏪 Shops", words: ["OPEN", "WELCOME", "BAKERY", "TOYS", "BOOKS", "PETS", "SHOES", "SALON", "BARBER", "MARKET", "HOTEL", "MOTEL", "DINER", "DELI", "CAFE", "PHARMACY", "BOUTIQUE", "HARDWARE", "LAUNDRY", "JEWELRY", "FLORIST", "GROCERY", "BUTCHER", "TAILOR", "OPTICAL", "DENTAL", "CLINIC", "STUDIO", "GALLERY", "ANTIQUES", "CYCLES", "MOTORS", "GIFTS", "SPORTS", "REPAIR", "WASH", "CUTS", "NAILS", "TANS"] },
+    { label: "🍕 Food", words: ["PIZZA", "TACOS", "DONUTS", "BURGERS", "NOODLES", "SUSHI", "COFFEE", "CANDY", "COOKIES", "MUFFINS", "PANCAKES", "WAFFLES", "PRETZEL", "POPCORN", "LEMONADE", "SMOOTHIE", "YOGURT", "CHEESE", "PASTA", "SALADS", "SOUP", "GRILL", "SHAKES", "CUPCAKE", "BROWNIE", "GELATO", "BAGELS", "CAKE", "ICECREAM", "APPLE", "BANANA", "CARROT", "GRAPES", "PEACH", "MELON", "HONEY", "JAM", "PIE", "TEA"] },
+    { label: "📍 Places", words: ["SCHOOL", "LIBRARY", "MUSEUM", "THEATER", "CHURCH", "PARK", "ZOO", "FARM", "BEACH", "GYM", "POOL", "CIRCUS", "CASTLE", "HARBOR", "AIRPORT", "STATION", "BRIDGE", "TREEHOUSE", "PLAYGROUND", "AQUARIUM", "HOSPITAL", "FIREHOUSE", "BANK", "OFFICE", "CAMP", "LAKE", "RIVER", "ISLAND", "DESERT", "FOREST", "GARDEN", "HOUSE", "TREE", "BARN", "CABIN", "TENT", "CAVE", "TOWER", "LIGHTHOUSE"] },
+    { label: "🐶 Animals", words: ["DOG", "CAT", "LION", "TIGER", "BEAR", "WOLF", "FOX", "DEER", "HORSE", "ZEBRA", "GIRAFFE", "ELEPHANT", "MONKEY", "PANDA", "KOALA", "PENGUIN", "RABBIT", "TURTLE", "FROG", "DUCK", "OWL", "BEE", "BUTTERFLY", "LADYBUG", "DRAGON", "UNICORN", "WHALE", "SHARK", "OCTOPUS", "DOLPHIN", "PARROT", "FLAMINGO", "KANGAROO", "HEDGEHOG", "RACCOON", "SQUIRREL", "HAMSTER", "GOLDFISH", "KITTEN", "PUPPY", "PONY", "GOAT", "SHEEP", "COW", "PIG", "CHICKEN", "DONKEY", "CAMEL", "MOOSE", "OTTER", "BEAVER", "SNAIL", "SPIDER", "CRAB", "LOBSTER", "SEAL", "BIRD", "FISH", "MOUSE", "BAT"] },
+    { label: "🎉 Fun", words: ["GAMES", "MUSIC", "DANCE", "BALLET", "KARATE", "YOGA", "ART", "BIKES", "CARS", "BOATS", "SING", "PLAY", "READ", "DRAW", "PAINT", "SWIM", "JUMP", "SKATE", "SURF", "DIVE", "HIKE", "FISHING", "MAGIC", "PARTY", "PARADE", "CARNIVAL", "FESTIVAL", "PICNIC", "PUZZLE", "KITES", "BALLOONS", "FIREWORKS", "RAINBOW", "SUNSHINE", "MOONLIGHT", "STARLIGHT", "TREASURE", "ADVENTURE", "MYSTERY", "ROBOT", "ROCKET", "PLANET", "COMET", "ASTRONAUT", "PIRATE", "KNIGHT", "WIZARD", "FAIRY", "MERMAID", "SUPERHERO", "MONSTER", "DINOSAUR", "VOLCANO", "TORNADO", "SNOWMAN", "SANDCASTLE", "TRAIN", "PLANE", "BUS", "SUN", "MOON", "STAR", "HEART", "SNOW", "RAIN"] },
+    { label: "💛 Kind Words", words: ["SMILE", "HAPPY", "SHINE", "SUPER", "KIND", "LOVE", "PEACE", "JOY", "FRIEND", "FRIENDS", "FAMILY", "TOGETHER", "THANKYOU", "BRAVE", "PROUD", "STRONG", "GENTLE", "HONEST", "PATIENT", "CARING", "SHARING", "HELPING", "GIVING", "BRIGHT", "CHEER", "BLOOM", "GROW", "LEARN", "DREAM", "HOPE", "BELIEVE", "KINDNESS", "COURAGE", "GRATEFUL", "BLESSED", "AMAZING", "WONDERFUL", "FANTASTIC", "BRILLIANT", "SHINING", "GLOWING", "SPARKLE", "TWINKLE", "RADIANT", "LOVED"] }
+  ];
+  var SIGN_WORD_COUNT = SIGN_WORD_GROUPS.reduce(function (n, g) { return n + g.words.length; }, 0);
+  function renderWordChips(container, attr) {
+    if (!container) return;
+    SIGN_WORD_GROUPS.forEach(function (g) {
+      var lab = document.createElement("p");
+      lab.className = "word-group-label";
+      lab.textContent = g.label;
+      container.appendChild(lab);
+      var row = document.createElement("div");
+      row.className = "btn-row word-row";
+      g.words.forEach(function (w) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "chip";
+        b.textContent = w;
+        b.setAttribute(attr, w);
+        row.appendChild(b);
+      });
+      container.appendChild(row);
+    });
+  }
+  function signWordsFlat() {
+    var out = [];
+    SIGN_WORD_GROUPS.forEach(function (g) { g.words.forEach(function (w) { out.push(w); }); });
+    return out;
+  }
+
+  /* ================= SIGN FONTS =================
+     Five kid-named letter styles. Robust CSS stacks only — no font
+     downloads. The chosen stack applies to the sign letters, the
+     broken-letter pieces, the finished sign, the crane sign and the
+     Wrap It! word-sign. */
+  var SIGN_FONTS = [
+    { id: "chunky", name: "Chunky", stack: "'Baloo 2','Arial Black','Comic Sans MS',sans-serif", weight: 800 },
+    { id: "round", name: "Round", stack: "'Comic Sans MS','Chalkboard SE','Segoe Print','Baloo 2',sans-serif", weight: 700 },
+    { id: "tall", name: "Tall", stack: "'Arial Narrow','Oswald','Impact','Baloo 2',sans-serif", weight: 700 },
+    { id: "fancy", name: "Fancy", stack: "'Segoe Script','Brush Script MT','Snell Roundhand','Comic Sans MS',cursive", weight: 700 },
+    { id: "blocky", name: "Blocky", stack: "'Courier New','Courier',monospace", weight: 700 }
+  ];
+  function signFont(id) {
+    for (var i = 0; i < SIGN_FONTS.length; i++) if (SIGN_FONTS[i].id === id) return SIGN_FONTS[i];
+    return SIGN_FONTS[0];
+  }
+  function renderFontChips(container, attr) {
+    if (!container) return;
+    SIGN_FONTS.forEach(function (f, i) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "chip font-chip" + (i === 0 ? " sel" : "");
+      b.setAttribute(attr, f.id);
+      b.innerHTML = '<span class="font-ag" style="font-family:' + f.stack + ';font-weight:' + f.weight + '">Ag</span> ' + f.name;
+      container.appendChild(b);
+    });
+  }
+
+  /* ================= SIGN PICTURE ICONS =================
+     Twelve original flat-SVG pictures (drawn in a -50..50 box) that
+     can sit on a sign — and ride along as Wrap It! stickers too. */
+  var SIGN_ICONS = [
+    { id: "star", name: "Star", emoji: "⭐", svg: '<path d="M0-34 L10-11 L34-9 L15 5 L21 29 L0 15 L-21 29 L-15 5 L-34-9 L-10-11 Z" fill="#FFC531" stroke="#22304A" stroke-width="4" stroke-linejoin="round"/>' },
+    { id: "heart", name: "Heart", emoji: "💗", svg: '<path d="M0 30 C -38 6 -34 -26 -13 -26 C -4 -26 0 -19 0 -13 C 0 -19 4 -26 13 -26 C 34 -26 38 6 0 30 Z" fill="#F06595" stroke="#22304A" stroke-width="4" stroke-linejoin="round"/>' },
+    { id: "bolt", name: "Lightning", emoji: "⚡", svg: '<path d="M10-36 L-20 8 L-5 8 L-13 36 L22-10 L6-10 Z" fill="#FFC531" stroke="#22304A" stroke-width="4" stroke-linejoin="round"/>' },
+    { id: "crown", name: "Crown", emoji: "👑", svg: '<path d="M-36 22 L-30-18 L-10 4 L0-24 L10 4 L30-18 L36 22 Z" fill="#FFC531" stroke="#22304A" stroke-width="4" stroke-linejoin="round"/><rect x="-36" y="22" width="72" height="10" rx="4" fill="#FF8A3D" stroke="#22304A" stroke-width="3"/>' },
+    { id: "cupcake", name: "Cupcake", emoji: "🧁", svg: '<path d="M-22 6 L22 6 L15 36 L-15 36 Z" fill="#F06595" stroke="#22304A" stroke-width="4" stroke-linejoin="round"/><path d="M-24 8 a12 10 0 0 1 4-16 a14 11 0 0 1 20-8 a14 11 0 0 1 20 8 a12 10 0 0 1 4 16 Z" fill="#FFF3D6" stroke="#22304A" stroke-width="4" stroke-linejoin="round"/><circle cx="0" cy="-24" r="6" fill="#E63329" stroke="#22304A" stroke-width="3"/>' },
+    { id: "rocket", name: "Rocket", emoji: "🚀", svg: '<path d="M0-38 C 14-24 18-6 16 14 L-16 14 C-18-6 -14-24 0-38 Z" fill="#FFFFFF" stroke="#22304A" stroke-width="4" stroke-linejoin="round"/><circle cx="0" cy="-10" r="7" fill="#2D9CDB" stroke="#22304A" stroke-width="3"/><path d="M-16 8 L-30 28 L-14 24 Z" fill="#E63329" stroke="#22304A" stroke-width="3" stroke-linejoin="round"/><path d="M16 8 L30 28 L14 24 Z" fill="#E63329" stroke="#22304A" stroke-width="3" stroke-linejoin="round"/><path d="M-7 16 Q0 34 7 16 Q0 22 -7 16 Z" fill="#FF8A3D" stroke="#22304A" stroke-width="3" stroke-linejoin="round"/>' },
+    { id: "sun", name: "Smiley Sun", emoji: "☀️", svg: '<g stroke="#D99E06" stroke-width="5" stroke-linecap="round"><path d="M0-44 V-32 M0 32 V44 M-44 0 H-32 M32 0 H44 M-31-31 L-23-23 M23 23 L31 31 M31-31 L23-23 M-23 23 L-31 31"/></g><circle cx="0" cy="0" r="26" fill="#FFC531" stroke="#22304A" stroke-width="4"/><circle cx="-9" cy="-4" r="3" fill="#22304A"/><circle cx="9" cy="-4" r="3" fill="#22304A"/><path d="M-9 7 Q0 15 9 7" fill="none" stroke="#22304A" stroke-width="3.4" stroke-linecap="round"/>' },
+    { id: "balloon", name: "Balloon", emoji: "🎈", svg: '<path d="M0-36 C 17-36 26-24 26-11 C 26 3 13 12 0 12 C-13 12 -26 3 -26-11 C-26-24 -17-36 0-36 Z" fill="#E63329" stroke="#22304A" stroke-width="4"/><path d="M-4 12 L4 12 L0 19 Z" fill="#22304A"/><path d="M0 19 C -6 26 6 30 0 40" fill="none" stroke="#22304A" stroke-width="3" stroke-linecap="round"/><ellipse cx="-9" cy="-18" rx="6" ry="9" fill="#FFFFFF" opacity=".45"/>' },
+    { id: "note", name: "Music Note", emoji: "🎵", svg: '<path d="M14-30 V8" stroke="#845EF7" stroke-width="6" stroke-linecap="round"/><path d="M14-30 C 22-26 28-28 34-32 V-14 C 28-18 22-16 14-20 Z" fill="#845EF7" stroke="#22304A" stroke-width="3" stroke-linejoin="round"/><ellipse cx="4" cy="12" rx="11" ry="8" fill="#845EF7" stroke="#22304A" stroke-width="3.4"/><path d="M-24-18 V16" stroke="#845EF7" stroke-width="6" stroke-linecap="round"/><ellipse cx="-34" cy="20" rx="11" ry="8" fill="#845EF7" stroke="#22304A" stroke-width="3.4"/>' },
+    { id: "paw", name: "Paw", emoji: "🐾", svg: '<g fill="#B07B3F" stroke="#22304A" stroke-width="3.4"><ellipse cx="0" cy="14" rx="17" ry="13"/><circle cx="-26" cy="-4" r="7.5"/><circle cx="-9" cy="-14" r="8"/><circle cx="9" cy="-14" r="8"/><circle cx="26" cy="-4" r="7.5"/></g>' },
+    { id: "flower", name: "Flower", emoji: "🌸", svg: '<g fill="#F06595" stroke="#22304A" stroke-width="3.4"><circle cx="0" cy="-19" r="12"/><circle cx="18" cy="-6" r="12"/><circle cx="11" cy="15" r="12"/><circle cx="-11" cy="15" r="12"/><circle cx="-18" cy="-6" r="12"/></g><circle cx="0" cy="0" r="9" fill="#FFC531" stroke="#22304A" stroke-width="3.4"/>' },
+    { id: "thumb", name: "Thumbs-Up", emoji: "👍", svg: '<rect x="-34" y="-2" width="14" height="30" rx="4" fill="#2D9CDB" stroke="#22304A" stroke-width="3.6"/><path d="M-20 28 V-6 C -8-10 -2-20 0-32 C 1-38 10-38 12-31 L14-16 L32-14 C 38-13 40-6 37 0 L36 4 C 39 8 38 14 34 17 C 36 22 33 28 27 28 Z" fill="#FFC531" stroke="#22304A" stroke-width="3.6" stroke-linejoin="round"/>' }
+  ];
+  function signIcon(id) {
+    for (var i = 0; i < SIGN_ICONS.length; i++) if (SIGN_ICONS[i].id === id) return SIGN_ICONS[i];
+    return null;
+  }
+
+  /* ================= SIGN SHAPES / BORDERS / PATTERNS =================
+     The sign face lives in a 340x110 local box, centered (170,55).
+     signInner() renders one complete sign (shape, pattern, border,
+     pictures, word) as SVG inner markup — shared by the Build-a-Sign
+     preview, the crane sign, the Wrap It! maker and printed signs. */
+  var SIGN_SHAPES = [
+    { id: "rect", name: "Rectangle", emoji: "▭", tw: 1 },
+    { id: "round", name: "Roundy", emoji: "⬭", tw: 1 },
+    { id: "oval", name: "Oval", emoji: "🥚", tw: 1 },
+    { id: "circle", name: "Circle", emoji: "●", tw: 0.6 },
+    { id: "star", name: "Star", emoji: "★", tw: 0.52 },
+    { id: "burst", name: "Starburst", emoji: "✸", tw: 0.58 },
+    { id: "arrow", name: "Arrow", emoji: "➜", tw: 0.92 },
+    { id: "shield", name: "Shield", emoji: "🛡️", tw: 0.68 },
+    { id: "cloud", name: "Cloud", emoji: "☁️", tw: 0.8 },
+    { id: "banner", name: "Banner", emoji: "🎀", tw: 0.94 },
+    { id: "house", name: "House", emoji: "🏠", tw: 0.86 }
+  ];
+  function signShape(id) {
+    for (var i = 0; i < SIGN_SHAPES.length; i++) if (SIGN_SHAPES[i].id === id) return SIGN_SHAPES[i];
+    return SIGN_SHAPES[0];
+  }
+  function shapeElement(id, attrs) {
+    switch (id) {
+      case "round": return '<rect x="2" y="2" width="336" height="106" rx="53" ' + attrs + "/>";
+      case "oval": return '<ellipse cx="170" cy="55" rx="166" ry="51" ' + attrs + "/>";
+      case "circle": return '<circle cx="170" cy="55" r="53" ' + attrs + "/>";
+      case "star": return '<polygon points="170,1 183.5,36.4 221.4,38.3 191.9,62.1 201.8,98.7 170,78 138.2,98.7 148.1,62.1 118.6,38.3 156.5,36.4" ' + attrs + "/>";
+      case "burst": {
+        var pts = [];
+        for (var k = 0; k < 24; k++) {
+          var ang = (Math.PI / 12) * k - Math.PI / 2, rr = (k % 2 === 0) ? 54 : 43;
+          pts.push((170 + rr * Math.cos(ang)).toFixed(1) + "," + (55 + rr * Math.sin(ang) * 0.98).toFixed(1));
+        }
+        return '<polygon points="' + pts.join(" ") + '" ' + attrs + "/>";
+      }
+      case "arrow": return '<polygon points="6,28 216,28 216,4 334,55 216,106 216,82 6,82" ' + attrs + "/>";
+      case "shield": return '<path d="M170 4 L322 24 V58 C322 84 256 100 170 106 C84 100 18 84 18 58 V24 Z" ' + attrs + "/>";
+      case "cloud": return '<path d="M16 94 V54 a18 14 0 0 1 28-11 a24 17 0 0 1 42-13 a26 18 0 0 1 48 1 a24 17 0 0 1 42 9 a20 15 0 0 1 34 8 a18 14 0 0 1 14 12 V94 Z" ' + attrs + "/>";
+      case "banner": return '<g ' + attrs + '><polygon points="2,28 28,40 28,86 2,98 12,63"/><polygon points="338,28 312,40 312,86 338,98 328,63"/><rect x="26" y="16" width="288" height="78" rx="8"/></g>';
+      case "house": return '<polygon points="170,2 334,58 312,58 312,106 28,106 28,58 6,58" ' + attrs + "/>";
+      default: return '<rect x="2" y="2" width="336" height="106" rx="10" ' + attrs + "/>";
+    }
+  }
+  var SIGN_BORDERS = [
+    { id: "none", name: "No Border", emoji: "🚫" },
+    { id: "single", name: "Single Line", emoji: "▢" },
+    { id: "double", name: "Double Line", emoji: "◎" },
+    { id: "bulbs", name: "Marquee Bulbs", emoji: "💡" },
+    { id: "neon", name: "Neon Tube", emoji: "🌈" },
+    { id: "rope", name: "Rope", emoji: "🪢" },
+    { id: "stars", name: "Stars", emoji: "✨" }
+  ];
+  var SIGN_PATTERNS = [
+    { id: "solid", name: "Solid", emoji: "🎨" },
+    { id: "stripes", name: "Stripes", emoji: "🦓" },
+    { id: "dots", name: "Dots", emoji: "🔵" },
+    { id: "checker", name: "Checker", emoji: "🏁" },
+    { id: "rainbow", name: "Rainbow", emoji: "🌈" },
+    { id: "sunset", name: "Sunset", emoji: "🌇" },
+    { id: "night", name: "Night Sky", emoji: "🌃" }
+  ];
+  var SIGN_FINISHES = [
+    { id: "plain", name: "Plain", emoji: "🙂" },
+    { id: "neon", name: "Neon Glow", emoji: "💡" },
+    { id: "sparkle", name: "Marquee Sparkle", emoji: "✨" },
+    { id: "shadow", name: "3D Shadow", emoji: "🧊" }
+  ];
+  var SIGN_MOUNTS = [
+    { id: "wall", name: "On the Wall", emoji: "🧱" },
+    { id: "pole", name: "On a Pole", emoji: "🏗️" },
+    { id: "hanging", name: "Hanging", emoji: "⛓️" },
+    { id: "rooftop", name: "Rooftop", emoji: "🏠" }
+  ];
+  function signDefs(p) {
+    return "<defs>" +
+      '<pattern id="' + p + 'stripes" width="26" height="26" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="13" height="26" fill="#FFFFFF" opacity="0.20"/></pattern>' +
+      '<pattern id="' + p + 'dots" width="30" height="30" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="5" fill="#FFFFFF" opacity="0.28"/><circle cx="23" cy="23" r="5" fill="#FFFFFF" opacity="0.28"/></pattern>' +
+      '<pattern id="' + p + 'checker" width="34" height="34" patternUnits="userSpaceOnUse"><rect width="17" height="17" fill="#FFFFFF" opacity="0.18"/><rect x="17" y="17" width="17" height="17" fill="#FFFFFF" opacity="0.18"/><rect x="17" width="17" height="17" fill="#000000" opacity="0.08"/><rect y="17" width="17" height="17" fill="#000000" opacity="0.08"/></pattern>' +
+      '<pattern id="' + p + 'nightstars" width="46" height="46" patternUnits="userSpaceOnUse"><circle cx="8" cy="10" r="2.2" fill="#FFFFFF"/><circle cx="30" cy="26" r="1.7" fill="#FFFFFF"/><circle cx="40" cy="6" r="1.3" fill="#FFE9A8"/><circle cx="18" cy="38" r="1.4" fill="#FFE9A8"/></pattern>' +
+      '<linearGradient id="' + p + 'rainbow" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E63329"/><stop offset=".2" stop-color="#FF8A3D"/><stop offset=".4" stop-color="#FFC531"/><stop offset=".6" stop-color="#37B24D"/><stop offset=".8" stop-color="#2D9CDB"/><stop offset="1" stop-color="#845EF7"/></linearGradient>' +
+      '<linearGradient id="' + p + 'sunset" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFC531"/><stop offset=".55" stop-color="#FF8A3D"/><stop offset="1" stop-color="#D6336C"/></linearGradient>' +
+      "</defs>";
+  }
+  function borderMarkup(st, p) {
+    var b = st.border, out = "";
+    if (b === "none") return "";
+    var inner = 'fill="none" stroke="' + st.letterColor + '"';
+    if (b === "single") {
+      out += '<g transform="translate(170,55) scale(0.88) translate(-170,-55)">' + shapeElement(st.shape, inner + ' stroke-width="4.5"') + "</g>";
+    } else if (b === "double") {
+      out += '<g transform="translate(170,55) scale(0.9) translate(-170,-55)">' + shapeElement(st.shape, inner + ' stroke-width="3.4"') + "</g>";
+      out += '<g transform="translate(170,55) scale(0.78) translate(-170,-55)">' + shapeElement(st.shape, inner + ' stroke-width="3"') + "</g>";
+    } else if (b === "neon") {
+      out += '<g transform="translate(170,55) scale(0.9) translate(-170,-55)" style="filter:drop-shadow(0 0 5px ' + st.letterColor + ') drop-shadow(0 0 11px ' + st.letterColor + ')">' + shapeElement(st.shape, inner + ' stroke-width="4"') + "</g>";
+    } else if (b === "rope") {
+      out += '<g transform="translate(170,55) scale(0.89) translate(-170,-55)">' + shapeElement(st.shape, 'fill="none" stroke="#C08552" stroke-width="8" stroke-dasharray="10 7" stroke-linecap="round"') + "</g>";
+    } else if (b === "bulbs") {
+      var bulbs = "";
+      for (var k = 0; k < 18; k++) {
+        var a = (Math.PI * 2 / 18) * k;
+        var bx = 170 + 152 * Math.cos(a), by = 55 + 43 * Math.sin(a);
+        bulbs += '<circle class="sign-bulb ' + (k % 2 ? "b2" : "b1") + '" cx="' + bx.toFixed(1) + '" cy="' + by.toFixed(1) + '" r="5.2" fill="' + (k % 2 ? "#FFF3D6" : "#FFC531") + '" stroke="#22304A" stroke-width="1.6"/>';
+      }
+      out += bulbs;
+    } else if (b === "stars") {
+      var stars = "";
+      [36, 92, 148, 204, 260, 316].forEach(function (sx) {
+        [13, 97].forEach(function (sy) {
+          stars += '<path d="M0-7 L2-2 L7-2 L3 1.4 L4.4 6.6 L0 3.6 L-4.4 6.6 L-3 1.4 L-7-2 L-2-2 Z" transform="translate(' + sx + "," + sy + ')" fill="' + st.letterColor + '"/>';
+        });
+      });
+      out += stars;
+    }
+    return out;
+  }
+  /* Render one complete sign. st: {shape, signColor, letterColor, font,
+     pattern, border, finish, icons:[idOrNull, idOrNull], word} — word is
+     the DISPLAY text (mystery mode passes masked text). p: id prefix. */
+  function signInner(st, p) {
+    var f = signFont(st.font);
+    var baseFill = st.signColor;
+    var overlay = "";
+    if (st.pattern === "rainbow") baseFill = "url(#" + p + "rainbow)";
+    else if (st.pattern === "sunset") baseFill = "url(#" + p + "sunset)";
+    else if (st.pattern === "night") { baseFill = "#1B2A4A"; overlay = shapeElement(st.shape, 'fill="url(#' + p + 'nightstars)" stroke="none"'); }
+    else if (st.pattern === "stripes" || st.pattern === "dots" || st.pattern === "checker") {
+      overlay = shapeElement(st.shape, 'fill="url(#' + p + st.pattern + ')" stroke="none"');
+    }
+    var out = signDefs(p);
+    if (st.finish === "shadow") {
+      out += '<g transform="translate(7,8)" opacity="0.35">' + shapeElement(st.shape, 'fill="#141A28" stroke="none"') + "</g>";
+    }
+    out += shapeElement(st.shape, 'fill="' + baseFill + '" stroke="#22304A" stroke-width="6" stroke-linejoin="round"');
+    out += overlay;
+    out += borderMarkup(st, p);
+    var shp = signShape(st.shape);
+    var narrow = shp.tw < 0.75;
+    var iconScale = narrow ? 0.4 : 0.52;
+    var ix = narrow ? 46 : 38;
+    (st.icons || []).forEach(function (ic, i) {
+      if (!ic) return;
+      var def = signIcon(ic); if (!def) return;
+      var x = i === 0 ? ix : 340 - ix;
+      out += '<g transform="translate(' + x + ',55) scale(' + iconScale + ')">' + def.svg + "</g>";
+    });
+    var w = st.word || "OPEN";
+    var size = Math.min(54, Math.floor((292 * shp.tw) / Math.max(3, w.length * 0.58)));
+    if (f.id === "blocky") size = Math.floor(size * 0.92);
+    if (f.id === "tall") size = Math.floor(size * 1.04);
+    out += '<text x="170" y="58" text-anchor="middle" dominant-baseline="central" font-family="' + f.stack + '" font-weight="' + f.weight + '" font-size="' + size + '" fill="' + st.letterColor + '" letter-spacing="2">' + w + "</text>";
+    return out;
+  }
+
   /* ================= BUILD-A-SIGN =================
-     Design it (shape/colors/word) → ASSEMBLE it (spell the word with
-     letter tiles) → the letters chase-light to read the word aloud →
-     CRANE finale: lift the finished sign and install it on the shop.
+     Design it (shape, colors, font, border, pattern, pictures,
+     finish) → BUILD each letter from 4 broken pieces → the letters
+     chase-light to read the word aloud → CRANE finale with a mount
+     choice. Levels change the challenge (guide, mixed tray, decoys);
+     modes add Customer Orders (Liza) and Mystery Sign. Progress
+     (signs built + star jar) persists on-device like the badges.
      The Sign Builder badge fires at the install, not before. */
   (function initBuild() {
     var svg = $("build-svg"); if (!svg) return;
-    var state = { shape: "rect", signColor: "#E63329", letterColor: "#FFFFFF", word: "OPEN" };
-    var shapes = { rect: $("shape-rect"), round: $("shape-round"), circle: $("shape-circle"), oval: $("shape-oval"), star: $("shape-star") };
-    var textEl = $("sign-text");
-    function render() {
-      Object.keys(shapes).forEach(function (k) { shapes[k].style.display = (k === state.shape) ? "" : "none"; });
-      shapes[state.shape].setAttribute("fill", state.signColor);
-      textEl.setAttribute("fill", state.letterColor);
-      var w = state.word || "OPEN";
-      textEl.textContent = w;
-      var size = Math.min(64, Math.floor(300 / Math.max(3, w.length * 0.58)));
-      textEl.setAttribute("font-size", size);
+    var NS = "http://www.w3.org/2000/svg";
+    renderWordChips($("word-picker"), "data-word");
+    renderFontChips($("font-picker"), "data-font");
+    var SIGN_COLORS = [
+      { hex: "#E63329", name: "red" }, { hex: "#2D9CDB", name: "blue" },
+      { hex: "#37B24D", name: "green" }, { hex: "#845EF7", name: "purple" },
+      { hex: "#FF8A3D", name: "orange" }, { hex: "#F06595", name: "pink" },
+      { hex: "#22304A", name: "midnight" }
+    ];
+    var state = {
+      shape: "rect", signColor: "#E63329", letterColor: "#FFFFFF", word: "OPEN",
+      font: "chunky", border: "none", pattern: "solid", finish: "plain",
+      icons: [null, null], mount: "wall", level: 1, mode: "free"
+    };
+    var order = null, mystery = null;
+
+    /* ---------- progression (on-device only, same pattern as badges) ---------- */
+    var PROG_KEY = "p1bunch_signshop";
+    function loadProg() {
+      try { return JSON.parse(localStorage.getItem(PROG_KEY) || "{}") || {}; } catch (e) { return {}; }
+    }
+    var prog = loadProg();
+    if (typeof prog.signs !== "number") prog.signs = 0;
+    if (typeof prog.stars !== "number") prog.stars = 0;
+    if (!prog.levels) prog.levels = {};
+    function saveProg() { try { localStorage.setItem(PROG_KEY, JSON.stringify(prog)); } catch (e) {} }
+    function renderProg() {
+      var s = $("prog-signs"), j = $("prog-stars");
+      if (s) s.textContent = prog.signs;
+      if (j) j.textContent = prog.stars;
     }
 
-    /* ---------- step 5: letter assembly ---------- */
-    var stage = "assemble"; // assemble → chase → crane → lifting → ready-to-place → placing → installed
-    var letters = [], filled = [], selectedTile = null;
+    /* ---------- helpers ---------- */
     function asmWord() {
       var w = (state.word || "OPEN").toUpperCase().replace(/\s+/g, "");
       return w || "OPEN";
     }
+    function displayWord() {
+      var w = asmWord();
+      if (state.mode === "mystery" && mystery && !mystery.revealed) {
+        return w.split("").map(function (ch, i) { return built[i] ? ch : "?"; }).join("");
+      }
+      return w;
+    }
+    function wordsForLevel(l) {
+      return signWordsFlat().filter(function (w) {
+        if (l === 1) return w.length >= 3 && w.length <= 4;
+        if (l === 2) return w.length >= 5 && w.length <= 7;
+        return w.length >= 8 && w.length <= 10;
+      });
+    }
+    function pickOf(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+
+    /* ---------- sign preview ---------- */
+    var selectedIcon = null;
+    function render() {
+      var st = {
+        shape: state.shape, signColor: state.signColor, letterColor: state.letterColor,
+        font: state.font, pattern: state.pattern, border: state.border, finish: state.finish,
+        icons: state.icons, word: displayWord()
+      };
+      var g = $("sign-group");
+      g.innerHTML = signInner(st, "pv-");
+      g.setAttribute("class", "fin-" + state.finish);
+      appendSpots(g);
+    }
+    function appendSpots(g) {
+      var shp = signShape(state.shape), narrow = shp.tw < 0.75;
+      var ix = narrow ? 46 : 38;
+      [0, 1].forEach(function (i) {
+        var x = i === 0 ? ix : 340 - ix;
+        var sp = document.createElementNS(NS, "g");
+        sp.setAttribute("class", "pic-spot" + (state.icons[i] ? " has" : ""));
+        sp.setAttribute("data-spot", i);
+        sp.setAttribute("transform", "translate(" + x + ",55)");
+        var ring = document.createElementNS(NS, "circle");
+        ring.setAttribute("r", "21");
+        ring.setAttribute("class", "pic-spot-ring");
+        sp.appendChild(ring);
+        if (!state.icons[i]) {
+          var plus = document.createElementNS(NS, "text");
+          plus.setAttribute("class", "pic-spot-plus");
+          plus.setAttribute("y", "1");
+          plus.setAttribute("text-anchor", "middle");
+          plus.setAttribute("dominant-baseline", "central");
+          plus.textContent = "+";
+          sp.appendChild(plus);
+        }
+        (function (idx) {
+          sp.addEventListener("click", function () { tapSpot(idx); });
+        })(i);
+        g.appendChild(sp);
+      });
+    }
+    function tapSpot(i) {
+      if (selectedIcon) {
+        state.icons[i] = selectedIcon;
+        selectedIcon = null;
+        document.querySelectorAll("[data-icon]").forEach(function (x) { x.classList.remove("sel"); });
+        if (S) S.ding();
+        $("asm-status").textContent = "Picture placed! Looking good!";
+        render(); buildAssembly();
+      } else if (state.icons[i]) {
+        state.icons[i] = null;
+        if (S) S.pop();
+        $("asm-status").textContent = "Picture popped off! Pick another, or keep building!";
+        render(); buildAssembly();
+      } else {
+        if (S) S.tryAgain();
+        $("asm-status").textContent = "Pick a picture from the tray first, then tap a spot on the sign!";
+      }
+    }
+    /* icon tray */
+    (function buildIconTray() {
+      var tray = $("icon-tray"); if (!tray) return;
+      SIGN_ICONS.forEach(function (ic) {
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "chip icon-chip";
+        b.setAttribute("data-icon", ic.id);
+        b.innerHTML = '<span class="big-emoji">' + ic.emoji + "</span> " + ic.name;
+        b.addEventListener("click", function () {
+          if (selectedIcon === ic.id) {
+            selectedIcon = null; b.classList.remove("sel"); return;
+          }
+          document.querySelectorAll("[data-icon]").forEach(function (x) { x.classList.remove("sel"); });
+          selectedIcon = ic.id; b.classList.add("sel");
+          if (S) S.pop();
+          $("asm-status").textContent = "Now tap a picture spot on the sign — left or right!";
+        });
+        tray.appendChild(b);
+      });
+    })();
+
+    /* ---------- broken-letter assembly ---------- */
+    var stage = "assemble"; // assemble → chase → crane → lifting → ready-to-place → placing → installed
+    var letters = [], built = [], cur = 0, pool = [], quadFilled = [false, false, false, false], placedInLetter = 0, selectedPiece = null;
+    function piecesFor(li, ch) {
+      var out = [];
+      for (var q = 0; q < 4; q++) out.push({ li: li, q: q, ch: ch, decoy: false, used: false });
+      return out;
+    }
     function buildAssembly() {
-      stage = "assemble"; selectedTile = null; filled = [];
+      stage = "assemble"; selectedPiece = null;
       letters = asmWord().split("");
+      built = letters.map(function () { return false; });
       var board = $("asm-board");
-      board.style.background = state.signColor;
+      board.className = "asm-board face-" + state.pattern;
+      board.style.background = (state.pattern === "rainbow" || state.pattern === "sunset" || state.pattern === "night") ? "" : state.signColor;
       board.style.boxShadow = "";
       var slotsEl = $("asm-slots");
+      slotsEl.className = "asm-slots" + (letters.length >= 7 ? " long" : "");
       slotsEl.innerHTML = "";
+      var f = signFont(state.font);
       letters.forEach(function (ch, i) {
         var s = document.createElement("div");
         s.className = "asm-slot";
         s.setAttribute("data-idx", i);
         s.setAttribute("data-letter", ch);
-        s.setAttribute("role", "button");
         s.setAttribute("aria-label", "Letter spot " + (i + 1));
-        s.addEventListener("click", function () { tapSlot(s); });
+        s.style.fontFamily = f.stack;
+        s.style.fontWeight = f.weight;
         slotsEl.appendChild(s);
-        filled.push(false);
       });
+      $("crane-area").classList.add("hidden");
+      setupLetter(0, true);
+    }
+    function setupLetter(i, first) {
+      cur = i; placedInLetter = 0; quadFilled = [false, false, false, false]; selectedPiece = null;
+      var ch = letters[i], f = signFont(state.font);
+      /* frame with letter guide (guide strength = level) */
+      var frame = $("piece-frame");
+      frame.className = "piece-frame guide-" + state.level;
+      frame.style.background = state.signColor;
+      frame.innerHTML = "";
+      var guide = document.createElement("div");
+      guide.className = "piece-guide";
+      guide.style.fontFamily = f.stack;
+      guide.style.fontWeight = f.weight;
+      guide.style.color = state.letterColor;
+      guide.textContent = ch;
+      frame.appendChild(guide);
+      var quads = document.createElement("div");
+      quads.className = "piece-quads";
+      [0, 1, 2, 3].forEach(function (q) {
+        var qEl = document.createElement("div");
+        qEl.className = "quad";
+        qEl.setAttribute("data-q", q);
+        qEl.setAttribute("role", "button");
+        qEl.setAttribute("aria-label", "Letter piece spot " + (q + 1));
+        qEl.addEventListener("click", function () { tapQuad(qEl); });
+        quads.appendChild(qEl);
+      });
+      frame.appendChild(quads);
+      /* tray pool by level */
+      if (first) pool = [];
+      if (state.level === 2) {
+        if (first) { pool = piecesFor(0, letters[0]); if (letters.length > 1) pool = pool.concat(piecesFor(1, letters[1])); }
+      } else if (state.level === 3) {
+        pool = piecesFor(i, ch);
+        var notInWord = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").filter(function (L) { return letters.indexOf(L) < 0; });
+        for (var d = 0; d < 2; d++) {
+          pool.push({ li: -1, q: Math.floor(Math.random() * 4), ch: pickOf(notInWord), decoy: true, used: false });
+        }
+      } else {
+        pool = piecesFor(i, ch);
+      }
+      renderTray();
+      $("piece-label").textContent = "🧩 Letter " + (i + 1) + " of " + letters.length + " — build the letter " + ch + "!";
+      $("asm-status").textContent = state.mode === "mystery"
+        ? "Mystery letter " + (i + 1) + "! Piece it together to reveal it!"
+        : "Tap a piece of the letter " + ch + ", then tap where it goes in the frame!";
+    }
+    function renderTray() {
       var tray = $("asm-tray");
       tray.innerHTML = "";
-      shuffle(letters.slice()).forEach(function (ch) {
-        var t = document.createElement("button");
-        t.type = "button"; t.className = "asm-tile"; t.textContent = ch;
-        t.setAttribute("data-letter", ch);
-        t.addEventListener("click", function () { tapTile(t); });
-        tray.appendChild(t);
+      var f = signFont(state.font);
+      shuffle(pool.filter(function (p) { return !p.used; })).forEach(function (p) {
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "piece";
+        b.style.background = state.signColor;
+        b.setAttribute("data-q", p.q);
+        b.setAttribute("aria-label", "Letter piece");
+        b.innerHTML = '<span class="glyph pq' + p.q + '" style="font-family:' + f.stack + ";font-weight:" + f.weight + ";color:" + state.letterColor + '">' + p.ch + "</span>";
+        b._piece = p;
+        b.addEventListener("click", function () { tapPiece(b); });
+        tray.appendChild(b);
       });
-      $("asm-status").textContent = "Tap a letter tile, then tap the spot where it goes on the sign!";
-      $("crane-area").classList.add("hidden");
     }
-    function tapTile(t) {
-      if (stage !== "assemble" || t.classList.contains("used")) return;
-      if (selectedTile === t) { t.classList.remove("sel"); selectedTile = null; return; }
-      if (selectedTile) selectedTile.classList.remove("sel");
-      selectedTile = t; t.classList.add("sel");
+    function tapPiece(b) {
+      if (stage !== "assemble" || b._piece.used) return;
+      if (selectedPiece === b) { b.classList.remove("sel"); selectedPiece = null; return; }
+      if (selectedPiece) selectedPiece.classList.remove("sel");
+      selectedPiece = b; b.classList.add("sel");
       if (S) S.pop();
     }
-    function tapSlot(s) {
+    function tapQuad(qEl) {
       if (stage !== "assemble") return;
-      var idx = +s.getAttribute("data-idx");
-      if (filled[idx]) return;
-      if (!selectedTile) {
-        $("asm-status").textContent = "Pick a letter tile from the tray first — you can do it!";
+      var q = +qEl.getAttribute("data-q");
+      if (quadFilled[q]) return;
+      if (!selectedPiece) {
+        $("asm-status").textContent = "Pick a letter piece from the tray first — you can do it!";
         if (S) S.tryAgain();
         return;
       }
-      if (selectedTile.getAttribute("data-letter") === s.getAttribute("data-letter")) {
-        filled[idx] = true;
-        s.classList.add("filled");
-        s.textContent = s.getAttribute("data-letter");
-        s.style.color = state.letterColor;
-        selectedTile.classList.add("used");
-        selectedTile.classList.remove("sel");
-        selectedTile = null;
+      var p = selectedPiece._piece;
+      if (!p.decoy && p.li === cur && p.q === q) {
+        p.used = true; quadFilled[q] = true; placedInLetter++;
+        var placed = document.createElement("div");
+        placed.className = "piece placed";
+        placed.innerHTML = selectedPiece.innerHTML;
+        qEl.appendChild(placed);
+        selectedPiece.remove();
+        selectedPiece = null;
         if (S) S.pop();
-        var left = filled.filter(function (f) { return !f; }).length;
-        if (left === 0) startChase();
-        else $("asm-status").textContent = "Yes! " + left + (left === 1 ? " letter" : " letters") + " to go!";
+        if (placedInLetter >= 4) letterDone();
+        else $("asm-status").textContent = "Yes! " + (4 - placedInLetter) + (4 - placedInLetter === 1 ? " piece" : " pieces") + " to finish this letter!";
       } else {
-        var t = selectedTile;
-        s.classList.add("wobble"); t.classList.add("wobble");
-        setTimeout(function () { s.classList.remove("wobble"); t.classList.remove("wobble"); }, 480);
-        t.classList.remove("sel"); selectedTile = null;
+        var t = selectedPiece;
+        qEl.classList.add("wobble"); t.classList.add("wobble");
+        setTimeout(function () { qEl.classList.remove("wobble"); t.classList.remove("wobble"); }, 480);
+        t.classList.remove("sel"); selectedPiece = null;
         if (S) S.tryAgain();
-        $("asm-status").textContent = "Good try! That piece goes in a different spot.";
+        $("asm-status").textContent = p.decoy
+          ? "Sneaky! That piece is from a different letter — it doesn't belong here!"
+          : "Good try! That piece goes in a different corner of the frame.";
       }
+    }
+    function letterDone() {
+      var slot = $("asm-slots").children[cur];
+      built[cur] = true;
+      if (slot) {
+        slot.classList.add("filled");
+        slot.textContent = letters[cur];
+        slot.style.color = state.letterColor;
+        slot.style.fontFamily = signFont(state.font).stack;
+      }
+      if (S) S.ding();
+      render(); /* mystery letters reveal as they are built */
+      if (state.level === 2 && cur + 2 < letters.length) {
+        pool = pool.concat(piecesFor(cur + 2, letters[cur + 2]));
+      }
+      if (cur + 1 >= letters.length) { startChase(); return; }
+      $("asm-status").textContent = "You built the letter " + letters[cur] + "! 🎉";
+      setTimeout(function () { setupLetter(cur + 1, false); }, 650);
     }
     /* The sign reads itself: letters light up left → right, one by one. */
     function startChase() {
       stage = "chase";
+      if (state.mode === "mystery" && mystery) mystery.revealed = true;
+      render();
       var slots = $("asm-slots").children;
       for (var i = 0; i < slots.length; i++) {
         (function (el, k) {
@@ -293,23 +741,45 @@
         })(slots[i], i);
       }
       setTimeout(function () {
-        $("asm-board").style.boxShadow = "0 0 36px 10px " + state.signColor;
+        var board = $("asm-board");
+        if (state.finish === "neon") board.style.boxShadow = "0 0 18px 6px " + state.letterColor + ", 0 0 44px 16px " + state.signColor;
+        else if (state.finish === "shadow") board.style.boxShadow = "12px 14px 0 rgba(20,26,40,.35), 0 0 30px 8px " + state.signColor;
+        else board.style.boxShadow = "0 0 36px 10px " + state.signColor;
+        if (state.finish === "sparkle") burstOn(board);
         if (S) S.cheer();
         FX.confetti();
-        $("asm-status").textContent = "You spelled " + asmWord() + "! Your sign is shining! 🎉";
+        $("asm-status").textContent = state.mode === "mystery" && mystery
+          ? "It was " + asmWord() + "! You solved the Mystery Sign! 🕵️🎉"
+          : "You spelled " + asmWord() + "! Your sign is shining! 🎉";
         stage = "crane";
         showCrane();
       }, 260 * slots.length + 400);
     }
+    function burstOn(host) {
+      var marks = ["✨", "⭐", "✨", "⭐", "✨", "⭐"];
+      marks.forEach(function (m, i) {
+        var sp = document.createElement("span");
+        sp.className = "sparkle";
+        sp.textContent = m;
+        sp.style.left = (6 + i * 17) + "%";
+        sp.style.top = (i % 2 ? "58%" : "-14px");
+        host.appendChild(sp);
+        setTimeout(function () { sp.remove(); }, 900);
+      });
+    }
 
-    /* ---------- step 6: crane install finale ---------- */
+    /* ---------- crane install finale ---------- */
     function showCrane() {
       var sign = $("crane-sign");
-      sign.textContent = asmWord();
-      sign.style.background = state.signColor;
-      sign.style.color = state.letterColor;
-      sign.className = "crane-sign shape-" + state.shape;
+      sign.innerHTML = '<svg viewBox="0 0 340 110" class="crane-sign-svg" aria-label="Your finished sign">' + signInner({
+        shape: state.shape, signColor: state.signColor, letterColor: state.letterColor,
+        font: state.font, pattern: state.pattern, border: state.border, finish: state.finish,
+        icons: state.icons, word: asmWord()
+      }, "cr-") + "</svg>";
+      sign.className = "crane-sign fin-" + state.finish;
+      $("crane-scene").className = "crane-scene mount-" + state.mount;
       $("crane-area").classList.remove("hidden");
+      var or = $("order-result"); if (or) or.classList.add("hidden");
       resetCrane();
       $("crane-status").textContent = "The crane truck is here! Tap LIFT IT! to pick up your sign.";
       var area = $("crane-area");
@@ -327,19 +797,6 @@
       $("again-btn").classList.add("hidden");
       if (rig.offsetWidth !== undefined) void rig.offsetWidth;
       setTimeout(function () { rig.classList.remove("noanim"); }, 40);
-    }
-    function sparkleBurst() {
-      var swing = $("crane-swing");
-      var marks = ["✨", "⭐", "✨", "⭐", "✨", "⭐"];
-      marks.forEach(function (m, i) {
-        var sp = document.createElement("span");
-        sp.className = "sparkle";
-        sp.textContent = m;
-        sp.style.left = (6 + i * 17) + "%";
-        sp.style.top = (i % 2 ? "58%" : "-14px");
-        swing.appendChild(sp);
-        setTimeout(function () { sp.remove(); }, 900);
-      });
     }
     $("lift-btn").addEventListener("click", function () {
       if (stage !== "crane") return;
@@ -365,6 +822,16 @@
         if (S) S.ding();
       }, 3250);
     });
+    function scoreOrder() {
+      if (state.mode !== "order" || !order) return null;
+      var wordOk = asmWord() === order.word;
+      var colorOk = state.signColor === order.color;
+      var iconOk = !order.icon || state.icons.indexOf(order.icon) >= 0;
+      var fontOk = !order.font || state.font === order.font;
+      var borderOk = !order.border || state.border === order.border;
+      if (wordOk && colorOk && iconOk && fontOk && borderOk) return 3;
+      return wordOk ? 2 : 1;
+    }
     function placeSign() {
       if (stage !== "ready-to-place") return;
       stage = "placing";
@@ -375,18 +842,41 @@
         $("crane-rig").classList.remove("sway");
         var sign = $("crane-sign");
         sign.classList.add("installed");
-        /* a friendly wobble as it settles — never a drop, never a fail */
         sign.animate([
           { transform: "rotate(1.6deg)" }, { transform: "rotate(-1.2deg)" },
           { transform: "rotate(0.6deg)" }, { transform: "rotate(0deg)" }
         ], { duration: 550, easing: "ease-out" });
-        sparkleBurst();
+        burstOn($("crane-swing"));
+        if (state.finish === "sparkle") setTimeout(function () { burstOn($("crane-swing")); }, 500);
         if (S) S.cheer();
         FX.confetti();
-        $("crane-status").textContent = "You installed your sign! Now the whole street can see it! 🌟";
         stage = "installed";
         $("again-btn").classList.remove("hidden");
+        /* stars + progression */
+        var stars = scoreOrder();
+        if (stars === null) stars = state.mode === "mystery" ? 2 : 1;
+        prog.signs++; prog.stars += stars;
+        prog.levels[state.level] = (prog.levels[state.level] || 0) + 1;
+        saveProg(); renderProg();
+        if (state.mode === "order" && order) {
+          var or = $("order-result");
+          or.classList.remove("hidden");
+          $("order-stars").textContent = "⭐".repeat(stars) + "☆".repeat(3 - stars);
+          $("order-verdict").textContent = stars === 3
+            ? "PERFECT! You built the order exactly — the customer is thrilled! 🎉"
+            : "The customer loves it! Next time let's match the order! 👍";
+          $("crane-status").textContent = "Order delivered! You earned " + stars + (stars === 1 ? " star" : " stars") + "! 🌟";
+        } else {
+          $("crane-status").textContent = "You installed your sign! Now the whole street can see it! 🌟";
+        }
         Badges.award("builder");
+        if (prog.levels[state.level] === 3 && state.level < 3) {
+          setTimeout(function () {
+            FX.toast("Level Up! 🎉 You finished 3 signs at Level " + state.level + " — try Level " + (state.level + 1) + "!");
+            var nx = document.querySelector('[data-level="' + (state.level + 1) + '"]');
+            if (nx) { nx.classList.add("pulse"); setTimeout(function () { nx.classList.remove("pulse"); }, 2600); }
+          }, 900);
+        }
       }, 950);
     }
     $("place-btn").addEventListener("click", placeSign);
@@ -396,62 +886,188 @@
       var b = $("asm-board");
       if (b.scrollIntoView) b.scrollIntoView({ behavior: "smooth", block: "center" });
     });
+    var newOrderBtn = $("new-order-btn");
+    if (newOrderBtn) newOrderBtn.addEventListener("click", function () {
+      newOrder();
+      buildAssembly();
+      var c = $("order-card");
+      if (c && c.scrollIntoView) c.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
 
-    /* ---------- pickers (any change starts a fresh sign) ---------- */
-    document.querySelectorAll("[data-shape]").forEach(function (b) {
-      b.addEventListener("click", function () {
-        document.querySelectorAll("[data-shape]").forEach(function (x) { x.classList.remove("sel"); });
-        b.classList.add("sel"); state.shape = b.getAttribute("data-shape");
-        if (S) S.pop(); render(); buildAssembly();
+    /* ---------- levels & modes ---------- */
+    function renderLevelWords() {
+      var box = $("level-words"); if (!box) return;
+      box.innerHTML = "";
+      var lab = document.createElement("p");
+      lab.className = "word-group-label";
+      lab.textContent = "⭐ Level " + state.level + " words — tap one to build it:";
+      box.appendChild(lab);
+      var row = document.createElement("div");
+      row.className = "btn-row word-row";
+      shuffle(wordsForLevel(state.level).slice()).slice(0, 14).forEach(function (w) {
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "chip"; b.textContent = w;
+        b.setAttribute("data-lword", w);
+        b.addEventListener("click", function () { pickWord(w); if (S) S.ding(); });
+        row.appendChild(b);
       });
-    });
-    document.querySelectorAll("[data-sign-color]").forEach(function (b) {
-      b.addEventListener("click", function () {
-        document.querySelectorAll("[data-sign-color]").forEach(function (x) { x.classList.remove("sel"); });
-        b.classList.add("sel"); state.signColor = b.getAttribute("data-sign-color");
-        if (S) S.pop(); render(); buildAssembly();
+      box.appendChild(row);
+    }
+    function setLevel(l) {
+      state.level = l;
+      document.querySelectorAll("[data-level]").forEach(function (x) {
+        x.classList.toggle("sel", +x.getAttribute("data-level") === l);
       });
-    });
-    document.querySelectorAll("[data-letter-color]").forEach(function (b) {
-      b.addEventListener("click", function () {
-        document.querySelectorAll("[data-letter-color]").forEach(function (x) { x.classList.remove("sel"); });
-        b.classList.add("sel"); state.letterColor = b.getAttribute("data-letter-color");
-        if (S) S.pop(); render(); buildAssembly();
+      renderLevelWords();
+      if (state.mode === "order") newOrder();
+      if (state.mode === "mystery") newMystery();
+      buildAssembly();
+      render();
+    }
+    function setMode(m) {
+      state.mode = m;
+      document.querySelectorAll("[data-mode]").forEach(function (x) {
+        x.classList.toggle("sel", x.getAttribute("data-mode") === m);
       });
+      $("order-card").classList.toggle("hidden", m !== "order");
+      $("mystery-card").classList.toggle("hidden", m !== "mystery");
+      if (m === "order") newOrder();
+      if (m === "mystery") newMystery();
+      buildAssembly();
+      render();
+    }
+    function newOrder() {
+      var band = wordsForLevel(state.level);
+      var col = pickOf(SIGN_COLORS);
+      order = { word: pickOf(band), color: col.hex, colorName: col.name, icon: null, font: null, border: null };
+      var parts = ["A <b>" + col.name + "</b> sign that says <b>" + order.word + "</b>"];
+      if (state.level >= 2) {
+        var ic = pickOf(SIGN_ICONS);
+        order.icon = ic.id;
+        parts.push("with a <b>" + ic.name + "</b> picture on it");
+      }
+      if (state.level >= 3) {
+        if (Math.random() < 0.5) {
+          var fo = pickOf(SIGN_FONTS);
+          order.font = fo.id;
+          parts.push("in <b>" + fo.name + "</b> letters");
+        } else {
+          var bo = pickOf(SIGN_BORDERS.filter(function (b) { return b.id !== "none"; }));
+          order.border = bo.id;
+          parts.push("with a <b>" + bo.name + "</b> border");
+        }
+      }
+      $("order-text").innerHTML = "📋 <b>Liza's order:</b> " + parts.join(" ") + "! Build it just like that, sign builder!";
+    }
+    var MYSTERY_CLUES = [
+      ["BAKERY", "🧁"], ["PIZZA", "🍕"], ["BURGERS", "🍔"], ["ICECREAM", "🍦"], ["CAKE", "🎂"],
+      ["APPLE", "🍎"], ["BANANA", "🍌"], ["CARROT", "🥕"], ["HONEY", "🍯"], ["BOOKS", "📚"],
+      ["DOG", "🐶"], ["CAT", "🐱"], ["LION", "🦁"], ["TIGER", "🐯"], ["BEAR", "🐻"],
+      ["HORSE", "🐴"], ["FROG", "🐸"], ["DUCK", "🦆"], ["OWL", "🦉"], ["BEE", "🐝"],
+      ["WHALE", "🐳"], ["SHARK", "🦈"], ["TURTLE", "🐢"], ["RABBIT", "🐰"], ["PANDA", "🐼"],
+      ["KOALA", "🐨"], ["PENGUIN", "🐧"], ["MONKEY", "🐵"], ["PIG", "🐷"], ["COW", "🐮"],
+      ["SHEEP", "🐑"], ["CHICKEN", "🐔"], ["FISH", "🐟"], ["BIRD", "🐦"], ["BUTTERFLY", "🦋"],
+      ["DRAGON", "🐉"], ["UNICORN", "🦄"], ["ROCKET", "🚀"], ["ROBOT", "🤖"], ["CARS", "🚗"],
+      ["TRAIN", "🚂"], ["PLANE", "✈️"], ["BOATS", "⛵"], ["BUS", "🚌"], ["SUN", "☀️"],
+      ["MOON", "🌙"], ["STAR", "⭐"], ["HEART", "💗"], ["GARDEN", "🌻"], ["TREE", "🌳"],
+      ["HOUSE", "🏠"], ["CASTLE", "🏰"], ["CIRCUS", "🎪"], ["BEACH", "🏖️"], ["SNOWMAN", "⛄"],
+      ["VOLCANO", "🌋"], ["RAINBOW", "🌈"], ["MUSIC", "🎵"], ["ART", "🎨"], ["MAGIC", "🪄"]
+    ];
+    function newMystery() {
+      var band = wordsForLevel(state.level);
+      var options = MYSTERY_CLUES.filter(function (c) { return band.indexOf(c[0]) >= 0; });
+      if (!options.length) options = MYSTERY_CLUES;
+      var c = pickOf(options);
+      mystery = { word: c[0], clue: c[1], revealed: false };
+      state.word = c[0];
+      $("mystery-clue").textContent = c[1];
+    }
+    function pickWord(w) {
+      state.word = w;
+      $("word-input").value = "";
+      if (state.mode === "mystery") setMode("free");
+      render(); buildAssembly();
+    }
+
+    /* ---------- pickers (any design change starts a fresh sign) ---------- */
+    function bindChips(attr, fn) {
+      document.querySelectorAll("[" + attr + "]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          document.querySelectorAll("[" + attr + "]").forEach(function (x) { x.classList.remove("sel"); });
+          b.classList.add("sel");
+          fn(b.getAttribute(attr), b);
+          if (S) S.pop();
+        });
+      });
+    }
+    bindChips("data-shape", function (v) { state.shape = v; render(); buildAssembly(); });
+    bindChips("data-sign-color", function (v) { state.signColor = v; render(); buildAssembly(); });
+    bindChips("data-letter-color", function (v) { state.letterColor = v; render(); buildAssembly(); });
+    bindChips("data-font", function (v) { state.font = v; render(); buildAssembly(); });
+    bindChips("data-border", function (v) { state.border = v; render(); buildAssembly(); });
+    bindChips("data-pattern", function (v) { state.pattern = v; render(); buildAssembly(); });
+    bindChips("data-finish", function (v) { state.finish = v; render(); buildAssembly(); });
+    bindChips("data-mount", function (v) {
+      state.mount = v;
+      $("crane-scene").className = "crane-scene mount-" + v;
     });
     document.querySelectorAll("[data-word]").forEach(function (b) {
-      b.addEventListener("click", function () {
-        state.word = b.getAttribute("data-word");
-        $("word-input").value = "";
-        if (S) S.ding(); render(); buildAssembly();
-      });
+      b.addEventListener("click", function () { pickWord(b.getAttribute("data-word")); if (S) S.ding(); });
+    });
+    document.querySelectorAll("[data-level]").forEach(function (b) {
+      b.addEventListener("click", function () { setLevel(+b.getAttribute("data-level")); if (S) S.pop(); });
+    });
+    document.querySelectorAll("[data-mode]").forEach(function (b) {
+      b.addEventListener("click", function () { setMode(b.getAttribute("data-mode")); if (S) S.ding(); });
     });
     $("word-input").addEventListener("input", function (e) {
-      state.word = e.target.value.toUpperCase().slice(0, 10) || "OPEN";
+      state.word = e.target.value.toUpperCase().replace(/[^A-Z]/g, "").slice(0, 10) || "OPEN";
+      if (state.mode === "mystery") setMode("free");
       render(); buildAssembly();
     });
+    renderProg();
+    renderLevelWords();
     render();
     buildAssembly();
   })();
 
   /* ================= WRAP IT! =================
-     Pick a vehicle, paint it, tap stickers onto the body panels,
-     then take it for a spin. Wrap Star badge on the first drive-off. */
+     Pick from 8 vehicles, paint it (solid or two-tone), stick
+     pictures on its PANELS — and design your OWN signs with the
+     sign maker, print them out, and wrap with those! Placed pieces
+     can be selected, nudged and flipped Big/Small. Take It for a
+     Spin adds a card to the My Wraps strip (session only).
+     Wrap Star badge on the first drive-off. */
   (function initWrap() {
     var svg = $("wrap-svg"); if (!svg) return;
+    renderWordChips($("wrap-word-picker"), "data-wword");
+    renderFontChips($("maker-font-picker"), "data-mfont");
     var NS = "http://www.w3.org/2000/svg";
-    var state = { vehicle: "car", paint: "#E63329", word: "OPEN", sticker: null, driving: false };
-    /* Body-panel zones per vehicle (viewBox coords) — stickers only stick here. */
-    var ZONES = {
-      car: [[55, 190, 500, 125]],
-      pickup: [[50, 220, 425, 95]],
-      van: [[65, 160, 490, 150]],
-      box: [[55, 130, 345, 175], [395, 220, 120, 90]]
+    var state = {
+      vehicle: "car", paint: "#E63329", paint2: "#FFFFFF", paintMode: "solid",
+      word: "OPEN", sticker: null, driving: false, printing: false,
+      maker: { signColor: "#2D9CDB", letterColor: "#FFFFFF", font: "chunky", shape: "rect", icon: null }
     };
-    function inZone(x, y) {
-      return ZONES[state.vehicle].some(function (r) {
-        return x >= r[0] && x <= r[0] + r[2] && y >= r[1] && y <= r[1] + r[3];
-      });
+    var printedSigns = [], selectedPiece = null, wrapCount = 0;
+    var VEHICLE_NAMES = { car: "Car", pickup: "Pickup Truck", van: "Work Van", box: "Box Truck", suv: "SUV", sport: "Sports Car", bus: "Bus", icecream: "Ice Cream Truck" };
+    /* Body panels per vehicle (viewBox coords) — pieces only stick here. */
+    var PANELS = {
+      car: [{ id: "roof", label: "Roof", r: [180, 196, 200, 44] }, { id: "hood", label: "Hood", r: [392, 232, 146, 58] }, { id: "door", label: "Door", r: [178, 240, 152, 66] }, { id: "back", label: "Back", r: [440, 244, 96, 60] }, { id: "front", label: "Front", r: [66, 248, 104, 56] }],
+      pickup: [{ id: "bed", label: "Truck Bed", r: [58, 240, 190, 64] }, { id: "door", label: "Door", r: [252, 238, 112, 66] }, { id: "hood", label: "Hood", r: [364, 256, 100, 46] }],
+      van: [{ id: "side", label: "Big Side", r: [88, 180, 252, 122] }, { id: "door", label: "Cab Door", r: [348, 186, 92, 114] }, { id: "front", label: "Front", r: [450, 198, 68, 90] }],
+      box: [{ id: "boxside", label: "Box Side", r: [60, 144, 324, 158] }, { id: "cab", label: "Cab", r: [392, 232, 110, 74] }],
+      suv: [{ id: "roof", label: "Roof", r: [150, 190, 250, 36] }, { id: "side", label: "Side", r: [84, 224, 290, 82] }, { id: "door", label: "Door", r: [216, 214, 128, 90] }, { id: "hood", label: "Hood", r: [416, 238, 128, 58] }, { id: "tail", label: "Tailgate", r: [492, 222, 56, 82] }],
+      sport: [{ id: "roof", label: "Roof", r: [212, 230, 156, 28] }, { id: "hood", label: "Hood", r: [356, 246, 168, 48] }, { id: "door", label: "Door", r: [168, 250, 152, 58] }, { id: "side", label: "Side", r: [66, 260, 98, 46] }],
+      bus: [{ id: "side", label: "Big Side", r: [70, 176, 322, 118] }, { id: "door", label: "Door", r: [412, 196, 58, 114] }, { id: "front", label: "Front", r: [478, 180, 100, 114] }, { id: "roof", label: "Roof Sign Spot", r: [110, 148, 240, 26] }],
+      icecream: [{ id: "side", label: "Serving Side", r: [84, 188, 252, 112] }, { id: "cab", label: "Cab", r: [428, 202, 86, 94] }, { id: "roof", label: "Roof", r: [118, 158, 210, 28] }, { id: "back", label: "Back", r: [340, 196, 80, 100] }]
+    };
+    function panelAt(x, y) {
+      var list = PANELS[state.vehicle] || [];
+      for (var i = 0; i < list.length; i++) {
+        var r = list[i].r;
+        if (x >= r[0] && x <= r[0] + r[2] && y >= r[1] && y <= r[1] + r[3]) return list[i];
+      }
+      return null;
     }
     function stickerSVG(type) {
       if (type === "star") return '<path d="M0-30 L8-10 L29-9 L13 4 L18 25 L0 13 L-18 25 L-13 4 L-29-9 L-8-10 Z" fill="#FFC531" stroke="#22304A" stroke-width="3" stroke-linejoin="round"/>';
@@ -460,19 +1076,41 @@
       if (type === "stripes") return '<g transform="rotate(-16)"><rect x="-52" y="-21" width="104" height="11" rx="5" fill="#E63329"/><rect x="-52" y="-5" width="104" height="11" rx="5" fill="#FFFFFF" stroke="#22304A" stroke-width="2"/><rect x="-52" y="11" width="104" height="11" rx="5" fill="#2D9CDB"/></g>';
       if (type === "flames") return '<path d="M-40 22 Q-44 -2 -28 -14 Q-30 2 -22 6 Q-24 -16 -8 -26 Q-6 -12 2 -8 Q4 -22 14 -28 Q16 -10 26 -2 Q36 6 32 22 Q16 30 0 30 Q-24 30 -40 22 Z" fill="#FF8A3D" stroke="#22304A" stroke-width="3" stroke-linejoin="round"/><path d="M-18 24 Q-20 6 -8 0 Q-6 8 0 10 Q2 0 10 -4 Q18 6 14 24 Q0 28 -18 24 Z" fill="#FFC531"/>';
       if (type === "logo") return '<image href="assets/logo.png" x="-42" y="-42" width="84" height="84"/>';
-      /* word sign */
+      if (type.indexOf("pic-") === 0) {
+        var ic = signIcon(type.slice(4));
+        return ic ? '<g transform="scale(0.62)">' + ic.svg + "</g>" : "";
+      }
+      /* word sign — uses the sign maker's letter style */
+      var f = signFont(state.maker.font);
       var w = state.word.replace(/[<>&"]/g, "") || "OPEN";
       var tw = Math.max(96, w.length * 23 + 34);
       return '<rect x="' + (-tw / 2) + '" y="-27" width="' + tw + '" height="54" rx="11" fill="#FFFFFF" stroke="#22304A" stroke-width="5"/>' +
-        '<text y="2" text-anchor="middle" dominant-baseline="central" font-family="\'Baloo 2\',\'Comic Sans MS\',sans-serif" font-weight="800" font-size="27" fill="#22304A" letter-spacing="1">' + w + "</text>";
+        '<text y="2" text-anchor="middle" dominant-baseline="central" font-family="' + f.stack + '" font-weight="' + f.weight + '" font-size="27" fill="#22304A" letter-spacing="1">' + w + "</text>";
     }
-    function placeSticker(x, y) {
+    function applyTransform(el) {
+      var base = el._kind === "sign" ? 0.5 : 1;
+      var sc = base * (el._big ? 1.55 : 1);
+      el.setAttribute("transform", "translate(" + Math.round(el._x) + "," + Math.round(el._y) + ") rotate(" + (el._rot || 0) + ") scale(" + sc + ")");
+    }
+    function placePiece(x, y, panel) {
       var g = document.createElementNS(NS, "g");
+      var kind = state.sticker;
       g.setAttribute("class", "placed-sticker");
-      g.setAttribute("data-sticker", state.sticker);
-      g.setAttribute("transform", "translate(" + Math.round(x) + "," + Math.round(y) + ") rotate(" + (Math.floor(Math.random() * 9) - 4) + ")");
-      g.innerHTML = stickerSVG(state.sticker);
+      if (kind.indexOf("sign:") === 0) {
+        var idx = +kind.slice(5), cfg = printedSigns[idx];
+        g.setAttribute("data-sticker", "sign");
+        g.setAttribute("data-word", cfg.word);
+        g.innerHTML = '<g transform="translate(-170,-55)">' + signInner(cfg, "wp" + idx + "-") + "</g>";
+        g._kind = "sign";
+      } else {
+        g.setAttribute("data-sticker", kind);
+        g.innerHTML = stickerSVG(kind);
+        g._kind = "sticker";
+      }
+      g._x = x; g._y = y; g._rot = Math.floor(Math.random() * 9) - 4; g._big = false; g._panel = panel;
+      applyTransform(g);
       $("wrap-layer").appendChild(g);
+      return g;
     }
     function findSticker(node) {
       while (node && node !== svg) {
@@ -481,26 +1119,71 @@
       }
       return null;
     }
+    function selectPiece(g) {
+      if (selectedPiece) selectedPiece.classList.remove("piece-sel");
+      selectedPiece = g;
+      var ctl = $("piece-controls");
+      if (g) {
+        g.classList.add("piece-sel");
+        if (ctl) ctl.classList.remove("hidden");
+        var pl = $("piece-label");
+        if (pl) pl.textContent = "Your piece is on the " + (g._panel ? g._panel.label : "vehicle") + " — nudge it, size it, or pop it off!";
+        $("wrap-status").textContent = "Piece picked! Use the arrows to nudge it into just the right spot!";
+      } else {
+        if (ctl) ctl.classList.add("hidden");
+      }
+    }
+    function clampToPanel(g) {
+      if (!g._panel) return;
+      var r = g._panel.r, m = 8;
+      g._x = Math.max(r[0] + m, Math.min(r[0] + r[2] - m, g._x));
+      g._y = Math.max(r[1] + m, Math.min(r[1] + r[3] - m, g._y));
+    }
+    /* ---------- vehicle + paint ---------- */
     document.querySelectorAll("[data-vehicle]").forEach(function (b) {
       b.addEventListener("click", function () {
         document.querySelectorAll("[data-vehicle]").forEach(function (x) { x.classList.remove("sel"); });
         b.classList.add("sel");
         state.vehicle = b.getAttribute("data-vehicle");
-        ["car", "pickup", "van", "box"].forEach(function (k) {
-          $("veh-" + k).style.display = (k === state.vehicle) ? "" : "none";
+        Object.keys(VEHICLE_NAMES).forEach(function (k) {
+          var v = $("veh-" + k);
+          if (v) v.style.display = (k === state.vehicle) ? "" : "none";
         });
+        selectPiece(null);
         if (S) S.pop();
       });
     });
+    function applyPaint() {
+      svg.querySelectorAll(".veh-body").forEach(function (p) { p.setAttribute("fill", state.paint); });
+      svg.querySelectorAll(".veh-body2").forEach(function (p) {
+        p.setAttribute("fill", state.paintMode === "two" ? state.paint2 : state.paint);
+      });
+    }
     document.querySelectorAll("[data-paint]").forEach(function (b) {
       b.addEventListener("click", function () {
         document.querySelectorAll("[data-paint]").forEach(function (x) { x.classList.remove("sel"); });
-        b.classList.add("sel");
-        state.paint = b.getAttribute("data-paint");
-        svg.querySelectorAll(".veh-body").forEach(function (p) { p.setAttribute("fill", state.paint); });
-        if (S) S.pop();
+        b.classList.add("sel"); state.paint = b.getAttribute("data-paint");
+        applyPaint(); if (S) S.pop();
       });
     });
+    document.querySelectorAll("[data-paint2]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        document.querySelectorAll("[data-paint2]").forEach(function (x) { x.classList.remove("sel"); });
+        b.classList.add("sel"); state.paint2 = b.getAttribute("data-paint2");
+        applyPaint(); if (S) S.pop();
+      });
+    });
+    document.querySelectorAll("[data-paintmode]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        document.querySelectorAll("[data-paintmode]").forEach(function (x) { x.classList.remove("sel"); });
+        b.classList.add("sel");
+        state.paintMode = b.getAttribute("data-paintmode");
+        var row = $("paint2-row");
+        if (row) row.classList.toggle("hidden", state.paintMode !== "two");
+        applyPaint(); if (S) S.pop();
+      });
+    });
+    /* ---------- sticker tray + word ---------- */
     document.querySelectorAll("[data-sticker]").forEach(function (b) {
       b.addEventListener("click", function () {
         var t = b.getAttribute("data-sticker");
@@ -509,48 +1192,146 @@
           $("wrap-status").textContent = "Tap a sticker to pick it up, then tap the vehicle to stick it on!";
           return;
         }
-        document.querySelectorAll("[data-sticker]").forEach(function (x) { x.classList.remove("sel"); });
+        clearHand();
         state.sticker = t; b.classList.add("sel");
+        selectPiece(null);
         if (S) S.pop();
-        $("wrap-status").textContent = "Now tap the vehicle where it should go!";
+        $("wrap-status").textContent = "Now tap a panel on the vehicle where it should go!";
       });
     });
+    function clearHand() {
+      state.sticker = null;
+      document.querySelectorAll("[data-sticker]").forEach(function (x) { x.classList.remove("sel"); });
+      document.querySelectorAll(".printed-chip").forEach(function (x) { x.classList.remove("sel"); });
+    }
     document.querySelectorAll("[data-wword]").forEach(function (b) {
       b.addEventListener("click", function () {
         state.word = b.getAttribute("data-wword");
         $("wrap-word-input").value = "";
         if (S) S.ding();
-        $("wrap-status").textContent = "Your word sign says " + state.word + "! Pick up the Word Sign sticker and stick it on!";
+        $("wrap-status").textContent = "Your word is " + state.word + "! Use it on the Word Sign sticker — or print your own sign below!";
       });
     });
     $("wrap-word-input").addEventListener("input", function (e) {
       state.word = e.target.value.toUpperCase().replace(/[<>&"]/g, "").slice(0, 8) || "OPEN";
     });
+    /* ---------- sign maker ---------- */
+    function makerCfg() {
+      return {
+        shape: state.maker.shape, signColor: state.maker.signColor, letterColor: state.maker.letterColor,
+        font: state.maker.font, pattern: "solid", border: "single", finish: "plain",
+        icons: [state.maker.icon, null], word: state.word.replace(/[<>&"]/g, "") || "OPEN"
+      };
+    }
+    function renderMakerPreview() {
+      var pv = $("maker-preview");
+      if (pv) pv.innerHTML = '<svg viewBox="0 0 340 110" style="width:100%;display:block;">' + signInner(makerCfg(), "mk-") + "</svg>";
+    }
+    function bindMaker(attr, fn) {
+      document.querySelectorAll("[" + attr + "]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          document.querySelectorAll("[" + attr + "]").forEach(function (x) { x.classList.remove("sel"); });
+          b.classList.add("sel"); fn(b.getAttribute(attr));
+          renderMakerPreview(); if (S) S.pop();
+        });
+      });
+    }
+    bindMaker("data-mcolor", function (v) { state.maker.signColor = v; });
+    bindMaker("data-mlcolor", function (v) { state.maker.letterColor = v; });
+    bindMaker("data-mfont", function (v) { state.maker.font = v; });
+    bindMaker("data-mshape", function (v) { state.maker.shape = v; });
+    bindMaker("data-micon", function (v) { state.maker.icon = v === "none" ? null : v; });
+    document.querySelectorAll("[data-wword]").forEach(function () {});
+    var printBtn = $("print-sign-btn");
+    if (printBtn) printBtn.addEventListener("click", function () {
+      if (state.printing) return;
+      state.printing = true;
+      var stage = $("maker-stage"); if (stage) stage.classList.remove("hidden");
+      var paper = $("maker-paper");
+      renderMakerPreview();
+      if (S) { S.tone(220, 0, 0.5, "sawtooth", 0.05); S.tone(180, 0.5, 0.5, "sawtooth", 0.05); S.tone(240, 1.0, 0.5, "sawtooth", 0.05); }
+      if (paper) {
+        paper.style.transition = "none"; paper.style.height = "0px";
+        void paper.offsetWidth;
+        paper.style.transition = "height 1.7s ease-in-out"; paper.style.height = "92px";
+      }
+      $("wrap-status").textContent = "Printing your sign… whirr, buzz, print!";
+      setTimeout(function () {
+        state.printing = false;
+        var cfg = makerCfg();
+        printedSigns.push(cfg);
+        var idx = printedSigns.length - 1;
+        var tray = $("printed-tray");
+        if (tray) {
+          var chip = document.createElement("button");
+          chip.type = "button"; chip.className = "printed-chip";
+          chip.innerHTML = '<svg viewBox="0 0 340 110">' + signInner(cfg, "pt" + idx + "-") + "</svg><span>" + cfg.word + "</span>";
+          chip.addEventListener("click", function () {
+            if (state.sticker === "sign:" + idx) { clearHand(); return; }
+            clearHand();
+            state.sticker = "sign:" + idx; chip.classList.add("sel");
+            selectPiece(null);
+            if (S) S.pop();
+            $("wrap-status").textContent = "Your printed sign is in your hand — tap a panel on the vehicle to stick it on!";
+          });
+          tray.appendChild(chip);
+          chip.click();
+        }
+        if (S) S.ding();
+        $("wrap-status").textContent = "Printed! Your " + cfg.word + " sign is ready — tap a panel on the vehicle to stick it on!";
+      }, 1800);
+    });
+    /* ---------- piece controls ---------- */
+    function nudge(dx, dy) {
+      if (!selectedPiece) return;
+      selectedPiece._x += dx; selectedPiece._y += dy;
+      clampToPanel(selectedPiece);
+      applyTransform(selectedPiece);
+      if (S) S.pop();
+    }
+    var nb;
+    if ((nb = $("nudge-l"))) nb.addEventListener("click", function () { nudge(-12, 0); });
+    if ((nb = $("nudge-r"))) nb.addEventListener("click", function () { nudge(12, 0); });
+    if ((nb = $("nudge-u"))) nb.addEventListener("click", function () { nudge(0, -12); });
+    if ((nb = $("nudge-d"))) nb.addEventListener("click", function () { nudge(0, 12); });
+    if ((nb = $("size-btn"))) nb.addEventListener("click", function () {
+      if (!selectedPiece) return;
+      selectedPiece._big = !selectedPiece._big;
+      applyTransform(selectedPiece);
+      nb.textContent = selectedPiece._big ? "🔍 Make it Small" : "🔍 Make it Big";
+      if (S) S.pop();
+    });
+    if ((nb = $("pop-btn"))) nb.addEventListener("click", function () {
+      if (!selectedPiece) return;
+      selectedPiece.remove();
+      selectPiece(null);
+      if (S) S.pop();
+      $("wrap-status").textContent = "Sticker popped off! Tap a sticker, then tap the vehicle to stick it on.";
+    });
+    /* ---------- vehicle canvas ---------- */
     svg.addEventListener("click", function (e) {
       if (state.driving) return;
       var rect = svg.getBoundingClientRect();
       var x = (e.clientX - rect.left) * 640 / rect.width;
       var y = (e.clientY - rect.top) * 400 / rect.height;
       if (state.sticker) {
-        if (!inZone(x, y)) {
+        var panel = panelAt(x, y);
+        if (!panel) {
           if (S) S.tryAgain();
-          var sel = document.querySelector('.sticker-btn.sel');
+          var sel = document.querySelector(".sticker-btn.sel") || document.querySelector(".printed-chip.sel");
           if (sel) { sel.classList.add("wobble"); setTimeout(function () { sel.classList.remove("wobble"); }, 480); }
-          $("wrap-status").textContent = "Oops! Stickers only stick ON the vehicle — try the doors or the side!";
+          $("wrap-status").textContent = "Oops! Pieces only stick ON the vehicle — try a door, the hood, or the big side!";
           return;
         }
-        placeSticker(x, y);
+        var g = placePiece(x, y, panel);
+        clampToPanel(g); applyTransform(g);
         if (S) S.pop();
-        $("wrap-status").textContent = "Stuck on! Add more, or tap Take It for a Spin!";
+        $("wrap-status").textContent = "Stuck on the " + panel.label + "! Add more, nudge it just right, or tap Take It for a Spin!";
       } else {
-        var g = findSticker(e.target);
-        if (g) {
-          g.remove();
-          if (S) S.pop();
-          $("wrap-status").textContent = "Sticker popped off! Tap a sticker, then tap the vehicle to stick it on.";
-        }
+        selectPiece(findSticker(e.target));
       }
     });
+    /* ---------- drive off + My Wraps ---------- */
     $("spin-btn").addEventListener("click", function () {
       if (state.driving) return;
       state.driving = true;
@@ -577,10 +1358,31 @@
           FX.confetti();
           $("wrap-status").textContent = "What a ride! Your wrap looks AMAZING! 🌟";
           $("spin-btn").textContent = "🚗 Drive Again!";
+          addWrapCard();
           Badges.award("wrap");
         }, 430);
       }, 3750);
     });
+    function addWrapCard() {
+      var strip = $("my-wraps-strip"); if (!strip) return;
+      var wrapSec = $("my-wraps"); if (wrapSec) wrapSec.classList.remove("hidden");
+      var pieces = $("wrap-layer").children.length;
+      var signs = [];
+      var kids = $("wrap-layer").children;
+      for (var i = 0; i < kids.length; i++) {
+        if (kids[i].getAttribute("data-sticker") === "sign") signs.push(kids[i].getAttribute("data-word"));
+      }
+      wrapCount++;
+      var card = document.createElement("div");
+      card.className = "mywrap-card";
+      var VEHICLE_EMOJI = { car: "🚗", pickup: "🛻", van: "🚐", box: "🚚", suv: "🚙", sport: "🏎️", bus: "🚌", icecream: "🍦" };
+      card.innerHTML = '<div class="mywrap-emoji">' + (VEHICLE_EMOJI[state.vehicle] || "🚗") + "</div>" +
+        "<div><b>" + VEHICLE_NAMES[state.vehicle] + " #" + wrapCount + "</b><br>" +
+        pieces + (pieces === 1 ? " piece" : " pieces") +
+        (signs.length ? " · carrying a " + signs.join(" + ") + " sign" : "") + "</div>";
+      strip.appendChild(card);
+    }
+    renderMakerPreview();
   })();
 
   /* ================= PRINT SHOP =================
@@ -984,7 +1786,11 @@
       { w: "PROUD", ic: "🏆" }, { w: "BRAVE", ic: "🦁" }, { w: "CLEAN", ic: "🧼" },
       { w: "BOLT", ic: "🔩" }, { w: "NAIL", ic: "📌" }
     ];
-    var PER_ROUND = 6;
+    var WS_COUNTS = { 1: 6, 2: 8, 3: 10 };
+    var wsLevel = 1;
+    try { wsLevel = +localStorage.getItem("p1bunch_ws_level") || 1; } catch (e) {}
+    if (!WS_COUNTS[wsLevel]) wsLevel = 1;
+    var PER_ROUND = WS_COUNTS[wsLevel];
     var N = 10, cells = [], placed = {}, active = [], activeWords = [], startCell = null, foundCount = 0;
     var FILL = "ABCDEFGHIKLMNOPRSTUWY";
     function rc(r, c) { return cells[r * N + c]; }
@@ -1079,6 +1885,17 @@
       }
       clearSel();
     }
+    document.querySelectorAll("[data-ws-level]").forEach(function (b) {
+      b.classList.toggle("sel", +b.getAttribute("data-ws-level") === wsLevel);
+      b.addEventListener("click", function () {
+        wsLevel = +b.getAttribute("data-ws-level");
+        PER_ROUND = WS_COUNTS[wsLevel];
+        try { localStorage.setItem("p1bunch_ws_level", String(wsLevel)); } catch (e) {}
+        document.querySelectorAll("[data-ws-level]").forEach(function (x) { x.classList.toggle("sel", x === b); });
+        if (S) S.ding();
+        build();
+      });
+    });
     $("ws-again").addEventListener("click", build);
     build();
   })();

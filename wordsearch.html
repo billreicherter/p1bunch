@@ -35,11 +35,16 @@
   <section class="block center">
     <span class="pill">Codey's word puzzle</span>
     <h1>Word Search</h1>
-    <p style="max-width:600px; margin:0 auto;">Six crew words are hiding across and down. <strong>Tap the first letter of a word, then tap its last letter.</strong> Find all six to earn the <strong>Word Finder</strong> badge!</p>
+    <p style="max-width:600px; margin:0 auto;">Crew words are hiding across and down. <strong>Tap the first letter of a word, then tap its last letter.</strong> Find them all to earn the <strong>Word Finder</strong> badge!</p>
   </section>
 
   <section class="block">
     <div class="game-stage">
+      <div class="btn-row" style="justify-content:center;">
+        <button class="chip sel" type="button" data-ws-level="1">🌱 Easy · 6 words</button>
+        <button class="chip" type="button" data-ws-level="2">🔨 Medium · 8 words</button>
+        <button class="chip" type="button" data-ws-level="3">🏆 Hard · 10 words</button>
+      </div>
       <p class="center" id="ws-status" style="font-weight:800;">Find all 6 words!</p>
       <div class="ws-wrap">
         <div class="ws-grid" id="ws-grid" aria-label="Word search letter grid"></div>
