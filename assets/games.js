@@ -2135,13 +2135,17 @@
     });
   })();
   /* ================= MAKE YOUR SIGN SUPERHERO =================
-     Bill, Dec 29: kids answer 3 tap-only questions (their strength,
+     Bill, Dec 29: kids answer tap-only questions (their strength,
      favorite dessert, favorite activity) and the sign shop builds
-     them a superhero SIGN whose mission statement treats their
-     strength as a real superpower. Nothing is typed, stored or
-     sent — the picks live in page memory only. Every statement
-     closes with Bill's line: "Every kid is special and the world
-     is waiting on you to do great things. Go be great!" */
+     them a superhero PERSON whose mission statement treats their
+     strength as a real superpower. Bill, Dec 29 3:00 PM: step 1 also
+     asks the hero's NAME (optional — typed, page memory only, run
+     through the same isCleanWord guard as every typed word on the
+     site) and Boy Hero / Girl Hero, which switches the hairstyle.
+     Nothing is stored or sent — every pick lives in page memory
+     only. Every statement closes with Bill's line: "Every kid is
+     special and the world is waiting on you to do great things.
+     Go be great!" */
   var HERO_CLOSING = "Every kid is special and the world is waiting on you to do great things. Go be great!";
   var HERO_STRENGTHS = [
     { id: "kindness", word: "Kindness", emoji: "💛", color: "#F06595", dark: "#C74B78", name: "Captain Kindness", emblem: "heart", templates: [
@@ -2259,29 +2263,94 @@
       + '<g transform="translate(120.5 201) scale(0.59)">' + heroEmblem(s.emblem, ec) + '</g>'
       + '</g>';
   }
-  function heroSVG(s, d, a) {
-    /* Animated hero (Bill, Dec 29): the parts are grouped so CSS can
-       move them — .h-bob floats the whole hero, .h-cape flutters,
-       .h-arm-l/.h-arm-r sway (and fly up under #hero-figure.cheering),
-       .h-shield pops for the celebration. See style.css hero section. */
-    return '<svg class="hero-svg" viewBox="0 0 300 360" role="img" aria-label="Your sign superhero">'
+  function heroHair(g, s) {
+    /* Boy / girl hair (Bill, Dec 29, 3:00 PM): the Boy/Girl Hero pick
+       switches the hairstyle — short cap + cowlick for a boy; long
+       back hair, wavy fringe, face-framing locks, hair clips and
+       lashes for a girl. HAIR color is the same warm brown either
+       way; the SHAPE is what changes. */
+    var ink = 'stroke="#22304A" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"';
+    if (g === "girl") {
+      return {
+        /* long hair behind the head/shoulders — drawn before the body
+           so the suit covers its bottom and it frames the face */
+        back: '<ellipse class="h-hair-back" cx="150" cy="76" rx="47" ry="50" fill="#8A5A2B" stroke="#22304A" stroke-width="3.5"/>',
+        front: '<g class="h-hair">'
+          + '<path d="M115 68A35 35 0 0 1 185 68L185 58C176 48 166 53 158 50 152 48 148 48 142 50 134 53 124 48 115 58Z" fill="#8A5A2B" ' + ink + '/>'
+          + '<rect x="112" y="70" width="11" height="36" rx="5.5" fill="#8A5A2B" stroke="#22304A" stroke-width="3"/>'
+          + '<rect x="177" y="70" width="11" height="36" rx="5.5" fill="#8A5A2B" stroke="#22304A" stroke-width="3"/>'
+          + '<circle cx="129" cy="51" r="4.5" fill="' + s.color + '" stroke="#22304A" stroke-width="2.5"/>'
+          + '<circle cx="171" cy="51" r="4.5" fill="' + s.color + '" stroke="#22304A" stroke-width="2.5"/>'
+          + '</g>',
+        lashes: '<path d="M128 57l-5.5-4M172 57l5.5-4" stroke="#22304A" stroke-width="3" stroke-linecap="round"/>',
+        cheek: ".65"
+      };
+    }
+    return {
+      back: "",
+      front: '<g class="h-hair">'
+        + '<path d="M148 35C150 26 158 21 165 23 158 26 154 30 152 37Z" fill="#8A5A2B" ' + ink + '/>'
+        + '<path d="M115 68A35 35 0 0 1 185 68L185 59C174 46 126 46 115 59Z" fill="#8A5A2B" ' + ink + '/>'
+        + '</g>',
+      lashes: "",
+      cheek: ".5"
+    };
+  }
+  function heroSVG(s, d, a, g) {
+    /* A PERSON-SHAPED kid superhero (Bill, Dec 29, 2:59 PM: "Where is
+       the superhero character" — the sign-board body read as a sign,
+       not a hero). Round head, hero eye-mask, one-piece suit in the
+       strength color, arms, legs with hero boots, flowing cape — and
+       the Superman chest shield (heroShield, unchanged art) centered
+       on the torso. The dessert is a hat ON the head; the activity
+       prop sits in the hero's right hand. Parts stay grouped for the
+       CSS animation: .h-bob floats, .h-cape flutters, .h-arm-l/.h-arm-r
+       sway and fly up under #hero-figure.cheering, .h-shield pops.
+       The shield art is drawn for the old board, so it is wrapped in
+       a positioning transform that lands it on the chest at the same
+       kid-readable size (about 83x88 units). */
+    var hair = heroHair(g, s);
+    var skin = "#FFD9B3";
+    return '<svg class="hero-svg" viewBox="0 -10 300 370" role="img" aria-label="Your superhero">'
       + '<g class="h-bob">'
-      + '<g class="h-cape"><path d="M54 84C8 150 6 258 42 334h216c36-76 34-184-12-250-48 26-144 26-192 0z" fill="' + s.dark + '"/></g>'
-      + '<rect x="102" y="316" width="34" height="24" rx="9" fill="#22304A"/>'
-      + '<rect x="164" y="316" width="34" height="24" rx="9" fill="#22304A"/>'
-      + '<rect x="55" y="76" width="190" height="238" rx="26" fill="' + s.color + '" stroke="#22304A" stroke-width="5"/>'
-      + '<rect x="71" y="92" width="158" height="206" rx="18" fill="#FFF9EF"/>'
-      + '<circle cx="126" cy="140" r="7.5" fill="#22304A"/><circle cx="174" cy="140" r="7.5" fill="#22304A"/>'
-      + '<circle cx="129" cy="137" r="2.6" fill="#fff"/><circle cx="177" cy="137" r="2.6" fill="#fff"/>'
-      + '<circle cx="106" cy="161" r="8" fill="#F06595" opacity=".5"/><circle cx="194" cy="161" r="8" fill="#F06595" opacity=".5"/>'
-      + '<path d="M131 160q19 17 38 0" fill="none" stroke="#22304A" stroke-width="4.5" stroke-linecap="round"/>'
-      /* arms draw ON TOP of the board so the celebration swing-up stays
-         visible instead of sliding behind the sign body */
-      + '<g class="h-arm-l"><rect x="10" y="176" width="54" height="17" rx="8.5" fill="' + s.color + '" stroke="#22304A" stroke-width="3.5" transform="rotate(-18 37 184)"/></g>'
-      + '<g class="h-arm-r"><rect x="236" y="176" width="54" height="17" rx="8.5" fill="' + s.color + '" stroke="#22304A" stroke-width="3.5" transform="rotate(18 263 184)"/></g>'
-      + heroShield(s)
-      + '<g transform="translate(102 2)">' + heroDessertArt(d.id) + '</g>'
-      + '<g transform="translate(214 246)">' + heroPropArt(a.prop) + '</g>'
+      + '<g class="h-cape"><path d="M112 104C64 128 44 210 50 330h200c6-120-14-202-62-226-20 14-56 14-76 0z" fill="' + s.dark + '"/></g>'
+      + hair.back
+      /* legs + hero boots */
+      + '<rect x="121" y="246" width="24" height="66" rx="9" fill="' + s.dark + '" stroke="#22304A" stroke-width="4"/>'
+      + '<rect x="155" y="246" width="24" height="66" rx="9" fill="' + s.dark + '" stroke="#22304A" stroke-width="4"/>'
+      + '<rect x="110" y="304" width="42" height="27" rx="10" fill="' + s.color + '" stroke="#22304A" stroke-width="4"/>'
+      + '<rect x="148" y="304" width="42" height="27" rx="10" fill="' + s.color + '" stroke="#22304A" stroke-width="4"/>'
+      /* one-piece suit + belt */
+      + '<rect x="102" y="100" width="96" height="166" rx="30" fill="' + s.color + '" stroke="#22304A" stroke-width="5"/>'
+      + '<rect x="106" y="228" width="88" height="17" rx="6" fill="#FFC531" stroke="#22304A" stroke-width="3.5"/>'
+      + '<rect x="139" y="229" width="22" height="15" rx="4" fill="#FFF9EF" stroke="#22304A" stroke-width="3"/>'
+      /* arms hang at the sides (resting angle baked into the inner
+         group, like before) so the CSS sway + cheer rotations pivot
+         at the shoulders and the swing-up stays fully visible */
+      + '<g class="h-arm-l"><g transform="rotate(-38 108 123.5)"><rect x="58" y="114" width="56" height="19" rx="9.5" fill="' + s.color + '" stroke="#22304A" stroke-width="3.5"/><circle cx="59" cy="123.5" r="10.5" fill="' + skin + '" stroke="#22304A" stroke-width="3.5"/></g></g>'
+      + '<g class="h-arm-r"><g transform="rotate(38 192 123.5)"><rect x="186" y="114" width="56" height="19" rx="9.5" fill="' + s.color + '" stroke="#22304A" stroke-width="3.5"/><circle cx="241" cy="123.5" r="10.5" fill="' + skin + '" stroke="#22304A" stroke-width="3.5"/></g></g>'
+      /* the activity prop, held at the right hand */
+      + '<g transform="translate(196 118) scale(0.82)">' + heroPropArt(a.prop) + '</g>'
+      /* THE shield — centerpiece of the chest, art reused as built */
+      + '<g transform="translate(18 -51.2) scale(0.88)">' + heroShield(s) + '</g>'
+      /* head: ears, face, hair, mask, face features */
+      + '<g class="h-head">'
+      + '<circle cx="117" cy="72" r="7" fill="' + skin + '" stroke="#22304A" stroke-width="3"/>'
+      + '<circle cx="183" cy="72" r="7" fill="' + skin + '" stroke="#22304A" stroke-width="3"/>'
+      + '<circle cx="150" cy="70" r="34" fill="' + skin + '" stroke="#22304A" stroke-width="4.5"/>'
+      + hair.front
+      + '<g class="h-mask"><rect x="113" y="55" width="74" height="21" rx="10.5" fill="' + s.color + '" stroke="#22304A" stroke-width="3.5"/>'
+      + '<ellipse cx="136" cy="65.5" rx="7" ry="5.5" fill="#fff"/><ellipse cx="164" cy="65.5" rx="7" ry="5.5" fill="#fff"/>'
+      + '<circle cx="136" cy="66" r="2.8" fill="#22304A"/><circle cx="164" cy="66" r="2.8" fill="#22304A"/>'
+      + '<circle cx="137.2" cy="64.8" r="1" fill="#fff"/><circle cx="165.2" cy="64.8" r="1" fill="#fff"/>'
+      + hair.lashes
+      + '</g>'
+      + '<path d="M148 80q2.5 3 5 0" fill="none" stroke="#22304A" stroke-width="3" stroke-linecap="round"/>'
+      + '<path d="M137 86q13 11 26 0" fill="none" stroke="#22304A" stroke-width="4.5" stroke-linecap="round"/>'
+      + '<circle cx="125" cy="84" r="6" fill="#F06595" opacity="' + hair.cheek + '"/><circle cx="175" cy="84" r="6" fill="#F06595" opacity="' + hair.cheek + '"/>'
+      + '</g>'
+      /* the dessert, worn as a hat on the head */
+      + '<g transform="translate(110 0) scale(0.82)">' + heroDessertArt(d.id) + '</g>'
       + '<path class="h-spark" d="M36 100l3 7.5L46.5 110 39 113.5 36 121l-3-7.5L25.5 110 33 106.5z" fill="#FFC531"/>'
       + '<path class="h-spark two" d="M262 92l2.4 6 6 2.4-6 2.4-2.4 6-2.4-6-6-2.4 6-2.4z" fill="#FFC531"/>'
       + '</g>'
@@ -2290,7 +2359,7 @@
   (function initHero() {
     var gS = $("hero-strengths"), gD = $("hero-desserts"), gA = $("hero-activities");
     if (!gS || !gD || !gA) return;
-    var picks = { s: null, d: null, a: null };
+    var picks = { name: "", gender: null, s: null, d: null, a: null };
     var missionText = "";
     function dots(n) {
       document.querySelectorAll(".hero-dot").forEach(function (el) {
@@ -2300,7 +2369,7 @@
       });
     }
     function show(id) {
-      ["hero-step-1", "hero-step-2", "hero-step-3", "hero-result"].forEach(function (x) {
+      ["hero-step-1", "hero-step-2", "hero-step-3", "hero-step-4", "hero-result"].forEach(function (x) {
         $(x).classList.toggle("hidden", x !== id);
       });
     }
@@ -2325,9 +2394,54 @@
         el.appendChild(b);
       });
     }
-    fillChoices(gS, HERO_STRENGTHS, "s", function () { go(2); });
-    fillChoices(gD, HERO_DESSERTS, "d", function () { go(3); });
+    fillChoices(gS, HERO_STRENGTHS, "s", function () { go(3); });
+    fillChoices(gD, HERO_DESSERTS, "d", function () { go(4); });
     fillChoices(gA, HERO_ACTIVITIES, "a", finish);
+    /* --- Step 1 (Bill, Dec 29 3:00 PM): the hero's name + Boy/Girl.
+       The name is OPTIONAL, typed into one box, and treated exactly
+       like every typed word on this site: the RAW text passes the
+       isCleanWord guard on every keystroke (a curse is cleared the
+       moment it is typed, with the same kid-voice message), and the
+       cleaned name — letters and spaces only, first name length —
+       lives in page memory only. Boy/Girl is a tap pick that only
+       switches the hairstyle in heroHair(). */
+    var nameInput = $("hero-name-input");
+    if (nameInput) nameInput.addEventListener("input", function (e) {
+      if (!isCleanWord(e.target.value)) {
+        e.target.value = "";
+        picks.name = "";
+        if (FX) FX.toast("🚫 " + NOT_A_P1_WORD);
+        if (S) S.tryAgain();
+      }
+    });
+    var gG = $("hero-genders");
+    if (gG) gG.querySelectorAll(".choice").forEach(function (b) {
+      b.addEventListener("click", function () {
+        picks.gender = b.getAttribute("data-gender");
+        gG.querySelectorAll(".choice").forEach(function (x) { x.classList.remove("sel"); });
+        b.classList.add("sel");
+        if (S) S.pop();
+      });
+    });
+    var nextBtn = $("hero-next");
+    if (nextBtn) nextBtn.addEventListener("click", function () {
+      var raw = nameInput ? nameInput.value : "";
+      if (raw.trim() && !isCleanWord(raw)) {
+        nameInput.value = "";
+        picks.name = "";
+        if (FX) FX.toast("🚫 " + NOT_A_P1_WORD);
+        if (S) S.tryAgain();
+        return;
+      }
+      if (!picks.gender) {
+        if (FX) FX.toast("Tap Boy Hero or Girl Hero first! 👦👧");
+        if (S) S.tryAgain();
+        return;
+      }
+      picks.name = raw.replace(/[^A-Za-z ]/g, "").replace(/\s+/g, " ").trim().slice(0, 14).trim();
+      if (S) S.pop();
+      go(2);
+    });
     function celebrate() {
       var f = $("hero-figure");
       if (!f) return;
@@ -2340,9 +2454,13 @@
       var s = picks.s, d = picks.d, a = picks.a;
       if (!s || !d || !a) return;
       var t = s.templates[Math.floor(Math.random() * s.templates.length)];
-      missionText = t.split("{name}").join(s.name).split("{snack}").join(d.snack).split("{act}").join(a.act) + " " + HERO_CLOSING;
-      $("hero-figure").innerHTML = heroSVG(s, d, a);
-      $("hero-name").textContent = s.name;
+      /* A named hero opens the mission with their own name in front
+         of the Captain title ("I am Mia, Captain Kindness! ...");
+         a skipped name keeps the classic Captain-only opening. */
+      var who = picks.name ? picks.name + ", " + s.name : s.name;
+      missionText = t.split("{name}").join(who).split("{snack}").join(d.snack).split("{act}").join(a.act) + " " + HERO_CLOSING;
+      $("hero-figure").innerHTML = heroSVG(s, d, a, picks.gender || "boy");
+      $("hero-name").textContent = picks.name ? "Meet " + picks.name + "!" : s.name;
       var pill = $("hero-power");
       pill.textContent = "⚡ Superpower: " + s.word;
       pill.style.background = s.color;
@@ -2350,7 +2468,7 @@
       $("hero-card").style.borderColor = s.color;
       $("hero-mission").textContent = missionText;
       show("hero-result");
-      dots(4);
+      dots(5);
       scrollTop();
       var fig = $("hero-figure");
       fig.classList.remove("enter");
@@ -2377,7 +2495,8 @@
     }
     var again = $("hero-again");
     if (again) again.addEventListener("click", function () {
-      picks = { s: null, d: null, a: null };
+      picks = { name: "", gender: null, s: null, d: null, a: null };
+      if (nameInput) nameInput.value = "";
       missionText = "";
       $("hero-figure").classList.remove("enter", "cheering");
       document.querySelectorAll(".hero-choices .choice").forEach(function (x) { x.classList.remove("sel"); });

@@ -648,6 +648,9 @@ footer.site img{width:110px; margin:0 auto 6px;}
 .hero-step{animation:hero-in .35s ease;}
 @keyframes hero-in{from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:none;}}
 .hero-choices .choice .big-emoji{font-size:2.7rem;}
+/* step 1 name box: same .wordbox as Build-a-Sign, but a hero NAME is
+   shown as typed (no all-caps) and centered like the rest of the step */
+.hero-name-input{text-transform:none; text-align:center;}
 .choice.sel{background:#FFF3BF; border-color:var(--yellow-dark); box-shadow:0 0 0 3px var(--yellow);}
 .hero-card{
   background:var(--cream); border:4px solid var(--ink); border-radius:26px;
