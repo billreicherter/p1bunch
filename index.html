@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The P1 Bunch — Watch, Play & Sing Along!</title>
+<meta name="description" content="The P1 Bunch: Uno, Codey, Sam, Liza, Rocco, Valentina & Patches fix sign problems and learn something new every day. Watch episodes, play games, and sing the jingle!">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/crew-circle.png">
+</head>
+<body>
+<header class="site">
+  <div class="header-in">
+    <a class="brand" href="index.html"><img src="assets/logo.png" alt="The P1 Bunch logo"><span class="brand-name">The <span class="p1">P1</span> Bunch</span></a>
+    <nav class="main" aria-label="Main">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="watch.html">Watch</a>
+      <a href="play.html">Play</a>
+      <a href="crew.html">Meet the Crew</a>
+      <a href="cards.html">Kindness Cards</a>
+      <a href="parents.html">Parents</a>
+    </nav>
+    <div class="header-tools">
+      <button class="tool-btn sound sound-toggle" type="button" aria-label="Turn sound on or off">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.4 5.6a9 9 0 0 1 0 12.8"/></svg>
+        <span class="sound-label">Sound: ON</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- HERO -->
+  <div class="hero">
+    <img class="hero-art" src="assets/crew-banner.png" alt="The whole P1 Bunch crew smiling together">
+    <div class="hero-body">
+      <img class="promise-logo" src="assets/logo-promise.png" alt="The P1 Bunch — our promise: we have fun, we learn something new, and we leave every place better than we found it">
+      <h1>Hi! We're the P1 Bunch!</h1>
+      <p class="lede">Six friends and one very good dog. When a shop's sign has a problem, the Bunch rolls to the rescue — and learns something new every single time.</p>
+      <div class="btn-row">
+        <a class="btn red big" href="watch.html">▶ Watch</a>
+        <a class="btn green big" href="play.html">🎮 Play</a>
+        <a class="btn blue big" href="crew.html">👋 Meet the Crew</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- JINGLE KARAOKE -->
+  <section class="block">
+    <div class="card jingle">
+      <h2 class="center">🎶 Sing the P1 Bunch Jingle!</h2>
+      <p class="center">Press the big button and sing along — the words light up as the song goes. Follow the bouncing ball!</p>
+      <div class="jingle-lines" id="jingle-lines">
+        <div id="jingle-ball"></div>
+        <div class="jingle-line"><span class="w">P1</span> <span class="w">Bunch,</span> <span class="w">we're</span> <span class="w">on</span> <span class="w">the</span> <span class="w">ball!</span></div>
+        <div class="jingle-line"><span class="w">Big</span> <span class="w">signs,</span> <span class="w">small</span> <span class="w">signs,</span> <span class="w">we</span> <span class="w">make</span> <span class="w">'em</span> <span class="w">all!</span></div>
+        <div class="jingle-line"><span class="w">Ring-ring!</span> <span class="w">Who</span> <span class="w">you</span> <span class="w">gonna</span> <span class="w">call?</span></div>
+        <div class="jingle-line"><span class="w">P1</span> <span class="w">Bunch!</span> <span class="w">One</span> <span class="w">call</span> <span class="w">handles</span> <span class="w">it</span> <span class="w">all!</span></div>
+      </div>
+      <div class="btn-row">
+        <button class="btn yellow big" id="jingle-play" type="button">▶ Sing Along!</button>
+      </div>
+      <p class="center note-small">Psst — our singer is recording the real song right now. This practice melody helps you learn the words so you're ready to sing it loud!</p>
+    </div>
+  </section>
+
+  <!-- PLAY TEASER -->
+  <section class="block">
+    <h2 class="center">Come Play With the Crew!</h2>
+    <div class="grid c3">
+      <div class="card center">
+        <div class="big-emoji">📞</div>
+        <h3>Ring-Ring Missions</h3>
+        <p>The phone is ringing! Answer it and help the crew solve sign problems.</p>
+        <a class="btn red" href="play.html">Answer the Phone</a>
+      </div>
+      <div class="card center">
+        <div class="big-emoji">🪧</div>
+        <h3>Build-a-Sign</h3>
+        <p>Pick a shape, pick your colors, write your words — then hang your sign on the shop!</p>
+        <a class="btn blue" href="build.html">Build My Sign</a>
+      </div>
+      <div class="card center">
+        <div class="big-emoji">🖍️</div>
+        <h3>Coloring Pages</h3>
+        <p>Color the crew's truck and shop right on the screen — or print a page for your crayons.</p>
+        <a class="btn purple" href="coloring.html">Start Coloring</a>
+      </div>
+    </div>
+    <p class="center" style="margin-top:16px;">Every game you finish earns a <strong>badge</strong> for your backpack. Tap the backpack button to see your collection!</p>
+  </section>
+
+  <!-- WATCH TEASER -->
+  <section class="block">
+    <h2 class="center">New Episodes to Watch</h2>
+    <div class="grid c3">
+      <a class="card ep-card" href="https://www.youtube.com/@TheP1Bunch" target="_blank" rel="noopener">
+        <img src="assets/ep01.png" alt="Episode 1 — The Sign Nobody Could Read">
+        <h3>Ep. 1 · The Sign Nobody Could Read</h3>
+        <div class="watch-tag">▶ Watch on YouTube</div>
+      </a>
+      <a class="card ep-card" href="https://www.youtube.com/@TheP1Bunch" target="_blank" rel="noopener">
+        <img src="assets/ep05.png" alt="Episode 5 — The Tippy Sign">
+        <h3>Ep. 5 · The Tippy Sign</h3>
+        <div class="watch-tag">▶ Watch on YouTube</div>
+      </a>
+      <a class="card ep-card" href="https://www.youtube.com/@TheP1Bunch" target="_blank" rel="noopener">
+        <img src="assets/ep06.png" alt="Episode 6 — The Missing Letter">
+        <h3>Ep. 6 · The Missing Letter</h3>
+        <div class="watch-tag">▶ Watch on YouTube</div>
+      </a>
+    </div>
+    <div class="btn-row"><a class="btn red" href="watch.html">See All 12 Episodes</a></div>
+  </section>
+
+  <!-- KINDNESS TEASER -->
+  <section class="block">
+    <div class="card center" style="background:#FFF3D6; border-color:var(--yellow-dark);">
+      <div class="big-emoji">💛</div>
+      <h2>Make a Card, Make Somebody's Day</h2>
+      <p style="max-width:620px; margin:0 auto;">The Bunch makes <strong>Encouragement Cards</strong> for people who are having a stormy day — and you can make one too! Color it, write something kind, and mail it in. Grown-ups, all the how-to details are on the cards page.</p>
+      <div class="btn-row"><a class="btn yellow" href="cards.html">Make a Kindness Card</a></div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <img src="assets/logo.png" alt="The P1 Bunch logo">
+  <p class="promise-line">"We have fun, we learn something new, and we leave every place better than we found it!"</p>
+  <p>© 2026 The P1 Bunch · <a href="parents.html">Parents Corner</a></p>
+  <p class="note-small" style="color:#B9C6DE;">Grown-ups: The P1 Bunch is made by <a href="https://priority1sign.com" target="_blank" rel="noopener">Priority One Signs</a></p>
+</footer>
+
+<button id="backpack-btn" type="button" aria-label="Open my badge backpack">
+  <svg viewBox="0 0 48 48" fill="none" stroke="#22304A" stroke-width="3" stroke-linejoin="round"><path d="M14 16V13a10 10 0 0 1 20 0v3" stroke-linecap="round"/><path d="M10 16h28l-2 24a4 4 0 0 1-4 4H16a4 4 0 0 1-4-4z" fill="#FFC531"/><rect x="17" y="24" width="14" height="11" rx="3" fill="#E63329"/></svg>
+  <span id="backpack-count">0/5</span>
+</button>
+<div id="backpack-panel" role="dialog" aria-label="My badge backpack">
+  <h3 style="margin-top:0;">🎒 My Backpack</h3>
+  <div id="backpack-list"></div>
+  <p class="note-small">Your badges live right here on this device — nowhere else. No account, no sign-up, just your collection.</p>
+  <button class="btn blue" type="button" onclick="document.getElementById('backpack-panel').classList.remove('open')">Close</button>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/site.js"></script>
+<script src="assets/games.js"></script>
+</body>
+</html>

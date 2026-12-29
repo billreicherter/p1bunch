@@ -1,0 +1,406 @@
+/* ============ THE P1 BUNCH — games & interactive engines ============
+   Karaoke jingle player, Ring-Ring missions, Build-a-Sign,
+   Memory Match, Word Search, Tap-to-Fill Coloring.
+   Vanilla JS. Everything runs on the family's device. */
+(function () {
+  "use strict";
+  var S = window.P1Sound, FX = window.P1FX, Badges = window.P1Badges;
+  function $(id) { return document.getElementById(id); }
+  function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+
+  /* ================= ICON SET (simple original line icons) ================= */
+  var IC = {
+    bulb: '<svg viewBox="0 0 48 48" fill="none" stroke="#22304A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="20" r="10" fill="#FFC531"/><path d="M20 36h8M20 41h8M24 30v3M10 8l3 3M38 8l-3 3M5 20h5M38 20h5"/></svg>',
+    ladder: '<svg viewBox="0 0 48 48" fill="none" stroke="#22304A" stroke-width="3" stroke-linecap="round"><path d="M16 5v38M32 5v38M16 14h16M16 24h16M16 34h16"/></svg>',
+    signarrow: '<svg viewBox="0 0 48 48" fill="none" stroke="#22304A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 44V18" /><path d="M8 8h24l6 5-6 5H8z" fill="#2D9CDB"/></svg>',
+    printer: '<svg viewBox="0 0 48 48" fill="none" stroke="#22304A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M14 16V6h20v10" /><rect x="8" y="16" width="32" height="14" rx="3" fill="#F06595"/><rect x="14" y="26" width="20" height="12" fill="#fff"/><path d="M18 32h12"/></svg>',
+    phone: '<svg viewBox="0 0 48 48" fill="none" stroke="#22304A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M10 8h8l3 10-5 4a24 24 0 0 0 10 10l4-5 10 3v8c0 2-2 4-4 4C20 42 6 28 6 12c0-2 2-4 4-4z" fill="#37B24D"/></svg>',
+    mega: '<svg viewBox="0 0 48 48" fill="none" stroke="#22304A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 20v8h6l16 9V11L14 20H8z" fill="#E63329"/><path d="M18 30v8M36 17c3 3 3 11 0 14M41 13c5 6 5 16 0 22"/></svg>',
+    truck: '<svg viewBox="0 0 48 48" fill="none" stroke="#22304A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h24v20H4z" fill="#2D9CDB"/><path d="M28 20h9l7 7v5H28z" fill="#FFC531"/><circle cx="12" cy="34" r="4" fill="#fff"/><circle cx="34" cy="34" r="4" fill="#fff"/></svg>',
+    wrench: '<svg viewBox="0 0 48 48" fill="none" stroke="#22304A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M30 6a9 9 0 1 0 9 12L24 33a4 4 0 0 1-6-6l6-6A9 9 0 0 0 30 6z" fill="#98A2B8"/></svg>',
+    star: '<svg viewBox="0 0 48 48"><path d="M24 4l5.6 12.4 13.4 1.3-10 9 2.8 13.2L24 33.2l-11.8 6.7L15 26.7 5 17.7l13.4-1.3z" fill="#FFC531" stroke="#22304A" stroke-width="2.6" stroke-linejoin="round"/></svg>',
+    icecream: '<svg viewBox="0 0 48 48" fill="none" stroke="#22304A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="16" r="9" fill="#F06595"/><path d="M16 22l8 20 8-20" fill="#FFC531"/></svg>',
+    moon: '<svg viewBox="0 0 48 48" fill="none" stroke="#22304A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M36 30A15 15 0 1 1 18 12a12 12 0 0 0 18 18z" fill="#845EF7"/></svg>',
+    lock: '<svg viewBox="0 0 48 48" fill="none" stroke="#22304A" stroke-width="3" stroke-linecap="round"><rect x="12" y="20" width="24" height="18" rx="3" fill="#98A2B8"/><path d="M17 20v-5a7 7 0 0 1 14 0v5"/><circle cx="24" cy="29" r="3" fill="#22304A"/></svg>',
+    blanket: '<svg viewBox="0 0 48 48" fill="none" stroke="#22304A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 14c6-4 10 3 16 0s10 3 16 0v20c-6 4-10-3-16 0s-10-3-16 0z" fill="#2D9CDB"/></svg>',
+    crayon: '<svg viewBox="0 0 48 48" fill="none" stroke="#22304A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M30 6l12 12-20 20H10V26z" fill="#37B24D"/><path d="M26 10l12 12M10 32h8"/></svg>',
+    calendar: '<svg viewBox="0 0 48 48" fill="none" stroke="#22304A" stroke-width="3" stroke-linecap="round"><rect x="8" y="10" width="32" height="30" rx="4" fill="#fff"/><path d="M8 19h32M16 6v8M32 6v8"/><path d="M15 27l5 5 10-10" stroke="#37B24D"/></svg>',
+    wind: '<svg viewBox="0 0 48 48" fill="none" stroke="#22304A" stroke-width="3" stroke-linecap="round"><path d="M6 18h22a6 6 0 1 0-6-6M4 27h28a6 6 0 1 1-6 6"/></svg>'
+  };
+
+  /* ================= KARAOKE JINGLE =================
+     PLACEHOLDER MELODY: a cheerful WebAudio tune carries the karaoke
+     until the approved sung recording is delivered. When it lands,
+     set JINGLE_AUDIO to its file path and the player will use the
+     recording while the same line/word highlighting keeps time. */
+  var JINGLE_AUDIO = ""; // e.g. "assets/jingle-final.mp3" — not yet delivered
+  (function initJingle() {
+    var box = $("jingle-lines"); if (!box) return;
+    var LINES = [
+      { words: ["P1", "Bunch,", "we're", "on", "the", "ball!"], notes: [523, 523, 587, 659, 587, 784] },
+      { words: ["Big", "signs,", "small", "signs,", "we", "make", "'em", "all!"], notes: [523, 659, 587, 523, 587, 659, 587, 784] },
+      { words: ["Ring-ring!", "Who", "you", "gonna", "call?"], notes: [880, 784, 659, 587, 523] },
+      { words: ["P1", "Bunch!", "One", "call", "handles", "it", "all!"], notes: [523, 659, 587, 523, 587, 659, 784] }
+    ];
+    var WORD_T = 0.44, LAST_T = 0.85, GAP = 0.4;
+    var lineEls = box.querySelectorAll(".jingle-line");
+    var ball = $("jingle-ball"), playBtn = $("jingle-play"), timers = [], playing = false, audioEl = null;
+
+    function clearState() {
+      timers.forEach(clearTimeout); timers = [];
+      lineEls.forEach(function (l) { l.classList.remove("active"); l.querySelectorAll(".w").forEach(function (w) { w.classList.remove("sung"); }); });
+      ball.classList.remove("bouncing"); playing = false;
+      playBtn.textContent = "▶ Sing Along!";
+      if (audioEl) { audioEl.pause(); audioEl.currentTime = 0; }
+    }
+    function moveBall(wordEl, lineEl) {
+      var bw = wordEl.offsetLeft + wordEl.offsetWidth / 2 - 11;
+      ball.style.left = bw + "px";
+      ball.style.top = (lineEl.offsetTop - 24) + "px";
+    }
+    function play() {
+      if (playing) { clearState(); return; }
+      clearState(); playing = true; playBtn.textContent = "⏸ Stop";
+      ball.classList.add("bouncing");
+      if (JINGLE_AUDIO) {
+        audioEl = audioEl || new Audio(JINGLE_AUDIO);
+        audioEl.play();
+      }
+      var t = 0.15;
+      LINES.forEach(function (line, li) {
+        var lineEl = lineEls[li];
+        line.words.forEach(function (w, wi) {
+          var wordEl = lineEl.querySelectorAll(".w")[wi];
+          var dur = (wi === line.words.length - 1) ? LAST_T : WORD_T;
+          timers.push(setTimeout((function (le, we, f) {
+            return function () {
+              lineEls.forEach(function (l) { l.classList.remove("active"); });
+              le.classList.add("active"); we.classList.add("sung");
+              moveBall(we, le);
+              if (!JINGLE_AUDIO && S) S.tone(f, 0, dur * 0.92, "triangle", 0.16);
+            };
+          })(lineEl, wordEl, line.notes[wi]), t * 1000));
+          t += dur;
+        });
+        t += GAP;
+      });
+      timers.push(setTimeout(function () {
+        clearState();
+        if (S) S.cheer();
+        FX.toast("Great singing! Sing it again, superstar!");
+      }, t * 1000));
+    }
+    playBtn.addEventListener("click", play);
+  })();
+
+  /* ================= RING-RING MISSIONS ================= */
+  (function initMissions() {
+    var stage = $("mission-stage"); if (!stage) return;
+    var MISSIONS = [
+      { who: "Sam", img: "assets/crew-sam.png", problem: "Help! The Scoop Shop's sign went DARK. Nobody can see it's open!",
+        choices: [ { t: "Put in new light bulbs", ic: "bulb", ok: true }, { t: "Serve more ice cream", ic: "icecream" }, { t: "Wait for tomorrow", ic: "moon" } ],
+        win: "Sam says: “Bulbs in, sign shining — the Scoop Shop is OPEN!”" },
+      { who: "Uno", img: "assets/crew-uno.png", problem: "Oh no! The wind blew Bibi's Bakery sign right down!",
+        choices: [ { t: "Hang it back up, strong and safe", ic: "ladder", ok: true }, { t: "Blow the wind back", ic: "wind" }, { t: "Cover it with a blanket", ic: "blanket" } ],
+        win: "Uno says: “Hung it strong, checked it twice — Bibi's is back!”" },
+      { who: "Codey", img: "assets/crew-codey.png", problem: "Tilly's Toy Shop is hiding — nobody can find it!",
+        choices: [ { t: "A big sign with an arrow", ic: "signarrow", ok: true }, { t: "Shout really, really loud", ic: "mega" }, { t: "Keep it a secret", ic: "lock" } ],
+        win: "Codey says: “Plan it first — now everybody can find Tilly's!”" },
+      { who: "Valentina", img: "assets/crew-valentina.png", problem: "The Happy Pup opens TOMORROW — but its sign is totally blank!",
+        choices: [ { t: "Print bright, happy letters", ic: "printer", ok: true }, { t: "Leave it blank and hope", ic: "moon" }, { t: "Draw on the wall", ic: "crayon" } ],
+        win: "Valentina says: “Colors exact, letters bright — the Pup opens in style!”" },
+      { who: "Liza", img: "assets/crew-liza.png", problem: "TWO shops need help at the very same time! What does the crew do?",
+        choices: [ { t: "Make a plan and call the whole crew", ic: "calendar", ok: true }, { t: "Try to do it all alone", ic: "wrench" }, { t: "Take a little nap first", ic: "moon" } ],
+        win: "Liza says: “One call — and the whole crew handled it together!”" },
+      { who: "Rocco", img: "assets/crew-rocco.png", problem: "Mr. Scoop is sad. He thinks nobody will come to his shop.",
+        choices: [ { t: "Tell the whole street the good news", ic: "mega", ok: true }, { t: "Don't tell anybody", ic: "lock" }, { t: "Hide the shop", ic: "blanket" } ],
+        win: "Rocco says: “We told the street — and EVERYBODY came!”" }
+    ];
+    var order = shuffle(MISSIONS.slice()), idx = 0, solved = {};
+    var phoneArea = $("phone-area"), missionArea = $("mission-area"), starRow = $("mission-stars");
+
+    function drawStars() {
+      starRow.innerHTML = MISSIONS.map(function (m) {
+        return '<span class="' + (solved[m.who] ? "" : "slot-off") + '">' + IC.star + "</span>";
+      }).join("");
+    }
+    function ringPhone() {
+      missionArea.classList.add("hidden");
+      phoneArea.classList.remove("hidden");
+      var ph = $("phone-svg");
+      ph.classList.add("ringing");
+      if (S) S.ring(2);
+      $("phone-status").textContent = "Ring-ring! The phone is ringing — tap ANSWER!";
+    }
+    function showMission() {
+      var m = order[idx % order.length];
+      $("phone-svg").classList.remove("ringing");
+      phoneArea.classList.add("hidden");
+      missionArea.classList.remove("hidden");
+      $("mission-img").src = m.img;
+      $("mission-who").textContent = m.who + " has a problem!";
+      $("mission-problem").textContent = m.problem;
+      $("mission-win").classList.add("hidden");
+      var grid = $("mission-choices");
+      grid.innerHTML = "";
+      shuffle(m.choices.slice()).forEach(function (c) {
+        var b = document.createElement("button");
+        b.className = "choice"; b.type = "button";
+        b.innerHTML = IC[c.ic] + "<span>" + c.t + "</span>";
+        b.addEventListener("click", function () {
+          if (c.ok) {
+            b.classList.add("right");
+            grid.querySelectorAll(".choice").forEach(function (x) { x.disabled = true; });
+            solved[m.who] = true; drawStars();
+            var win = $("mission-win");
+            win.textContent = m.win; win.classList.remove("hidden");
+            if (S) S.cheer();
+            FX.confetti();
+            var doneCount = Object.keys(solved).length;
+            if (doneCount >= MISSIONS.length) {
+              setTimeout(function () { Badges.award("mission"); }, 700);
+              $("mission-next").textContent = "Play Again!";
+            } else {
+              $("mission-next").textContent = "Next Mission! (" + doneCount + " of " + MISSIONS.length + " solved)";
+            }
+            $("mission-next").classList.remove("hidden");
+          } else {
+            b.classList.add("wrong");
+            if (S) S.tryAgain();
+            setTimeout(function () { b.classList.remove("wrong"); }, 550);
+            $("mission-win").textContent = "Good thinking, crew member — try another way!";
+            $("mission-win").classList.remove("hidden");
+          }
+        });
+        grid.appendChild(b);
+      });
+    }
+    $("phone-answer").addEventListener("click", function () { if (S) S.pop(); showMission(); });
+    $("mission-next").addEventListener("click", function () {
+      idx++;
+      if (idx >= order.length) { order = shuffle(MISSIONS.slice()); idx = 0; }
+      ringPhone();
+    });
+    drawStars();
+    ringPhone();
+  })();
+
+  /* ================= BUILD-A-SIGN ================= */
+  (function initBuild() {
+    var svg = $("build-svg"); if (!svg) return;
+    var state = { shape: "rect", signColor: "#E63329", letterColor: "#FFFFFF", word: "OPEN" };
+    var shapes = { rect: $("shape-rect"), round: $("shape-round"), circle: $("shape-circle"), oval: $("shape-oval"), star: $("shape-star") };
+    var textEl = $("sign-text");
+    function render() {
+      Object.keys(shapes).forEach(function (k) { shapes[k].style.display = (k === state.shape) ? "" : "none"; });
+      shapes[state.shape].setAttribute("fill", state.signColor);
+      textEl.setAttribute("fill", state.letterColor);
+      var w = state.word || "OPEN";
+      textEl.textContent = w;
+      var size = Math.min(64, Math.floor(300 / Math.max(3, w.length * 0.58)));
+      textEl.setAttribute("font-size", size);
+    }
+    document.querySelectorAll("[data-shape]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        document.querySelectorAll("[data-shape]").forEach(function (x) { x.classList.remove("sel"); });
+        b.classList.add("sel"); state.shape = b.getAttribute("data-shape");
+        if (S) S.pop(); render();
+      });
+    });
+    document.querySelectorAll("[data-sign-color]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        document.querySelectorAll("[data-sign-color]").forEach(function (x) { x.classList.remove("sel"); });
+        b.classList.add("sel"); state.signColor = b.getAttribute("data-sign-color");
+        if (S) S.pop(); render();
+      });
+    });
+    document.querySelectorAll("[data-letter-color]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        document.querySelectorAll("[data-letter-color]").forEach(function (x) { x.classList.remove("sel"); });
+        b.classList.add("sel"); state.letterColor = b.getAttribute("data-letter-color");
+        if (S) S.pop(); render();
+      });
+    });
+    document.querySelectorAll("[data-word]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        state.word = b.getAttribute("data-word");
+        $("word-input").value = "";
+        if (S) S.ding(); render();
+      });
+    });
+    $("word-input").addEventListener("input", function (e) {
+      state.word = e.target.value.toUpperCase().slice(0, 10) || "OPEN"; render();
+    });
+    $("hang-sign").addEventListener("click", function () {
+      var sign = $("sign-group");
+      sign.animate([
+        { transform: "translateY(-46px)", opacity: 0.3 },
+        { transform: "translateY(0)", opacity: 1 }
+      ], { duration: 650, easing: "cubic-bezier(.2,.8,.3,1.2)" });
+      if (S) S.cheer();
+      Badges.award("builder");
+    });
+    render();
+  })();
+
+  /* ================= MEMORY MATCH ================= */
+  (function initMemory() {
+    var grid = $("memory-grid"); if (!grid) return;
+    var ICONS = ["truck", "signarrow", "bulb", "wrench", "phone", "star"];
+    var first = null, lock = false, matched = 0;
+    function build() {
+      grid.innerHTML = ""; first = null; lock = false; matched = 0;
+      shuffle(ICONS.concat(ICONS)).forEach(function (ic) {
+        var card = document.createElement("button");
+        card.type = "button"; card.className = "mcard"; card.setAttribute("data-icon", ic);
+        card.setAttribute("aria-label", "Memory card");
+        card.innerHTML = '<div class="inner"><div class="face back">' + IC.star + '</div><div class="face front">' + IC[ic] + "</div></div>";
+        card.addEventListener("click", function () {
+          if (lock || card.classList.contains("flip")) return;
+          card.classList.add("flip");
+          if (S) S.pop();
+          if (!first) { first = card; return; }
+          if (first.getAttribute("data-icon") === ic) {
+            first.classList.add("matched"); card.classList.add("matched");
+            first = null; matched++;
+            if (S) S.ding();
+            if (matched === ICONS.length) setTimeout(function () { Badges.award("memory"); }, 500);
+          } else {
+            lock = true;
+            var a = first; first = null;
+            setTimeout(function () { a.classList.remove("flip"); card.classList.remove("flip"); lock = false; }, 850);
+          }
+        });
+        grid.appendChild(card);
+      });
+    }
+    $("memory-again").addEventListener("click", build);
+    build();
+  })();
+
+  /* ================= WORD SEARCH ================= */
+  (function initWords() {
+    var gridEl = $("ws-grid"); if (!gridEl) return;
+    var WORDS = ["SIGN", "CREW", "BUILD", "SAFETY", "TEAM", "HELP"];
+    var N = 10, cells = [], placed = {}, startCell = null, foundCount = 0;
+    var FILL = "ABCDEFGHIKLMNOPRSTUWY";
+    function rc(r, c) { return cells[r * N + c]; }
+    function build() {
+      var letters = [];
+      for (var i = 0; i < N * N; i++) letters.push(null);
+      placed = {}; foundCount = 0; startCell = null;
+      WORDS.forEach(function (w) {
+        var tries = 0;
+        while (tries++ < 300) {
+          var horiz = Math.random() < 0.5, rev = Math.random() < 0.5;
+          var word = rev ? w.split("").reverse().join("") : w;
+          var r = Math.floor(Math.random() * N), c = Math.floor(Math.random() * N);
+          var dr = horiz ? 0 : 1, dc = horiz ? 1 : 0;
+          var er = r + dr * (w.length - 1), ec = c + dc * (w.length - 1);
+          if (er >= N || ec >= N) continue;
+          var ok = true;
+          for (var k = 0; k < w.length; k++) {
+            var cur = letters[(r + dr * k) * N + (c + dc * k)];
+            if (cur && cur !== word[k]) { ok = false; break; }
+          }
+          if (!ok) continue;
+          var coords = [];
+          for (var k2 = 0; k2 < w.length; k2++) {
+            var rr = r + dr * k2, cc = c + dc * k2;
+            letters[rr * N + cc] = word[k2]; coords.push([rr, cc]);
+          }
+          placed[w] = coords; break;
+        }
+      });
+      gridEl.innerHTML = ""; cells = [];
+      for (var r2 = 0; r2 < N; r2++) for (var c2 = 0; c2 < N; c2++) {
+        var ch = letters[r2 * N + c2] || FILL[Math.floor(Math.random() * FILL.length)];
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "ws-cell"; b.textContent = ch;
+        b.setAttribute("data-r", r2); b.setAttribute("data-c", c2);
+        b.addEventListener("click", onTap);
+        gridEl.appendChild(b); cells.push(b);
+      }
+      document.querySelectorAll(".ws-words li").forEach(function (li) { li.classList.remove("done"); });
+      $("ws-status").textContent = "Find all 6 words! Tap the FIRST letter, then the LAST letter of a word.";
+    }
+    function clearSel() {
+      cells.forEach(function (x) { x.classList.remove("start", "path"); });
+      startCell = null;
+    }
+    function onTap(e) {
+      var cell = e.currentTarget;
+      if (cell.classList.contains("found")) return;
+      if (!startCell) {
+        startCell = cell; cell.classList.add("start");
+        if (S) S.pop(); return;
+      }
+      var r1 = +startCell.getAttribute("data-r"), c1 = +startCell.getAttribute("data-c");
+      var r2 = +cell.getAttribute("data-r"), c2 = +cell.getAttribute("data-c");
+      var seg = [];
+      if (r1 === r2) { var s = Math.min(c1, c2); for (var c = s; c <= Math.max(c1, c2); c++) seg.push(rc(r1, c)); }
+      else if (c1 === c2) { var s2 = Math.min(r1, r2); for (var r = s2; r <= Math.max(r1, r2); r++) seg.push(rc(r, c1)); }
+      var str = seg.map(function (x) { return x.textContent; }).join("");
+      var strR = str.split("").reverse().join("");
+      var hit = WORDS.indexOf(str) >= 0 ? str : (WORDS.indexOf(strR) >= 0 ? strR : null);
+      if (hit && placed[hit]) {
+        seg.forEach(function (x) { x.classList.add("found"); x.classList.remove("start", "path"); });
+        var li = document.querySelector('.ws-words li[data-word="' + hit + '"]');
+        if (li) li.classList.add("done");
+        delete placed[hit]; foundCount++;
+        if (S) S.ding();
+        if (foundCount >= WORDS.length) {
+          $("ws-status").textContent = "You found every word! Amazing, Word Finder!";
+          setTimeout(function () { Badges.award("words"); }, 400);
+        } else {
+          $("ws-status").textContent = "You found " + hit + "! " + (WORDS.length - foundCount) + " to go!";
+        }
+      } else {
+        if (S) S.tryAgain();
+        $("ws-status").textContent = "Not that one — keep looking, crew!";
+      }
+      clearSel();
+    }
+    $("ws-again").addEventListener("click", build);
+    build();
+  })();
+
+  /* ================= TAP-TO-FILL COLORING ================= */
+  (function initColoring() {
+    var stage = $("coloring-stage"); if (!stage) return;
+    var currentColor = "#E63329", fills = 0;
+    document.querySelectorAll(".color-dot").forEach(function (d) {
+      d.addEventListener("click", function () {
+        document.querySelectorAll(".color-dot").forEach(function (x) { x.classList.remove("sel"); });
+        d.classList.add("sel"); currentColor = d.getAttribute("data-color");
+        if (S) S.pop();
+      });
+    });
+    document.querySelectorAll(".scene-tab").forEach(function (t) {
+      t.addEventListener("click", function () {
+        document.querySelectorAll(".scene-tab").forEach(function (x) { x.classList.remove("sel"); });
+        t.classList.add("sel");
+        document.querySelectorAll(".coloring-svg").forEach(function (s) { s.classList.add("hidden"); });
+        $(t.getAttribute("data-scene")).classList.remove("hidden");
+        if (S) S.pop();
+      });
+    });
+    stage.querySelectorAll(".fillable").forEach(function (r) {
+      r.addEventListener("click", function () {
+        if (r.getAttribute("fill") !== currentColor) fills++;
+        r.setAttribute("fill", currentColor);
+        r.animate([{ transform: "scale(1)" }, { transform: "scale(1.03)" }, { transform: "scale(1)" }], { duration: 220 });
+        if (S) S.pop();
+      });
+    });
+    $("color-print").addEventListener("click", function () { window.print(); });
+    $("color-finish").addEventListener("click", function () {
+      if (fills < 4) { FX.toast("Color a few more spots first — you've got this!"); if (S) S.tryAgain(); return; }
+      Badges.award("coloring");
+    });
+    $("color-reset").addEventListener("click", function () {
+      stage.querySelectorAll(".fillable").forEach(function (r) { r.setAttribute("fill", "#FFFFFF"); });
+      fills = 0; if (S) S.pop();
+    });
+  })();
+})();

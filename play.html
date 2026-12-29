@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Play — Ring-Ring Missions & Games — The P1 Bunch</title>
+<meta name="description" content="Answer the phone and help the P1 Bunch solve sign problems! Plus Build-a-Sign, memory match, word search and coloring pages.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/crew-circle.png">
+</head>
+<body>
+<header class="site">
+  <div class="header-in">
+    <a class="brand" href="index.html"><img src="assets/logo.png" alt="The P1 Bunch logo"><span class="brand-name">The <span class="p1">P1</span> Bunch</span></a>
+    <nav class="main" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="watch.html">Watch</a>
+      <a href="play.html" aria-current="page">Play</a>
+      <a href="crew.html">Meet the Crew</a>
+      <a href="cards.html">Kindness Cards</a>
+      <a href="parents.html">Parents</a>
+    </nav>
+    <div class="header-tools">
+      <button class="tool-btn sound sound-toggle" type="button" aria-label="Turn sound on or off">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.4 5.6a9 9 0 0 1 0 12.8"/></svg>
+        <span class="sound-label">Sound: ON</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="block center">
+    <span class="pill">Ring-ring! Who you gonna call?</span>
+    <h1>Crew Missions</h1>
+    <p style="max-width:620px; margin:0 auto;">A shop is calling with a sign problem! Answer the phone, listen to the problem, and pick the best way to help. Solve all 6 missions to earn the <strong>Mission Helper</strong> badge!</p>
+    <div class="star-slots" id="mission-stars" aria-label="Mission stars"></div>
+  </section>
+
+  <section class="block">
+    <div class="game-stage" id="mission-stage">
+      <div class="phone-wrap" id="phone-area">
+        <svg id="phone-svg" viewBox="0 0 48 48" fill="none" stroke="#22304A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="A ringing phone">
+          <path d="M10 6h9l3 11-5.5 4.5a25 25 0 0 0 10 10L31 26l11 3v9c0 2.2-1.8 4-4 4C21 42 6 27 6 10c0-2.2 1.8-4 4-4z" fill="#37B24D"/>
+          <path d="M36 6a9 9 0 0 1 6 6M38 1a14 14 0 0 1 9 9" stroke="#E63329"/>
+        </svg>
+        <h2 id="phone-status">Ring-ring! The phone is ringing…</h2>
+        <button class="btn red big" id="phone-answer" type="button">📞 ANSWER!</button>
+      </div>
+
+      <div id="mission-area" class="hidden">
+        <div class="mission-head">
+          <img id="mission-img" src="assets/crew-liza.png" alt="Crew member calling for help">
+          <div>
+            <h2 id="mission-who" style="margin:0;">A problem!</h2>
+            <p id="mission-problem" style="margin:4px 0 0; font-size:1.12rem;"></p>
+          </div>
+        </div>
+        <p style="font-weight:800; margin-bottom:0;">How should the crew help? Tap your pick!</p>
+        <div class="choice-grid" id="mission-choices"></div>
+        <h3 id="mission-win" class="hidden center" style="color:var(--green-dark); margin-top:16px;"></h3>
+        <div class="btn-row">
+          <button class="btn green hidden" id="mission-next" type="button">Next Mission!</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2 class="center">More Games to Play</h2>
+    <div class="grid c2">
+      <div class="card center">
+        <div class="big-emoji">🪧</div>
+        <h3>Build-a-Sign</h3>
+        <p>Choose a shape and colors, write your words, and hang your very own sign on the shop. Earn the <strong>Sign Builder</strong> badge!</p>
+        <a class="btn blue" href="build.html">Build a Sign</a>
+      </div>
+      <div class="card center">
+        <div class="big-emoji">🃏</div>
+        <h3>Memory Match</h3>
+        <p>Flip the cards and find the pairs — trucks, signs, bulbs and tools. Match them all to earn the <strong>Memory Master</strong> badge!</p>
+        <a class="btn purple" href="memory.html">Play Memory</a>
+      </div>
+      <div class="card center">
+        <div class="big-emoji">🔤</div>
+        <h3>Word Search</h3>
+        <p>Six P1 Bunch words are hiding in the letters. Find them all to earn the <strong>Word Finder</strong> badge!</p>
+        <a class="btn green" href="wordsearch.html">Find Words</a>
+      </div>
+      <div class="card center">
+        <div class="big-emoji">🖍️</div>
+        <h3>Coloring Pages</h3>
+        <p>Tap a color, tap a spot, and watch the picture fill in — then print it for the fridge. Earn the <strong>Coloring Star</strong> badge!</p>
+        <a class="btn red" href="coloring.html">Color a Page</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <img src="assets/logo.png" alt="The P1 Bunch logo">
+  <p class="promise-line">"We have fun, we learn something new, and we leave every place better than we found it!"</p>
+  <p>© 2026 The P1 Bunch · <a href="parents.html">Parents Corner</a></p>
+  <p class="note-small" style="color:#B9C6DE;">Grown-ups: The P1 Bunch is made by <a href="https://priority1sign.com" target="_blank" rel="noopener">Priority One Signs</a></p>
+</footer>
+
+<button id="backpack-btn" type="button" aria-label="Open my badge backpack">
+  <svg viewBox="0 0 48 48" fill="none" stroke="#22304A" stroke-width="3" stroke-linejoin="round"><path d="M14 16V13a10 10 0 0 1 20 0v3" stroke-linecap="round"/><path d="M10 16h28l-2 24a4 4 0 0 1-4 4H16a4 4 0 0 1-4-4z" fill="#FFC531"/><rect x="17" y="24" width="14" height="11" rx="3" fill="#E63329"/></svg>
+  <span id="backpack-count">0/5</span>
+</button>
+<div id="backpack-panel" role="dialog" aria-label="My badge backpack">
+  <h3 style="margin-top:0;">🎒 My Backpack</h3>
+  <div id="backpack-list"></div>
+  <p class="note-small">Your badges live right here on this device — nowhere else. No account, no sign-up, just your collection.</p>
+  <button class="btn blue" type="button" onclick="document.getElementById('backpack-panel').classList.remove('open')">Close</button>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/site.js"></script>
+<script src="assets/games.js"></script>
+</body>
+</html>

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meet the Crew — The P1 Bunch</title>
+<meta name="description" content="Tap Uno, Codey, Sam, Liza, Rocco, Valentina and Patches — every crew member has a hello, a catchphrase, and a fun fact just for you!">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/crew-circle.png">
+</head>
+<body>
+<header class="site">
+  <div class="header-in">
+    <a class="brand" href="index.html"><img src="assets/logo.png" alt="The P1 Bunch logo"><span class="brand-name">The <span class="p1">P1</span> Bunch</span></a>
+    <nav class="main" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="watch.html">Watch</a>
+      <a href="play.html">Play</a>
+      <a href="crew.html" aria-current="page">Meet the Crew</a>
+      <a href="cards.html">Kindness Cards</a>
+      <a href="parents.html">Parents</a>
+    </nav>
+    <div class="header-tools">
+      <button class="tool-btn sound sound-toggle" type="button" aria-label="Turn sound on or off">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.4 5.6a9 9 0 0 1 0 12.8"/></svg>
+        <span class="sound-label">Sound: ON</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="block center">
+    <span class="pill">Tap a friend to say hello!</span>
+    <h1>Meet the Crew</h1>
+    <p style="max-width:640px; margin:0 auto;">Everybody on the crew has an important job — and a favorite saying. <strong>Tap each picture</strong> and they'll pop up to say hello and tell you a secret about their work!</p>
+    <img src="assets/crew-circle.png" alt="The whole P1 Bunch crew together" style="width:min(300px,70vw); margin:16px auto 0; border-radius:50%;">
+  </section>
+
+  <section class="block">
+    <div class="grid c3" id="crew-grid">
+
+      <div class="card crew-card" data-anim="anim-bounce" tabindex="0" role="button" aria-label="Say hello to Uno">
+        <img class="avatar" src="assets/crew-uno.png" alt="Uno the Installer">
+        <h3>UNO</h3>
+        <div class="job">🔧 The Installer</div>
+        <div class="bubble">"We don't hand it off. We hang it!"</div>
+        <p class="fact"><strong>Uno's fun fact:</strong> Uno hangs the big letters way up on buildings! He always wears his hard hat, and a buddy always watches from below. Up, up, up goes the sign!</p>
+      </div>
+
+      <div class="card crew-card" data-anim="anim-spin" tabindex="0" role="button" aria-label="Say hello to Codey">
+        <img class="avatar" src="assets/crew-codey.png" alt="Codey of Plans and Permits">
+        <h3>CODEY</h3>
+        <div class="job">📐 Plans &amp; Permits</div>
+        <div class="bubble">"Plan it first. Permit it once."</div>
+        <p class="fact"><strong>Codey's fun fact:</strong> Codey draws the plan for every sign before anybody picks up a tool. His favorite rule? Measure it twice, then hang it once!</p>
+      </div>
+
+      <div class="card crew-card" data-anim="anim-shake" tabindex="0" role="button" aria-label="Say hello to Sam">
+        <img class="avatar" src="assets/crew-sam.png" alt="Sam of Service and Repair">
+        <h3>SAM</h3>
+        <div class="job">🔦 Service &amp; Repair</div>
+        <div class="bubble">"Sign down? I'm already rolling!"</div>
+        <p class="fact"><strong>Sam's fun fact:</strong> When a sign goes dark, Sam is already in his truck! He checks EVERY letter — not just the broken one — so the whole sign shines again.</p>
+      </div>
+
+      <div class="card crew-card" data-anim="anim-wiggle" tabindex="0" role="button" aria-label="Say hello to Liza">
+        <img class="avatar" src="assets/crew-liza.png" alt="Liza the Scheduler">
+        <h3>LIZA ⭐</h3>
+        <div class="job">📅 The Scheduler</div>
+        <div class="bubble">"One call. It's handled."</div>
+        <p class="fact"><strong>Liza's fun fact:</strong> Liza answers the phone and plans the whole day — who goes where, and when! She holds the whole Bunch together, like the middle of a sandwich.</p>
+      </div>
+
+      <div class="card crew-card" data-anim="anim-tilt" tabindex="0" role="button" aria-label="Say hello to Rocco">
+        <img class="avatar" src="assets/crew-rocco.png" alt="Rocco the Salesman">
+        <h3>ROCCO</h3>
+        <div class="job">🤝 The Salesman</div>
+        <div class="bubble">"Tell me the problem. I'll bring the solution."</div>
+        <p class="fact"><strong>Rocco's fun fact:</strong> Rocco's superpower is LISTENING. First he hears the whole problem — then he brings the fix. He says the customer is the boss of the problem!</p>
+      </div>
+
+      <div class="card crew-card" data-anim="anim-jump" tabindex="0" role="button" aria-label="Say hello to Valentina">
+        <img class="avatar" src="assets/crew-valentina.png" alt="Valentina the Printer">
+        <h3>VALENTINA</h3>
+        <div class="job">🎨 The Printer</div>
+        <div class="bubble">"Your colors. Exact. On time."</div>
+        <p class="fact"><strong>Valentina's fun fact:</strong> Valentina prints the banners and signs in every color of the rainbow. She can spot exactly the right red from all the way across the room!</p>
+      </div>
+
+      <div class="card crew-card" data-anim="anim-bounce" tabindex="0" role="button" aria-label="Say hello to Patches">
+        <div class="badge-initial" aria-hidden="true">
+          <svg width="84" height="84" viewBox="0 0 48 48" fill="#fff"><ellipse cx="24" cy="31" rx="9" ry="7.5"/><circle cx="10.5" cy="20" r="4.4"/><circle cx="18" cy="14.5" r="4.8"/><circle cx="27.5" cy="13.5" r="4.8"/><circle cx="36" cy="18.5" r="4.4"/></svg>
+        </div>
+        <h3>PATCHES</h3>
+        <div class="job">🐾 The Comfort Dog</div>
+        <div class="bubble">"Woof! Woof!" (That means: "I'm right here with you.")</div>
+        <p class="fact"><strong>Patches' fun fact:</strong> Patches knows when somebody feels stormy inside — so he sits right next to them and leans in, until the sun comes back out. Good boy, Patches.</p>
+      </div>
+
+      <div class="card center" style="display:flex; flex-direction:column; justify-content:center;">
+        <div class="big-emoji">🎶</div>
+        <h3>Now You Know Us!</h3>
+        <p>Can you say all our names? Uno, Codey, Sam, Liza, Rocco, Valentina… and Patches!</p>
+        <a class="btn yellow" href="index.html">Sing the Jingle</a>
+        <a class="btn green" href="play.html" style="margin-top:10px;">Play a Mission</a>
+      </div>
+
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <img src="assets/logo.png" alt="The P1 Bunch logo">
+  <p class="promise-line">"We have fun, we learn something new, and we leave every place better than we found it!"</p>
+  <p>© 2026 The P1 Bunch · <a href="parents.html">Parents Corner</a></p>
+  <p class="note-small" style="color:#B9C6DE;">Grown-ups: The P1 Bunch is made by <a href="https://priority1sign.com" target="_blank" rel="noopener">Priority One Signs</a></p>
+</footer>
+
+<button id="backpack-btn" type="button" aria-label="Open my badge backpack">
+  <svg viewBox="0 0 48 48" fill="none" stroke="#22304A" stroke-width="3" stroke-linejoin="round"><path d="M14 16V13a10 10 0 0 1 20 0v3" stroke-linecap="round"/><path d="M10 16h28l-2 24a4 4 0 0 1-4 4H16a4 4 0 0 1-4-4z" fill="#FFC531"/><rect x="17" y="24" width="14" height="11" rx="3" fill="#E63329"/></svg>
+  <span id="backpack-count">0/5</span>
+</button>
+<div id="backpack-panel" role="dialog" aria-label="My badge backpack">
+  <h3 style="margin-top:0;">🎒 My Backpack</h3>
+  <div id="backpack-list"></div>
+  <p class="note-small">Your badges live right here on this device — nowhere else. No account, no sign-up, just your collection.</p>
+  <button class="btn blue" type="button" onclick="document.getElementById('backpack-panel').classList.remove('open')">Close</button>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/site.js"></script>
+<script src="assets/games.js"></script>
+<script>
+/* Tap-the-Crew: bounce/wiggle + catchphrase bubble + fun fact */
+document.querySelectorAll(".crew-card").forEach(function (card) {
+  function react() {
+    var pic = card.querySelector("img.avatar, .badge-initial");
+    var anim = card.getAttribute("data-anim");
+    if (pic) {
+      pic.classList.remove("anim-bounce","anim-wiggle","anim-spin","anim-jump","anim-tilt","anim-shake");
+      void pic.offsetWidth; /* restart animation */
+      pic.classList.add(anim);
+    }
+    var bubble = card.querySelector(".bubble");
+    var fact = card.querySelector(".fact");
+    if (bubble) bubble.classList.add("show");
+    if (fact) fact.classList.add("show");
+    if (window.P1Sound) window.P1Sound.pop();
+  }
+  card.addEventListener("click", react);
+  card.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); react(); } });
+});
+</script>
+</body>
+</html>

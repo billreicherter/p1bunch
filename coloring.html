@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coloring Pages — The P1 Bunch</title>
+<meta name="description" content="Tap-to-fill coloring pages: the crew's bucket truck, a friendly shop, and the crew's tools. Color on screen or print for crayons!">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/crew-circle.png">
+</head>
+<body>
+<header class="site">
+  <div class="header-in">
+    <a class="brand" href="index.html"><img src="assets/logo.png" alt="The P1 Bunch logo"><span class="brand-name">The <span class="p1">P1</span> Bunch</span></a>
+    <nav class="main" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="watch.html">Watch</a>
+      <a href="play.html" aria-current="page">Play</a>
+      <a href="crew.html">Meet the Crew</a>
+      <a href="cards.html">Kindness Cards</a>
+      <a href="parents.html">Parents</a>
+    </nav>
+    <div class="header-tools">
+      <button class="tool-btn sound sound-toggle" type="button" aria-label="Turn sound on or off">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.4 5.6a9 9 0 0 1 0 12.8"/></svg>
+        <span class="sound-label">Sound: ON</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="block center">
+    <span class="pill">Valentina's coloring corner</span>
+    <h1>Coloring Pages</h1>
+    <p style="max-width:600px; margin:0 auto;">Pick a color, then tap a part of the picture to fill it in! When your masterpiece is done, tap <strong>I Finished!</strong> for your badge — or print the page and color it with real crayons.</p>
+  </section>
+
+  <section class="block">
+    <div class="game-stage" id="coloring-stage">
+      <div class="scene-tabs no-print" role="tablist" aria-label="Choose a coloring page">
+        <button class="chip scene-tab sel" type="button" data-scene="scene-truck">🚚 Bucket Truck</button>
+        <button class="chip scene-tab" type="button" data-scene="scene-shop">🏪 Friendly Shop</button>
+        <button class="chip scene-tab" type="button" data-scene="scene-tools">🧰 Crew Tools</button>
+      </div>
+
+      <div class="palette no-print" aria-label="Color palette">
+        <button class="color-dot sel" type="button" data-color="#E63329" style="background:#E63329" aria-label="Red"></button>
+        <button class="color-dot" type="button" data-color="#FF8A3D" style="background:#FF8A3D" aria-label="Orange"></button>
+        <button class="color-dot" type="button" data-color="#FFC531" style="background:#FFC531" aria-label="Yellow"></button>
+        <button class="color-dot" type="button" data-color="#37B24D" style="background:#37B24D" aria-label="Green"></button>
+        <button class="color-dot" type="button" data-color="#2D9CDB" style="background:#2D9CDB" aria-label="Blue"></button>
+        <button class="color-dot" type="button" data-color="#845EF7" style="background:#845EF7" aria-label="Purple"></button>
+        <button class="color-dot" type="button" data-color="#F06595" style="background:#F06595" aria-label="Pink"></button>
+        <button class="color-dot" type="button" data-color="#B07D4F" style="background:#B07D4F" aria-label="Brown"></button>
+        <button class="color-dot" type="button" data-color="#98A2B8" style="background:#98A2B8" aria-label="Gray"></button>
+        <button class="color-dot" type="button" data-color="#FFFFFF" style="background:#FFFFFF" aria-label="Eraser white"></button>
+      </div>
+
+      <!-- SCENE 1: BUCKET TRUCK -->
+      <svg class="coloring-svg" id="scene-truck" viewBox="0 0 400 300" role="img" aria-label="Coloring page: the crew bucket truck">
+        <circle class="fillable" fill="#FFFFFF" cx="52" cy="46" r="26"/>
+        <path class="fillable" fill="#FFFFFF" d="M120 58 q10-22 34-18 q8-14 26-10 q16 3 18 18 q14 2 12 14 q-2 10-16 10 l-62 0 q-14-2-12-14z"/>
+        <path class="fillable" fill="#FFFFFF" d="M30 218 h250 l0 34 h-250 z"/>
+        <path class="fillable" fill="#FFFFFF" d="M280 218 l0-44 q0-8 8-10 l34-6 q8-1 12 6 l14 26 q2 4 2 8 l0 20 z"/>
+        <path class="fillable" fill="#FFFFFF" d="M292 176 l30-5 12 22-42 0z"/>
+        <rect class="fillable" fill="#FFFFFF" x="52" y="230" width="66" height="14" rx="4"/>
+        <path class="fillable" fill="#FFFFFF" d="M120 218 L238 108 l14 12 L138 218z"/>
+        <path class="fillable" fill="#FFFFFF" d="M238 96 h52 v26 h-52z"/>
+        <path class="lineonly" d="M244 122 v14 M284 122 v14"/>
+        <circle class="fillable" fill="#FFFFFF" cx="92" cy="256" r="24"/>
+        <circle class="fillable" fill="#FFFFFF" cx="92" cy="256" r="10"/>
+        <circle class="fillable" fill="#FFFFFF" cx="298" cy="256" r="24"/>
+        <circle class="fillable" fill="#FFFFFF" cx="298" cy="256" r="10"/>
+        <path class="lineonly" d="M10 282 h380"/>
+        <path class="fillable" fill="#FFFFFF" d="M330 250 q6-14 20-10 q4-10 16-8 q10 2 11 10 q8 2 6 9 q-2 6-10 6 l-36 0 q-9-1-7-7z"/>
+      </svg>
+
+      <!-- SCENE 2: FRIENDLY SHOP -->
+      <svg class="coloring-svg hidden" id="scene-shop" viewBox="0 0 400 300" role="img" aria-label="Coloring page: a friendly shop with a big sign">
+        <circle class="fillable" fill="#FFFFFF" cx="352" cy="42" r="24"/>
+        <rect class="fillable" fill="#FFFFFF" x="70" y="108" width="260" height="160"/>
+        <rect class="fillable" fill="#FFFFFF" x="90" y="34" width="220" height="56" rx="10"/>
+        <polygon class="fillable" fill="#FFFFFF" points="200,44 208,60 226,61 212,72 217,89 200,79 183,89 188,72 174,61 192,60"/>
+        <path class="fillable" fill="#FFFFFF" d="M70 108 h260 l-14 26 h-232z"/>
+        <path class="lineonly" d="M112 108 l6 26 M168 108 l3 26 M228 108 l-3 26 M284 108 l-6 26"/>
+        <rect class="fillable" fill="#FFFFFF" x="176" y="188" width="48" height="80"/>
+        <circle class="lineonly" cx="214" cy="230" r="3.5"/>
+        <rect class="fillable" fill="#FFFFFF" x="98" y="168" width="52" height="48"/>
+        <path class="lineonly" d="M98 192 h52 M124 168 v48"/>
+        <rect class="fillable" fill="#FFFFFF" x="250" y="168" width="52" height="48"/>
+        <path class="lineonly" d="M250 192 h52 M276 168 v48"/>
+        <path class="fillable" fill="#FFFFFF" d="M40 268 q30-12 60 0 t60 0 t60 0 t60 0 t60 0 v14 h-360z"/>
+        <path class="fillable" fill="#FFFFFF" d="M28 60 q8-16 26-12 q6-12 20-9 q12 2 13 13 q10 2 9 10 q-1 8-12 8 l-46 0 q-11-1-10-10z"/>
+      </svg>
+
+      <!-- SCENE 3: CREW TOOLS -->
+      <svg class="coloring-svg hidden" id="scene-tools" viewBox="0 0 400 300" role="img" aria-label="Coloring page: the crew's tools — a star sign, wrench, light bulb and heart">
+        <polygon class="fillable" fill="#FFFFFF" points="105,28 126,72 174,76 138,106 149,152 105,126 61,152 72,106 36,76 84,72"/>
+        <path class="fillable" fill="#FFFFFF" d="M292 36 a30 30 0 1 0 12 40 L262 118 a13 13 0 0 1-19-19 l20-20 A30 30 0 0 0 292 36z"/>
+        <circle class="fillable" fill="#FFFFFF" cx="105" cy="215" r="34"/>
+        <path class="fillable" fill="#FFFFFF" d="M92 246 h26 l0 10 h-26z M94 260 h22"/>
+        <path class="lineonly" d="M62 190 l-10-10 M148 190 l10-10 M105 172 v-14"/>
+        <path class="fillable" fill="#FFFFFF" d="M290 190 c-14-22-52-12-52 12 c0 20 26 34 52 52 c26-18 52-32 52-52 c0-24-38-34-52-12z"/>
+        <rect class="fillable" fill="#FFFFFF" x="238" y="96" width="20" height="52" rx="6" transform="rotate(24 248 122)"/>
+        <path class="fillable" fill="#FFFFFF" d="M196 84 l44-18 10 20 -40 20z" transform="rotate(8 220 96)"/>
+        <path class="lineonly" d="M16 284 h368"/>
+      </svg>
+
+      <div class="btn-row no-print">
+        <button class="btn green" id="color-finish" type="button">⭐ I Finished!</button>
+        <button class="btn blue" id="color-print" type="button">🖨️ Print This Page</button>
+        <button class="btn yellow" id="color-reset" type="button">↺ Start Over</button>
+        <a class="btn purple" href="play.html">More Games</a>
+      </div>
+      <p class="center note-small no-print">Grown-ups: printing before coloring gives you a blank page for crayons — printing after saves the masterpiece!</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <img src="assets/logo.png" alt="The P1 Bunch logo">
+  <p class="promise-line">"We have fun, we learn something new, and we leave every place better than we found it!"</p>
+  <p>© 2026 The P1 Bunch · <a href="parents.html">Parents Corner</a></p>
+  <p class="note-small" style="color:#B9C6DE;">Grown-ups: The P1 Bunch is made by <a href="https://priority1sign.com" target="_blank" rel="noopener">Priority One Signs</a></p>
+</footer>
+
+<button id="backpack-btn" type="button" aria-label="Open my badge backpack">
+  <svg viewBox="0 0 48 48" fill="none" stroke="#22304A" stroke-width="3" stroke-linejoin="round"><path d="M14 16V13a10 10 0 0 1 20 0v3" stroke-linecap="round"/><path d="M10 16h28l-2 24a4 4 0 0 1-4 4H16a4 4 0 0 1-4-4z" fill="#FFC531"/><rect x="17" y="24" width="14" height="11" rx="3" fill="#E63329"/></svg>
+  <span id="backpack-count">0/5</span>
+</button>
+<div id="backpack-panel" role="dialog" aria-label="My badge backpack">
+  <h3 style="margin-top:0;">🎒 My Backpack</h3>
+  <div id="backpack-list"></div>
+  <p class="note-small">Your badges live right here on this device — nowhere else. No account, no sign-up, just your collection.</p>
+  <button class="btn blue" type="button" onclick="document.getElementById('backpack-panel').classList.remove('open')">Close</button>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/site.js"></script>
+<script src="assets/games.js"></script>
+</body>
+</html>

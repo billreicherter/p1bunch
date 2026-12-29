@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Build-a-Sign — The P1 Bunch</title>
+<meta name="description" content="Pick a sign shape, colors and words, then hang your sign on the shop — just like the P1 Bunch!">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/crew-circle.png">
+</head>
+<body>
+<header class="site">
+  <div class="header-in">
+    <a class="brand" href="index.html"><img src="assets/logo.png" alt="The P1 Bunch logo"><span class="brand-name">The <span class="p1">P1</span> Bunch</span></a>
+    <nav class="main" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="watch.html">Watch</a>
+      <a href="play.html" aria-current="page">Play</a>
+      <a href="crew.html">Meet the Crew</a>
+      <a href="cards.html">Kindness Cards</a>
+      <a href="parents.html">Parents</a>
+    </nav>
+    <div class="header-tools">
+      <button class="tool-btn sound sound-toggle" type="button" aria-label="Turn sound on or off">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.4 5.6a9 9 0 0 1 0 12.8"/></svg>
+        <span class="sound-label">Sound: ON</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="block center">
+    <span class="pill">Valentina's favorite game</span>
+    <h1>Build-a-Sign!</h1>
+    <p style="max-width:600px; margin:0 auto;">Every shop needs a sign that says <em>its</em> name. Pick a shape, pick your colors, choose your words — then hang it up high for the whole street to see!</p>
+  </section>
+
+  <section class="block">
+    <div class="game-stage">
+      <svg id="build-svg" viewBox="0 0 640 430" role="img" aria-label="A friendly shop waiting for your sign" style="width:100%; max-width:640px; display:block; margin:0 auto;">
+        <rect x="0" y="0" width="640" height="430" rx="18" fill="#CDEFFF"/>
+        <circle cx="565" cy="52" r="30" fill="#FFC531" stroke="#D99E06" stroke-width="4"/>
+        <ellipse cx="95" cy="55" rx="52" ry="20" fill="#FFFFFF"/>
+        <ellipse cx="140" cy="45" rx="38" ry="16" fill="#FFFFFF"/>
+        <!-- the shop -->
+        <rect x="130" y="185" width="380" height="245" fill="#FFE3B3" stroke="#22304A" stroke-width="5"/>
+        <path d="M110 185 L320 120 L530 185 Z" fill="#E63329" stroke="#22304A" stroke-width="5" stroke-linejoin="round"/>
+        <rect x="285" y="330" width="70" height="100" fill="#2D9CDB" stroke="#22304A" stroke-width="5"/>
+        <circle cx="342" cy="382" r="5" fill="#22304A"/>
+        <rect x="160" y="300" width="80" height="70" fill="#BDEBFF" stroke="#22304A" stroke-width="5"/>
+        <rect x="400" y="300" width="80" height="70" fill="#BDEBFF" stroke="#22304A" stroke-width="5"/>
+        <path d="M160 335h80M400 335h80" stroke="#22304A" stroke-width="4"/>
+        <!-- grass -->
+        <path d="M0 430 L0 405 Q80 392 160 405 T320 405 T480 405 T640 405 L640 430 Z" fill="#37B24D"/>
+        <!-- YOUR sign -->
+        <g id="sign-group">
+          <path d="M235 18 v26 M405 18 v26" stroke="#22304A" stroke-width="5" stroke-linecap="round"/>
+          <rect id="shape-rect" x="165" y="42" width="310" height="86" rx="8" fill="#E63329" stroke="#22304A" stroke-width="6"/>
+          <rect id="shape-round" x="165" y="42" width="310" height="86" rx="43" fill="#E63329" stroke="#22304A" stroke-width="6" style="display:none"/>
+          <circle id="shape-circle" cx="320" cy="85" r="56" fill="#E63329" stroke="#22304A" stroke-width="6" style="display:none"/>
+          <ellipse id="shape-oval" cx="320" cy="85" rx="155" ry="50" fill="#E63329" stroke="#22304A" stroke-width="6" style="display:none"/>
+          <polygon id="shape-star" points="320,22 340,62 384,64 352,92 362,134 320,112 278,134 288,92 256,64 300,62" fill="#E63329" stroke="#22304A" stroke-width="6" stroke-linejoin="round" style="display:none"/>
+          <text id="sign-text" x="320" y="88" text-anchor="middle" dominant-baseline="central" font-family="'Baloo 2','Comic Sans MS',sans-serif" font-weight="800" font-size="52" fill="#FFFFFF" letter-spacing="2">OPEN</text>
+        </g>
+      </svg>
+
+      <h3>1 · Pick a shape</h3>
+      <div class="btn-row" style="justify-content:flex-start;">
+        <button class="chip sel" type="button" data-shape="rect">▭ Rectangle</button>
+        <button class="chip" type="button" data-shape="round">Roundy</button>
+        <button class="chip" type="button" data-shape="circle">● Circle</button>
+        <button class="chip" type="button" data-shape="oval">Oval</button>
+        <button class="chip" type="button" data-shape="star">★ Star</button>
+      </div>
+
+      <h3>2 · Pick your sign color</h3>
+      <div class="swatches">
+        <button class="swatch sel" type="button" data-sign-color="#E63329" style="background:#E63329" aria-label="Red"></button>
+        <button class="swatch" type="button" data-sign-color="#2D9CDB" style="background:#2D9CDB" aria-label="Blue"></button>
+        <button class="swatch" type="button" data-sign-color="#37B24D" style="background:#37B24D" aria-label="Green"></button>
+        <button class="swatch" type="button" data-sign-color="#845EF7" style="background:#845EF7" aria-label="Purple"></button>
+        <button class="swatch" type="button" data-sign-color="#FF8A3D" style="background:#FF8A3D" aria-label="Orange"></button>
+        <button class="swatch" type="button" data-sign-color="#F06595" style="background:#F06595" aria-label="Pink"></button>
+        <button class="swatch" type="button" data-sign-color="#22304A" style="background:#22304A" aria-label="Midnight"></button>
+      </div>
+
+      <h3>3 · Pick your letter color</h3>
+      <div class="swatches">
+        <button class="swatch sel" type="button" data-letter-color="#FFFFFF" style="background:#FFFFFF" aria-label="White"></button>
+        <button class="swatch" type="button" data-letter-color="#FFC531" style="background:#FFC531" aria-label="Yellow"></button>
+        <button class="swatch" type="button" data-letter-color="#22304A" style="background:#22304A" aria-label="Dark blue"></button>
+        <button class="swatch" type="button" data-letter-color="#BDEBFF" style="background:#BDEBFF" aria-label="Sky"></button>
+        <button class="swatch" type="button" data-letter-color="#FFD9E8" style="background:#FFD9E8" aria-label="Light pink"></button>
+      </div>
+
+      <h3>4 · Choose your words</h3>
+      <div class="btn-row" style="justify-content:flex-start;">
+        <button class="chip" type="button" data-word="OPEN">OPEN</button>
+        <button class="chip" type="button" data-word="YUM!">YUM!</button>
+        <button class="chip" type="button" data-word="TOYS">TOYS</button>
+        <button class="chip" type="button" data-word="BOOKS">BOOKS</button>
+        <button class="chip" type="button" data-word="PETS">PETS</button>
+        <button class="chip" type="button" data-word="PIZZA">PIZZA</button>
+      </div>
+      <p>…or type your own word (ask a grown-up to help spell!):<br>
+      <input class="wordbox" id="word-input" type="text" maxlength="10" placeholder="YOUR WORD" aria-label="Type your own sign word"></p>
+
+      <div class="btn-row">
+        <button class="btn red big" id="hang-sign" type="button">🪧 Hang My Sign!</button>
+        <a class="btn blue" href="play.html">More Games</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <img src="assets/logo.png" alt="The P1 Bunch logo">
+  <p class="promise-line">"We have fun, we learn something new, and we leave every place better than we found it!"</p>
+  <p>© 2026 The P1 Bunch · <a href="parents.html">Parents Corner</a></p>
+  <p class="note-small" style="color:#B9C6DE;">Grown-ups: The P1 Bunch is made by <a href="https://priority1sign.com" target="_blank" rel="noopener">Priority One Signs</a></p>
+</footer>
+
+<button id="backpack-btn" type="button" aria-label="Open my badge backpack">
+  <svg viewBox="0 0 48 48" fill="none" stroke="#22304A" stroke-width="3" stroke-linejoin="round"><path d="M14 16V13a10 10 0 0 1 20 0v3" stroke-linecap="round"/><path d="M10 16h28l-2 24a4 4 0 0 1-4 4H16a4 4 0 0 1-4-4z" fill="#FFC531"/><rect x="17" y="24" width="14" height="11" rx="3" fill="#E63329"/></svg>
+  <span id="backpack-count">0/5</span>
+</button>
+<div id="backpack-panel" role="dialog" aria-label="My badge backpack">
+  <h3 style="margin-top:0;">🎒 My Backpack</h3>
+  <div id="backpack-list"></div>
+  <p class="note-small">Your badges live right here on this device — nowhere else. No account, no sign-up, just your collection.</p>
+  <button class="btn blue" type="button" onclick="document.getElementById('backpack-panel').classList.remove('open')">Close</button>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/site.js"></script>
+<script src="assets/games.js"></script>
+</body>
+</html>
